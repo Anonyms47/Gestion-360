@@ -75,7 +75,7 @@ export default async function ActualitesPage({ searchParams }: PageProps<"/actua
           <>
             <ArticleCard article={articles[0]} lead headingLevel="h2" />
             {articles.length > 1 && (
-              <div className="mt-16 grid gap-x-10 gap-y-14 border-t border-line pt-12 md:grid-cols-2 lg:grid-cols-3">
+              <div className="sr-stagger mt-16 grid gap-x-10 gap-y-14 border-t border-line pt-12 md:grid-cols-2 lg:grid-cols-3">
                 {articles.slice(1).map((a) => (
                   <ArticleCard key={a.id} article={a} headingLevel="h2" />
                 ))}

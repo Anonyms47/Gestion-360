@@ -62,7 +62,7 @@ export function Header() {
   }, [open, close]);
 
   return (
-    <header className="sticky top-0 z-[var(--z-header)] border-b border-line bg-white/[0.97] backdrop-blur-[2px]">
+    <header style={{ viewTransitionName: "site-header" }} className="site-header sticky top-0 z-[var(--z-header)] border-b border-line bg-white/[0.97] backdrop-blur-[2px]">
       <div className="wrap flex h-[var(--header-height)] items-center justify-between gap-6">
         <BrandLogo />
 
@@ -99,7 +99,7 @@ export function Header() {
           <Link
             href="/connexion"
             aria-current={pathname.startsWith("/connexion") ? "page" : undefined}
-            className="hidden min-h-11 items-center bg-navy px-5 text-[0.875rem] font-semibold text-white transition-colors hover:bg-[#13305a] sm:inline-flex"
+            className="sweep hidden min-h-11 items-center bg-navy px-5 text-[0.875rem] font-semibold text-white [--sweep-color:var(--bpg-accent)] hover:text-navy focus-visible:text-navy sm:inline-flex"
           >
             Se connecter
           </Link>
@@ -124,7 +124,7 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="on-navy fixed inset-0 z-[var(--z-overlay)] flex flex-col overflow-y-auto bg-navy text-white xl:hidden"
+          className="menu-panel on-navy fixed inset-0 z-[var(--z-overlay)] flex flex-col overflow-y-auto bg-navy text-white xl:hidden"
         >
           <div className="wrap flex h-[var(--header-height)] shrink-0 items-center justify-between border-b border-white/10">
             <BrandLogo variant="white" />
@@ -143,7 +143,7 @@ export function Header() {
               {mainNav.map((item, i) => {
                 const active = isActive(pathname, item.href);
                 return (
-                  <li key={item.href} className="border-b border-white/10">
+                  <li key={item.href} className="menu-item border-b border-white/10" style={{ "--i": i } as React.CSSProperties}>
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}

@@ -23,10 +23,10 @@ export function Footer() {
   return (
     <footer className="on-navy relative overflow-hidden bg-navy text-white">
       {/* La courbe bleu nuit et or : continuité */}
-      <Curve className="absolute -right-10 -top-6 h-[16rem] w-[22rem] opacity-90 [mask-image:linear-gradient(to_top,transparent,black_50%)]" />
+      <Curve className="sr-curve absolute -right-10 -top-6 h-[16rem] w-[22rem] opacity-90 [mask-image:linear-gradient(to_top,transparent,black_50%)]" />
 
       <div className="wrap relative pt-16 pb-10 md:pt-24">
-        <p className="t-h2 max-w-[18ch] font-serif text-white">
+        <p className="sr-rise t-h2 max-w-[18ch] font-serif text-white">
           Une formation. Une communauté. <span className="text-gold">Toute une vie.</span>
         </p>
 

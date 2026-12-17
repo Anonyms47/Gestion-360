@@ -53,7 +53,7 @@ export default async function ProjetsPage() {
             </div>
           </div>
         ) : (
-          <div className="grid gap-x-10 gap-y-16 md:grid-cols-12">
+          <div className="sr-stagger grid gap-x-10 gap-y-16 md:grid-cols-12">
             {projects.map((p, i) => (
               <div key={p.id} className={i % 3 === 0 ? "md:col-span-7" : "md:col-span-5"}>
                 <ProjectCard project={p} large={i % 3 === 0} />

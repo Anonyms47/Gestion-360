@@ -6,13 +6,18 @@ import { cn } from "@/lib/cn";
 type Variant = "primary" | "gold" | "outline" | "outline-light";
 
 const base =
-  "group inline-flex min-h-12 items-center justify-center gap-3 px-6 py-3 text-[0.9375rem] font-semibold tracking-[0.01em] transition-colors duration-200 ease-out rounded-xs";
+  "group inline-flex min-h-12 items-center justify-center gap-3 px-6 py-3 text-[0.9375rem] font-semibold tracking-[0.01em] rounded-xs";
 
+/*
+ * Au survol, le trait diagonal de la charte balaie le bouton (classe .sweep,
+ * globals.css). Les couleurs d'arrivée gardent un contraste AA.
+ */
 const variants: Record<Variant, string> = {
-  primary: "bg-navy text-white hover:bg-[#13305a]",
-  gold: "bg-gold text-navy hover:bg-[#d6b673]",
-  outline: "border border-navy text-navy hover:bg-navy hover:text-white",
-  "outline-light": "border border-white/60 text-white hover:border-gold hover:text-gold",
+  primary: "sweep bg-navy text-white [--sweep-color:var(--bpg-accent)] hover:text-navy focus-visible:text-navy",
+  gold: "sweep bg-gold text-navy [--sweep-color:#ffffff]",
+  outline: "sweep border border-navy text-navy [--sweep-color:var(--bpg-primary)] hover:text-white focus-visible:text-white",
+  "outline-light":
+    "sweep border border-white/60 text-white [--sweep-color:var(--bpg-accent)] hover:border-gold hover:text-navy focus-visible:text-navy",
 };
 
 function Arrow() {

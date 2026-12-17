@@ -28,6 +28,7 @@ export default async function PortraitPage({ params }: PageProps<"/alumni/portra
 
   return (
     <article>
+      <div aria-hidden="true" className="read-progress" />
       <div className="wrap pt-8">
         <Breadcrumb items={[{ label: "Alumni", href: "/alumni" }, { label: p.name }]} />
       </div>

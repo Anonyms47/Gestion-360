@@ -35,13 +35,24 @@ export function AnnualRoadmap({ activities, light = false }: { activities: Activ
         ))}
       </ul>
 
-      <ol className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+      <ol className="sr-stagger mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
         {months.map(({ month, items }) => (
-          <li key={month} className={cn("border-t-2 pt-5 pb-10", light ? "border-gold" : "border-navy")}>
-            <h3 className={cn("font-serif text-[1.9rem] leading-none", light ? "text-white" : "text-navy")}>
+          <li key={month} className="relative pt-5 pb-10">
+            {/* Le filet du mois se déroule au défilement ; le numéro du mois reste en filigrane. */}
+            <span aria-hidden="true" className={cn("sr-unroll absolute inset-x-0 top-0 h-[2px]", light ? "bg-gold" : "bg-navy")} />
+            <span
+              aria-hidden="true"
+              className={cn(
+                "outline-numeral pointer-events-none absolute right-0 top-3 text-[4.5rem]",
+                light && "[--numeral-stroke:color-mix(in_srgb,var(--bpg-accent)_40%,transparent)]",
+              )}
+            >
+              {month.slice(5, 7)}
+            </span>
+            <h3 className={cn("relative font-serif text-[1.9rem] leading-none", light ? "text-white" : "text-navy")}>
               {capitalize(monthName(month))} <span className={cn("text-[1rem]", light ? "text-gold" : "text-ink-muted")}>{month.slice(0, 4)}</span>
             </h3>
-            <ul className="mt-5 space-y-4">
+            <ul className="relative mt-5 space-y-4">
               {items.map((a) => (
                 <li key={a.id} className="grid grid-cols-[1.5rem_1fr] gap-x-3">
                   <UniverseIcon id={a.universe} className={cn("mt-0.5 size-5", light ? "text-gold" : "text-navy")} />

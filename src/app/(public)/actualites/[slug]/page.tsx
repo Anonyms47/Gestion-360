@@ -58,6 +58,7 @@ export default async function ArticlePage({ params }: PageProps<"/actualites/[sl
 
   return (
     <article>
+      <div aria-hidden="true" className="read-progress" />
       <JsonLd
         data={{
           "@context": "https://schema.org",

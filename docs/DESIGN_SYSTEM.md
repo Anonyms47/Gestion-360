@@ -49,3 +49,23 @@ Accueil (photographique/typographique), Département (frise documentaire), Forma
 Fiche (dossier, bandeau technique bleu nuit), Vie étudiante (couverture magazine), Article (lecture),
 Événements (agenda), Projets (portfolio), Galerie (reportage), Alumni (récits), BPG (rapport d'activité),
 Contact (minimal), Connexion (trois portes).
+
+## Mouvement
+
+Trois gestes, tous tirés de la charte. Aucun autre type d'animation n'est utilisé.
+
+| Geste | Où | Comment |
+|---|---|---|
+| **Le trait diagonal qui balaie** | Boutons (`.sweep`), lignes de liste (`.row-sweep`), portes des espaces (`.door`) | Aplat incliné à −22° qui traverse l'élément au survol ou au focus, 280 ms |
+| **La courbe qui se trace** | Courbes décoratives (`.curve-draw` au chargement, `.sr-curve` au défilement), bord de section `CurveEdge`, fil Alumni | Découpe qui s'ouvre de gauche à droite, dans le sens où la courbe monte |
+| **Le filet qui se déroule** | Soulignés or (`.ink-underline`), frises (`.sr-unroll`, `.sr-unroll-y`), mois de la feuille de route, diagonale des surtitres (`.sr-diag`) | Mise à l'échelle depuis l'origine |
+
+Autres éléments :
+
+- **Apparitions au défilement** (`.sr-rise`, `.sr-stagger`) : pilotées par la position de défilement (`animation-timeline: view()`), pas par un minuteur. Elles ne s'appliquent qu'à l'écran, si le navigateur les gère et si « moins de mouvement » n'est pas demandé. Sinon, tout est visible d'emblée. Elles ne concernent que des blocs courts, pour qu'aucun contenu ne reste à moitié transparent.
+- **Filigranes** (`.outline-numeral`) : uniquement des repères vérifiés (2005, l'année du mandat, les numéros de mois, les sigles du catalogue, 404). Toujours `aria-hidden` : l'information reste dans le texte.
+- **Transitions entre pages** : `src/app/(public)/template.tsx` enveloppe chaque page dans `<ViewTransition>` de React. L'ancienne page s'efface en 140 ms, la nouvelle monte de 14 px en 240 ms. L'en-tête reste fixe. Le sigle d'une formation passe de la liste à sa fiche (`name="sigle-<slug>"`). Sans support du navigateur, la navigation reste instantanée.
+- **Barre de lecture** (`.read-progress`) sur les articles, projets et portraits : pilotée par le défilement, masquée sans support ou avec « moins de mouvement ».
+- **Menu mobile** : le panneau s'ouvre de haut en bas, les rubriques arrivent l'une après l'autre (28 ms d'écart, 260 ms au total).
+
+Rien n'est retardé avant d'être utilisable, aucune bibliothèque d'animation n'est chargée, et `prefers-reduced-motion: reduce` coupe tout mouvement.

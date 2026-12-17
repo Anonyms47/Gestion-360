@@ -42,16 +42,40 @@ export default async function DepartementPage() {
               <span className="italic">jamais de vocation.</span>
             </h1>
           </div>
-          <p className="t-lead self-end text-ink lg:col-span-3">
-            Former des gestionnaires : techniciens supérieurs, licenciés, cadres. Une histoire qui se poursuit avec
-            chaque promotion.
-          </p>
+          <div className="self-end lg:col-span-3">
+            {/* Les trois noms vérifiés : les deux premiers se barrent, le dernier reste. */}
+            <p className="sr-only">Les trois noms successifs : ENSUT, ISG, puis département Gestion de l&apos;ESP.</p>
+            <ul aria-hidden="true" className="mb-8 space-y-1 font-serif text-[2.25rem] leading-none tracking-[-0.01em]">
+              <li className="relative w-fit text-ink-muted">
+                ENSUT
+                <span className="ink-underline absolute left-0 top-1/2 h-[2px] w-full bg-navy" />
+              </li>
+              <li className="relative w-fit text-ink-muted">
+                ISG
+                <span className="ink-underline absolute left-0 top-1/2 h-[2px] w-full bg-navy [animation-delay:650ms]" />
+              </li>
+              <li className="w-fit text-navy">
+                ESP <span className="italic text-[0.55em] text-ink">· département Gestion</span>
+                <span className="ink-underline mt-2 block h-[3px] w-full bg-gold [animation-delay:950ms]" />
+              </li>
+            </ul>
+            <p className="t-lead text-ink">
+              Former des gestionnaires : techniciens supérieurs, licenciés, cadres. Une histoire qui se poursuit avec
+              chaque promotion.
+            </p>
+          </div>
         </div>
       </header>
 
       {/* Notre histoire : frise */}
       <section aria-labelledby="histoire" className="on-navy relative overflow-hidden bg-navy text-white">
-        <Curve variant="arc" className="absolute inset-x-0 bottom-0 h-48 w-full opacity-60" />
+        <Curve variant="arc" className="sr-curve absolute inset-x-0 bottom-0 h-48 w-full opacity-60" />
+        <span
+          aria-hidden="true"
+          className="sr-drift outline-numeral absolute -right-[0.06em] top-10 hidden text-[clamp(10rem,6rem+14vw,22rem)] [--numeral-stroke:color-mix(in_srgb,var(--bpg-accent)_20%,transparent)] md:block"
+        >
+          2005
+        </span>
         <div className="wrap relative py-20 md:py-28">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
@@ -66,12 +90,16 @@ export default async function DepartementPage() {
             </p>
           </div>
 
-          <ol className="mt-16 grid gap-10 md:grid-cols-3 md:gap-0">
+          <ol className="relative mt-16 grid gap-10 md:grid-cols-3 md:gap-0">
+            {/* Le fil de la frise se déroule au défilement */}
+            <span aria-hidden="true" className="sr-unroll absolute left-0 right-10 top-[5px] hidden h-px bg-gold/60 md:block" />
             {milestones.map((m, i) => (
-              <li key={m.id} className="relative md:pr-10">
-                <div className="flex items-center gap-4">
-                  <span className={`block size-3 shrink-0 ${i === milestones.length - 1 ? "bg-gold" : "border border-gold"}`} aria-hidden="true" />
-                  <span className="hidden h-px flex-1 bg-white/25 md:block" aria-hidden="true" />
+              <li key={m.id} className="sr-rise relative md:pr-10" style={{ animationRangeStart: `entry ${i * 10}%` }}>
+                <div className="relative flex items-center gap-4">
+                  <span
+                    className={`block size-3 shrink-0 border border-gold bg-navy ${i === milestones.length - 1 ? "sr-fill" : ""}`}
+                    aria-hidden="true"
+                  />
                 </div>
                 <p className="t-kicker mt-6 text-gold">{m.when}</p>
                 <h3 className="mt-3 font-serif text-[1.75rem] leading-tight text-white">{m.title}</h3>
@@ -112,12 +140,15 @@ export default async function DepartementPage() {
           <h2 id="univers" className="t-h2 mt-6 max-w-[20ch]">
             La gestion, ce sont plusieurs métiers.
           </h2>
-          <ul className="mt-12 grid gap-px bg-line-strong sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="sr-stagger mt-12 grid gap-px bg-line-strong sm:grid-cols-2 lg:grid-cols-3">
             {domainIds.map((id) => (
               <li key={id} className="bg-mist">
-                <Link href={`/formations?domaine=${id}`} className="group flex h-full flex-col gap-3 p-7 transition-colors hover:bg-white">
+                <Link
+                  href={`/formations?domaine=${id}`}
+                  className="row-sweep group flex h-full flex-col gap-3 overflow-hidden p-7 [--row-sweep-color:#ffffff]"
+                >
                   <span className="flex items-start justify-between gap-4">
-                    <span className="font-serif text-[1.4rem] leading-snug text-navy">{domains[id].label}</span>
+                    <span className="row-shift font-serif text-[1.4rem] leading-snug text-navy">{domains[id].label}</span>
                     <ArrowUpRight aria-hidden="true" className="mt-1 size-5 shrink-0 text-navy transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </span>
                   <span className="text-[0.9375rem] text-ink-muted">{domains[id].text}</span>
@@ -137,10 +168,10 @@ export default async function DepartementPage() {
               Quatre mots qu&apos;on entend souvent dans les couloirs.
             </h2>
           </div>
-          <ol className="lg:col-span-7 lg:col-start-6">
+          <ol className="sr-stagger lg:col-span-7 lg:col-start-6">
             {values.map(([t, d], i) => (
               <li key={t} className="grid gap-2 border-t border-line py-7 sm:grid-cols-[3rem_14rem_1fr] sm:gap-6">
-                <span aria-hidden="true" className="text-[0.8125rem] font-semibold tabular-nums text-ink-muted">0{i + 1}</span>
+                <span aria-hidden="true" className="font-serif text-[2rem] italic leading-none tabular-nums text-navy">0{i + 1}</span>
                 <h3 className="font-serif text-[1.5rem] font-normal italic leading-tight text-navy">{t}</h3>
                 <p className="text-ink">{d}</p>
               </li>
