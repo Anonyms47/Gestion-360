@@ -1,10 +1,7 @@
 /**
- * Logo officiel du BPG.
- *
- * Fichiers PROVISOIRES : extraits de la planche d'identité visuelle (image
- * 1672 × 941 px) faute de fichier source vectoriel. Ils sont fidèles au tracé
- * mais limités en définition. À remplacer par le SVG original dès qu'il est
- * fourni (mêmes noms de fichiers, puis mettre à jour width/height).
+ * Logo officiel du BPG — fichiers vectoriels fournis par le BPG
+ * (docs/brand/svg-originaux/), recadrés sur le tracé pour le web
+ * (seul le viewBox change ; le tracé est intact).
  *
  * Règle : ne jamais recréer le logo avec une police, ne jamais le déformer.
  */
@@ -15,15 +12,12 @@ export const brandLogo: null | {
   white: string;
   /** Logo noir, pour fond blanc ou or. */
   black: string;
-  /** Dimensions intrinsèques du fichier (pour conserver les proportions). */
+  /** Proportions du fichier (viewBox). */
   width: number;
   height: number;
-  /** true tant que le fichier vient de la planche et non d'une source originale. */
-  provisional: boolean;
 } = {
-  white: "/brand/bpg-logo-blanc.png",
-  black: "/brand/bpg-logo-noir.png",
-  width: 1395,
-  height: 837,
-  provisional: true,
+  white: "/brand/bpg-logo-blanc.svg",
+  black: "/brand/bpg-logo-noir.svg",
+  width: 1446,
+  height: 680,
 };

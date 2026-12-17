@@ -4,10 +4,9 @@
 
 ## Avant la mise en ligne publique (bloquant)
 
-1. Logo BPG : version provisoire intégrée ; remplacer par le SVG original si possible (`public/brand/`, `src/lib/brand.ts`).
-2. Mentions légales et confidentialité complétées et validées (éléments entre crochets).
-3. E-mail officiel du BPG renseigné (`src/content/site.ts`) ou formulaire activé.
-4. Relecture humaine des 15 fiches formations (voir CONTENT_INVENTORY).
+1. Mentions légales et confidentialité complétées et validées (éléments entre crochets).
+2. E-mail officiel du BPG renseigné (`src/content/site.ts`) ou formulaire activé.
+3. Relecture humaine des 15 fiches formations (voir CONTENT_INVENTORY).
 
 ## Hébergement recommandé : Vercel (compatible Next.js 16 sans configuration)
 

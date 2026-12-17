@@ -5,9 +5,9 @@ en attendant. Chaque image de personne nécessite l'accord écrit de la personne
 
 | # | Ressource | Format recommandé | Dimensions | Utilisation | Priorité | État | Autorisation |
 |---|---|---|---|---|---|---|---|
-| 1 | Logo BPG, variante blanche — fichier source | SVG | vectoriel | Header sur bleu nuit, footer, images de partage | P1 | Provisoire en place (extrait de la planche) | Bureau |
-| 2 | Logo BPG, variante noire — fichier source | SVG | vectoriel | Header sur fond clair | P1 | Provisoire en place (extrait de la planche) | Bureau |
-| 3 | Logo BPG, variante noire sur or | SVG | idem | Supports dorés | P2 | Manquant | Bureau |
+| 1 | Logo BPG, variante blanche | SVG | vectoriel | Footer, menu mobile, images de partage | — | **Reçu et intégré** | Bureau |
+| 2 | Logo BPG, variante noire | SVG | vectoriel | Header | — | **Reçu et intégré** | Bureau |
+| 3 | Logo BPG, autres variantes (sur or, sur noir, bleu nuit) | SVG | vectoriel | Réserve | — | Reçues, archivées dans `docs/brand/svg-originaux/` | Bureau |
 | 4 | Planche d'identité visuelle | PDF / PNG | — | Contrôle de conformité de la charte | — | **Reçue** (image) ; une version PDF haute définition reste utile | — |
 | 5 | Photo hero de l'accueil (vie réelle du département) | JPEG haute qualité | ≥ 2400 × 1600 px, paysage + recadrage portrait | Accueil, section 1 | P1 | Manquante (composition typographique en place) | Auteur + personnes visibles |
 | 6 | Photos documentaires du département | JPEG | ≥ 2000 px | Accueil « Notre ADN », page Département | P1 | Manquantes | Auteur + personnes |

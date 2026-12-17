@@ -10,14 +10,14 @@ const fontsPromise = Promise.all([
   readFile(join(fontsDir, "PlayfairDisplay-SemiBold.ttf")),
   readFile(join(fontsDir, "Montserrat-SemiBold.ttf")),
 ]);
-const logoPromise = readFile(join(process.cwd(), "public/brand/bpg-logo-blanc.png")).then(
-  (b) => `data:image/png;base64,${b.toString("base64")}`,
+const logoPromise = readFile(join(process.cwd(), "public/brand/bpg-logo-blanc.svg")).then(
+  (b) => `data:image/svg+xml;base64,${b.toString("base64")}`,
 );
 
 /**
  * Image de partage (WhatsApp, réseaux) : composition typographique aux
  * couleurs de la charte. Aucune photographie générée.
- * Logo BPG blanc (version provisoire extraite de la planche).
+ * Logo BPG blanc (fichier vectoriel officiel).
  */
 export async function renderOgImage({ kicker, title }: { kicker: string; title: string }) {
   const [[playfair, montserrat], logo] = await Promise.all([fontsPromise, logoPromise]);
@@ -56,7 +56,7 @@ export async function renderOgImage({ kicker, title }: { kicker: string; title: 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", color: "white", fontSize: 24 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={logo} width={160} height={96} alt="" />
+            <img src={logo} width={170} height={80} alt="" />
             <div style={{ fontFamily: "Playfair Display", fontSize: 34, borderLeft: "1px solid rgba(255,255,255,0.3)", paddingLeft: 24 }}>
               Gestion 360
             </div>

@@ -26,8 +26,8 @@ export function BrandLogo({
             alt=""
             width={brandLogo.width}
             height={brandLogo.height}
-            sizes={size === "lg" ? "160px" : "96px"}
-            className={cn("w-auto shrink-0", size === "lg" ? "h-24" : "h-12 md:h-14")}
+            unoptimized
+            className={cn("w-auto shrink-0", size === "lg" ? "h-20" : "h-11 md:h-12")}
             priority={size !== "lg"}
           />
           <span

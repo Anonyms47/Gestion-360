@@ -24,14 +24,19 @@ L'or sur blanc (contraste 2,4:1) n'est jamais utilisé pour du texte : seulement
 
 ## Logo
 
-Le logo principal (sigle BPG, trait diagonal au-dessus et au-dessous, signature « L'innovation dans la continuité »)
-est affiché **tel quel**, sans recréation ni déformation : `public/brand/bpg-logo-blanc.png` (fonds bleu nuit) et
-`bpg-logo-noir.png` (fonds blanc ou or), utilisés par `BrandLogo` (header, menu mobile, footer) et les images de partage.
+Fichiers vectoriels officiels fournis par le BPG, conservés intacts dans `docs/brand/svg-originaux/`
+(7 variantes : noir sur blanc, blanc sur bleu nuit, blanc sur noir, noir sur or mat, et trois versions transparentes).
 
-**Fichiers provisoires** : ils ont été isolés de la planche (zone du logo principal, fond rendu transparent,
-agrandissement ×3). Le tracé est fidèle mais la définition est limitée ; la signature devient illisible sous
-environ 60 px de haut, comme sur les applications de la planche. À remplacer par le **SVG original** (mêmes noms
-de fichiers, puis dimensions dans `src/lib/brand.ts`).
+Le site utilise les versions transparentes, recadrées sur le tracé (seul le `viewBox` change) :
+
+| Fichier | Fond | Usage |
+|---|---|---|
+| `public/brand/bpg-logo-noir.svg` | blanc, gris clair, or | Header |
+| `public/brand/bpg-logo-blanc.svg` | bleu nuit | Menu mobile, footer, images de partage |
+
+La variante bleu nuit transparente existe dans les originaux mais n'est pas utilisée : la planche autorise le noir
+sur fond clair. La signature « L'innovation dans la continuité » fait partie du logo et n'est jamais retirée ;
+elle devient très petite dans le header (logo de 44 à 48 px de haut), comme sur les applications de la planche.
 
 « Gestion 360 » est écrit à côté, plus petit, en Playfair, séparé par un filet : il ne concurrence pas le logo.
 Aucun logo ESP, UCAD ou partenaire n'est utilisé ; la photo du bâtiment de l'ESP présente sur la planche n'est pas reprise.

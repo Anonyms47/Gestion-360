@@ -40,7 +40,7 @@ texte conservé) ; lien d'évitement au clavier.
 
 | Page | Perf. | Access. | Bonnes pratiques | SEO | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|---|
-| `/` (après ajout du logo) | 92 | 100 | 100 | 100 | 3,1 s | 0 | — |
+| `/` (avec le logo SVG) | 93 | 100 | 100 | 100 | 2,6 s | 0 | — |
 | `/formations` (après ajout du logo) | 93 | 100 | 100 | 100 | 3,0 s | 0 | — |
 | `/formations/dsecg` | 95 | 100 | 100 | 100 | 2,9 s | 0 | 70 ms |
 | `/bpg` | 91 | 100 | 100 | 100 | 3,1 s | 0 | 160 ms |
