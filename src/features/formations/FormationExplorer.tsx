@@ -1,0 +1,327 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useMemo, useState, useTransition } from "react";
+import { ArrowUpRight, Columns2, RotateCcw, Search } from "lucide-react";
+import { emptyFilters, filterPrograms, hasActiveFilters, type ProgramCard, type ProgramFilters } from "./filter";
+import { FormationComparison } from "./FormationComparison";
+import { ambitions, domains, levels, modalities } from "@/content/taxonomy";
+import { ambitionIds, domainIds, levelIds, modalityIds } from "@/lib/content/ids";
+import { Tag } from "@/components/ui/Tag";
+import { Diag } from "@/components/ui/Diag";
+import { cn } from "@/lib/cn";
+
+type Mode = "formation" | "ambition";
+
+function pick<T extends string>(value: string | null, allowed: readonly T[]): T | "" {
+  return value && (allowed as readonly string[]).includes(value) ? (value as T) : "";
+}
+
+function readFilters(sp: URLSearchParams): ProgramFilters {
+  return {
+    q: (sp.get("q") ?? "").slice(0, 80),
+    domain: pick(sp.get("domaine"), domainIds),
+    level: pick(sp.get("niveau"), levelIds),
+    modality: pick(sp.get("modalite"), modalityIds),
+    ambition: pick(sp.get("ambition"), ambitionIds),
+  };
+}
+
+const paramNames: Record<keyof ProgramFilters, string> = {
+  q: "q",
+  domain: "domaine",
+  level: "niveau",
+  modality: "modalite",
+  ambition: "ambition",
+};
+
+const selectClass =
+  "h-12 w-full appearance-none border border-line-strong bg-white bg-[length:12px] bg-[right_1rem_center] bg-no-repeat pl-4 pr-10 text-[0.9375rem] text-ink focus:border-navy";
+const chevron =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230B1F3B' stroke-width='1.6' fill='none'/%3E%3C/svg%3E\")";
+
+export function FormationExplorer({ programs }: { programs: ProgramCard[] }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const [, startTransition] = useTransition();
+
+  const [filters, setFilters] = useState<ProgramFilters>(() => readFilters(new URLSearchParams(searchParams.toString())));
+  const [mode, setMode] = useState<Mode>(() => (searchParams.get("ambition") ? "ambition" : "formation"));
+  const [compare, setCompare] = useState<string[]>([]);
+  const [compareOpen, setCompareOpen] = useState(false);
+
+  const results = useMemo(() => filterPrograms(programs, filters), [programs, filters]);
+
+  function update(next: ProgramFilters) {
+    setFilters(next);
+    const sp = new URLSearchParams();
+    (Object.keys(next) as (keyof ProgramFilters)[]).forEach((k) => {
+      if (next[k]) sp.set(paramNames[k], next[k]);
+    });
+    const qs = sp.toString();
+    startTransition(() => router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false }));
+  }
+
+  const set = <K extends keyof ProgramFilters>(k: K, v: ProgramFilters[K]) => update({ ...filters, [k]: v });
+
+  function switchMode(m: Mode) {
+    setMode(m);
+    if (m === "formation" && filters.ambition) update({ ...filters, ambition: "" });
+  }
+
+  function toggleCompare(slug: string) {
+    setCompare((c) => (c.includes(slug) ? c.filter((s) => s !== slug) : c.length >= 2 ? [c[1], slug] : [...c, slug]));
+  }
+
+  const compared = compare.map((s) => programs.find((p) => p.slug === s)).filter(Boolean) as ProgramCard[];
+
+  return (
+    <div>
+      {/* Choix du mode d'exploration */}
+      <div className="flex flex-wrap items-center gap-2 border-b border-line" role="group" aria-label="Mode d'exploration">
+        {(
+          [
+            ["formation", "Par formation"],
+            ["ambition", "Par ambition"],
+          ] as const
+        ).map(([m, label]) => (
+          <button
+            key={m}
+            type="button"
+            aria-pressed={mode === m}
+            onClick={() => switchMode(m)}
+            className={cn(
+              "-mb-px min-h-12 border-b-2 px-1 mr-6 text-[1rem] font-semibold transition-colors",
+              mode === m ? "border-gold text-navy" : "border-transparent text-ink-muted hover:text-navy",
+            )}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {mode === "ambition" ? (
+        <fieldset className="mt-8">
+          <legend className="font-serif text-[1.5rem] text-navy">Qu&apos;est-ce qui te ressemble ?</legend>
+          <p className="mt-2 text-[0.9375rem] text-ink-muted">
+            Pas de test, pas de score : choisis une envie, on affiche les formations qui y mènent.
+          </p>
+          <div className="mt-6 grid gap-px bg-line sm:grid-cols-2">
+            {ambitionIds.map((id) => {
+              const checked = filters.ambition === id;
+              const count = programs.filter((p) => p.ambitions.includes(id)).length;
+              return (
+                <label
+                  key={id}
+                  className={cn(
+                    "group flex min-h-16 cursor-pointer items-center justify-between gap-4 px-5 py-4 transition-colors",
+                    checked ? "on-navy bg-navy text-white" : "bg-white hover:bg-mist",
+                  )}
+                >
+                  <span className="flex items-center gap-3">
+                    <input
+                      type="radio"
+                      name="ambition"
+                      value={id}
+                      checked={checked}
+                      onChange={() => set("ambition", id)}
+                      className="size-4 accent-[#C9A35A]"
+                    />
+                    <span className="font-serif text-[1.15rem] leading-snug">{ambitions[id].label}</span>
+                  </span>
+                  <span className={cn("shrink-0 text-[0.8125rem]", checked ? "text-gold" : "text-ink-muted")}>{count}</span>
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
+      ) : (
+        <div className="mt-8 grid gap-4 md:grid-cols-12">
+          <div className="md:col-span-12 lg:col-span-5">
+            <label htmlFor="f-q" className="mb-2 block text-[0.8125rem] font-semibold text-navy">
+              Nom ou sigle
+            </label>
+            <div className="relative">
+              <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ink-muted" />
+              <input
+                id="f-q"
+                type="search"
+                inputMode="search"
+                autoComplete="off"
+                value={filters.q}
+                maxLength={80}
+                onChange={(e) => set("q", e.target.value)}
+                placeholder="Ex. DSECG, audit, ressources humaines"
+                className="h-12 w-full border border-line-strong bg-white pl-11 pr-4 text-[0.9375rem] placeholder:text-ink-muted/80 focus:border-navy"
+              />
+            </div>
+          </div>
+          {(
+            [
+              ["domain", "Domaine", domainIds, (id: string) => domains[id as keyof typeof domains].short],
+              ["level", "Niveau", levelIds, (id: string) => levels[id as keyof typeof levels]],
+              ["modality", "Régime", modalityIds, (id: string) => modalities[id as keyof typeof modalities]],
+            ] as const
+          ).map(([key, label, ids, text]) => (
+            <div key={key} className="md:col-span-4 lg:col-span-2">
+              <label htmlFor={`f-${key}`} className="mb-2 block text-[0.8125rem] font-semibold text-navy">
+                {label}
+              </label>
+              <select
+                id={`f-${key}`}
+                value={filters[key]}
+                onChange={(e) => set(key, e.target.value as never)}
+                className={selectClass}
+                style={{ backgroundImage: chevron }}
+              >
+                <option value="">Tous</option>
+                {ids.map((id) => (
+                  <option key={id} value={id}>
+                    {text(id)}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ))}
+          <div className="flex items-end md:col-span-12 lg:col-span-1">
+            <button
+              type="button"
+              onClick={() => update({ ...emptyFilters })}
+              disabled={!hasActiveFilters(filters)}
+              className="inline-flex h-12 w-full items-center justify-center gap-2 text-[0.875rem] font-semibold text-navy underline-offset-4 hover:underline disabled:cursor-not-allowed disabled:text-ink-muted/60 disabled:no-underline lg:w-auto"
+            >
+              <RotateCcw aria-hidden="true" className="size-4" />
+              <span className="lg:sr-only">Réinitialiser les filtres</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Résultats */}
+      <div className="mt-10 flex items-baseline justify-between gap-4 border-b-2 border-navy pb-3">
+        <p aria-live="polite" className="text-[0.9375rem] text-ink">
+          <strong className="font-semibold text-navy">{results.length}</strong>{" "}
+          {results.length > 1 ? "formations" : "formation"}
+          {hasActiveFilters(filters) ? " correspondent" : ""}
+        </p>
+        {mode === "ambition" && filters.ambition && (
+          <button type="button" onClick={() => set("ambition", "")} className="text-[0.875rem] font-semibold text-navy underline underline-offset-4">
+            Voir toutes les formations
+          </button>
+        )}
+      </div>
+
+      {results.length === 0 ? (
+        <div role="status" className="py-14">
+          <p className="t-h3 flex items-start gap-3">
+            <Diag className="mt-1" /> Aucune formation ne correspond.
+          </p>
+          <p className="mt-3 max-w-[56ch] text-ink-muted">
+            Essaie un sigle (DUT, DSECG, BFA…), un mot plus court, ou retire un filtre.
+          </p>
+          <button
+            type="button"
+            onClick={() => update({ ...emptyFilters })}
+            className="mt-6 inline-flex min-h-12 items-center gap-2 border border-navy px-5 font-semibold text-navy hover:bg-navy hover:text-white"
+          >
+            <RotateCcw aria-hidden="true" className="size-4" /> Réinitialiser les filtres
+          </button>
+        </div>
+      ) : (
+        <ul>
+          {results.map((p) => {
+            const selected = compare.includes(p.slug);
+            return (
+              <li key={p.slug} className="grid gap-3 border-b border-line py-7 md:grid-cols-12 md:gap-6">
+                <div className="md:col-span-3">
+                  <p className="font-serif text-[2rem] leading-none text-navy">{p.acronym}</p>
+                  <div className="mt-3">
+                    <Tag tone={p.offer === "classes-actives" ? "neutral" : "muted"}>
+                      {p.offer === "classes-actives" ? "Classes en cours" : "Ouverture à confirmer"}
+                    </Tag>
+                  </div>
+                </div>
+                <div className="md:col-span-6">
+                  <h2 className="font-sans text-[1.0625rem] font-semibold leading-snug text-navy">
+                    <Link href={`/formations/${p.slug}`} className="hover:underline hover:decoration-gold hover:decoration-2 hover:underline-offset-4">
+                      {p.name}
+                    </Link>
+                  </h2>
+                  <p className="mt-2 line-clamp-3 text-[0.9375rem] text-ink-muted">{p.summary}</p>
+                </div>
+                <div className="flex flex-col justify-between gap-4 md:col-span-3">
+                  <dl className="space-y-1 text-[0.8125rem] text-ink">
+                    {p.levelLabel && (
+                      <div className="flex gap-2">
+                        <dt className="sr-only">Niveau</dt>
+                        <dd>{p.levelLabel}</dd>
+                      </div>
+                    )}
+                    {p.duration && (
+                      <div>
+                        <dt className="sr-only">Durée</dt>
+                        <dd>{p.duration}</dd>
+                      </div>
+                    )}
+                    {p.modalities.length > 0 && (
+                      <div>
+                        <dt className="sr-only">Régime</dt>
+                        <dd className="text-ink-muted">{p.modalities.map((m) => modalities[m]).join(" · ")}</dd>
+                      </div>
+                    )}
+                  </dl>
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <Link
+                      href={`/formations/${p.slug}`}
+                      className="inline-flex min-h-11 items-center gap-1.5 text-[0.875rem] font-semibold text-navy"
+                      aria-label={`Voir la fiche ${p.acronym}`}
+                    >
+                      <span className="link-underline">Voir la fiche</span>
+                      <ArrowUpRight aria-hidden="true" className="size-4" />
+                    </Link>
+                    <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-[0.875rem] text-ink">
+                      <input
+                        type="checkbox"
+                        checked={selected}
+                        onChange={() => toggleCompare(p.slug)}
+                        className="size-4 accent-[#0B1F3B]"
+                      />
+                      Comparer<span className="sr-only"> {p.acronym}</span>
+                    </label>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      {/* Barre de comparaison */}
+      {compare.length > 0 && (
+        <div className="on-navy sticky bottom-0 z-20 -mx-[clamp(1.125rem,0.6rem+2.6vw,3rem)] mt-8 flex flex-wrap items-center justify-between gap-3 bg-navy px-[clamp(1.125rem,0.6rem+2.6vw,3rem)] py-3 text-white">
+          <p className="text-[0.875rem]">
+            <span className="text-gold">Comparer :</span> {compared.map((p) => p.acronym).join(" et ")}
+            {compare.length === 1 && <span className="text-on-navy-muted"> — choisis une deuxième formation</span>}
+          </p>
+          <div className="flex items-center gap-2">
+            <button type="button" onClick={() => setCompare([])} className="min-h-11 px-3 text-[0.875rem] text-on-navy-muted underline underline-offset-4 hover:text-white">
+              Vider
+            </button>
+            <button
+              type="button"
+              disabled={compare.length < 2}
+              onClick={() => setCompareOpen(true)}
+              className="inline-flex min-h-11 items-center gap-2 bg-gold px-4 text-[0.875rem] font-semibold text-navy disabled:opacity-50"
+            >
+              <Columns2 aria-hidden="true" className="size-4" /> Comparer
+            </button>
+          </div>
+        </div>
+      )}
+
+      <FormationComparison open={compareOpen} onClose={() => setCompareOpen(false)} programs={compared} />
+    </div>
+  );
+}
