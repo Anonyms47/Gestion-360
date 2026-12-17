@@ -43,6 +43,16 @@ export default async function FormationsPage() {
             </div>
           </div>
         </div>
+        {/* Le mur des sigles : tous ceux du catalogue, en contour, qui glissent au défilement. Décoratif. */}
+        <div aria-hidden="true" className="overflow-hidden border-t border-line py-6 md:py-8">
+          <p className="sr-slide flex w-max gap-[0.35em] whitespace-nowrap pl-[6vw] text-[clamp(3rem,1.5rem+6vw,7rem)]">
+            {programs.map((p, i) => (
+              <span key={p.slug} className={i % 3 === 1 ? "outline-numeral [--numeral-stroke:var(--bpg-primary)]" : "outline-numeral"}>
+                {p.acronym}
+              </span>
+            ))}
+          </p>
+        </div>
       </header>
 
       <section aria-label="Explorer les formations" className="wrap py-12 md:py-16">

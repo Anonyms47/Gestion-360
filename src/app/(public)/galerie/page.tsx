@@ -45,7 +45,7 @@ export default async function GaleriePage() {
             </EmptyState>
           </div>
         ) : (
-          <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2">
+          <ul className="sr-stagger grid gap-x-8 gap-y-14 md:grid-cols-2">
             {albums.map((a, i) => (
               <li key={a.id} className={i === 0 ? "md:col-span-2" : ""}>
                 <Link href={`/galerie/${a.slug}`} className="group grid gap-5 md:grid-cols-12 md:items-end">

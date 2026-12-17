@@ -7,6 +7,7 @@ import { Kicker } from "@/components/ui/Kicker";
 import { Diag } from "@/components/ui/Diag";
 import { Tag } from "@/components/ui/Tag";
 import { Curve } from "@/components/editorial/Curve";
+import { CurveEdge } from "@/components/editorial/CurveEdge";
 import { UniverseIcon } from "@/components/editorial/UniverseIcon";
 import {
   getAlbums,
@@ -74,7 +75,7 @@ export default async function HomePage() {
                 On apprend à construire{" "}
                 <span className="relative inline-block whitespace-nowrap">
                   demain.
-                  <span aria-hidden="true" className="absolute -bottom-1 left-0 h-[0.09em] w-full bg-gold" />
+                  <span aria-hidden="true" className="ink-underline absolute -bottom-1 left-0 h-[0.09em] w-full bg-gold" />
                 </span>
               </span>
             </h1>
@@ -92,8 +93,18 @@ export default async function HomePage() {
 
           {/* Aplat bleu nuit + courbe : le repère du mandat */}
           <div className="on-navy relative -mx-[clamp(1.125rem,0.6rem+2.6vw,3rem)] bg-navy text-white lg:col-span-5 lg:mx-0 lg:-mr-[max(0px,calc((100vw-82rem)/2+3rem))]">
-            <Curve className="absolute right-0 top-[20%] hidden h-[48%] w-[85%] [mask-image:linear-gradient(to_top,transparent,black_45%)] lg:block" />
+            <Curve className="curve-draw absolute right-0 top-[20%] hidden h-[48%] w-[85%] [mask-image:linear-gradient(to_top,transparent,black_45%)] lg:block" />
             <div className="pattern-diag absolute inset-y-0 right-0 w-1/3 opacity-40" aria-hidden="true" />
+            {/* Repère vérifié (août 2005), en filigrane : l'information reste dans le texte. */}
+            <span
+              aria-hidden="true"
+              className="outline-numeral absolute left-[clamp(1.125rem,0.6rem+2.6vw,3rem)] top-1/2 hidden -translate-y-1/2 text-[clamp(7rem,3rem+9vw,13rem)] [--numeral-stroke:color-mix(in_srgb,var(--bpg-accent)_36%,transparent)] lg:block"
+            >
+              2005
+            </span>
+            {/* Les deux traits diagonaux de la charte, qui poussent au chargement */}
+            <span aria-hidden="true" className="stroke-grow absolute right-[18%] top-0 hidden h-28 w-[3px] bg-gold lg:block" />
+            <span aria-hidden="true" className="stroke-grow absolute right-[calc(18%+1.25rem)] top-0 hidden h-16 w-px bg-gold/60 [animation-delay:120ms] lg:block" />
             <div className="relative flex h-full flex-col justify-between gap-12 px-[clamp(1.125rem,0.6rem+2.6vw,3rem)] py-12 lg:px-12 lg:py-24">
               <div>
                 <p className="t-kicker text-gold">Depuis août 2005</p>
@@ -126,7 +137,7 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="grid gap-px bg-line lg:col-span-8 lg:grid-cols-5">
+          <div className="sr-rise grid gap-px bg-line lg:col-span-8 lg:grid-cols-5">
             {leadArticle ? (
               <Link href={`/actualites/${leadArticle.slug}`} className="group bg-white p-8 lg:col-span-3">
                 <Tag>À la une</Tag>
@@ -210,14 +221,15 @@ export default async function HomePage() {
           </h2>
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
-          <ol className="relative border-l border-line-strong">
+          <ol className="relative">
+            <span aria-hidden="true" className="sr-unroll-y absolute inset-y-0 left-0 w-px bg-line-strong" />
             {[
               ["Au départ", "La subdivision Tertiaire de l'ex-ENSUT."],
               ["Ensuite", "L'Institut Supérieur de Gestion, l'ISG."],
               ["Août 2005", "Le département Gestion de l'ESP, tel qu'on le connaît aujourd'hui."],
             ].map(([when, what], i) => (
-              <li key={when} className="relative pb-9 pl-8 last:pb-0">
-                <span aria-hidden="true" className={`absolute -left-[5px] top-2 size-[9px] ${i === 2 ? "bg-gold" : "bg-navy"}`} />
+              <li key={when} className="sr-rise relative pb-9 pl-8 last:pb-0">
+                <span aria-hidden="true" className={`absolute -left-[4px] top-2 size-[9px] ${i === 2 ? "sr-fill border border-gold bg-gold" : "bg-navy"}`} />
                 <p className="t-kicker text-ink-muted">{when}</p>
                 <p className="mt-2 font-serif text-[1.4rem] leading-snug text-navy">{what}</p>
               </li>
@@ -257,14 +269,14 @@ export default async function HomePage() {
               const count = programs.filter((p) => p.domains.includes(id)).length;
               if (count === 0) return null;
               return (
-                <li key={id} className="border-t border-white/15 last:border-b">
+                <li key={id} className="sr-rise border-t border-white/15 last:border-b">
                   <Link
                     href={`/formations?domaine=${id}`}
-                    className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 py-6 sm:grid-cols-[3rem_1fr_auto] md:py-7"
+                    className="row-sweep group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 py-6 sm:grid-cols-[3rem_1fr_auto] md:py-7"
                   >
                     <span className="text-[0.8125rem] font-semibold tabular-nums text-gold">{String(i + 1).padStart(2, "0")}</span>
-                    <span>
-                      <span className="block font-serif text-[1.6rem] leading-tight transition-colors group-hover:text-gold sm:text-[2rem]">
+                    <span className="row-shift">
+                      <span className="block font-serif text-[1.6rem] leading-tight transition-colors duration-200 group-hover:text-gold sm:text-[2rem]">
                         {domains[id].label}
                       </span>
                       <span className="mt-2 block max-w-[52ch] text-[0.9375rem] text-on-navy-muted">{domains[id].text}</span>
@@ -273,7 +285,7 @@ export default async function HomePage() {
                       <span className="hidden sm:inline">
                         {count} formation{count > 1 ? "s" : ""}
                       </span>
-                      <ArrowUpRight aria-hidden="true" className="size-5 text-gold transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      <ArrowUpRight aria-hidden="true" className="size-5 text-gold transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1" />
                     </span>
                   </Link>
                 </li>
@@ -283,8 +295,10 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <CurveEdge />
+
       {/* 5 — AU-DELÀ DES SALLES ---------------------------------------- */}
-      <section aria-labelledby="salles-title" className="wrap py-20 md:py-28">
+      <section aria-labelledby="salles-title" className="wrap pt-12 pb-20 md:pt-16 md:pb-28">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Kicker>Au-delà des salles</Kicker>
@@ -297,7 +311,7 @@ export default async function HomePage() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-12">
+        <div className="sr-stagger mt-14 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-12">
           {(["entrepreneuriat", "insertion", "competitions", "evenements", "bien-etre", "formation"] as UniverseId[]).map((u, i) => {
             const items = byUniverse.get(u) ?? [];
             if (items.length === 0) return null;
@@ -311,7 +325,7 @@ export default async function HomePage() {
                     : "border-t-2 border-navy pt-6 lg:col-span-5 lg:[&:nth-child(n+4)]:col-span-4"
                 }
               >
-                {wide && <Curve variant="arc" className="absolute -bottom-10 left-0 h-40 w-full opacity-70" />}
+                {wide && <Curve variant="arc" className="sr-curve absolute -bottom-10 left-0 h-40 w-full opacity-70" />}
                 <div className="relative flex items-center gap-3">
                   <UniverseIcon id={u} className={wide ? "size-7 text-gold" : "size-6 text-navy"} />
                   <h3 className={wide ? "t-h2 text-white" : "t-h3"}>{universes[u]}</h3>
@@ -374,11 +388,11 @@ export default async function HomePage() {
 
       {/* 7 — LES GÉNÉRATIONS QUI NOUS RELIENT ------------------------- */}
       <section aria-labelledby="gen-title" className="on-navy relative overflow-hidden bg-navy text-white">
-        <Curve className="absolute -right-40 -top-24 h-[26rem] w-[26rem] opacity-50" />
+        <Curve className="sr-curve absolute -right-40 -top-24 h-[26rem] w-[26rem] opacity-50" />
         <div className="wrap relative grid gap-10 py-20 md:py-28 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <Kicker light>Alumni</Kicker>
-            <h2 id="gen-title" className="t-h1 mt-6 text-white">
+            <h2 id="gen-title" className="sr-rise t-h1 mt-6 text-white">
               Ils étaient à notre place.{" "}
               <span className="italic text-gold">Aujourd&apos;hui, ils ouvrent la voie.</span>
             </h2>
@@ -413,7 +427,7 @@ export default async function HomePage() {
           <p className="font-serif text-[2.25rem] italic leading-tight text-navy sm:text-[2.75rem]">
             « {mandate?.theme ?? "L'innovation dans la continuité."} »
           </p>
-          <dl className="mt-10 grid gap-px bg-line sm:grid-cols-2">
+          <dl className="sr-stagger mt-10 grid gap-px bg-line sm:grid-cols-2">
             {[
               ["Accompagner", "Ateliers CV, photos professionnelles, visites d'entreprise, conférences."],
               ["Entreprendre", "Un projet entrepreneuriat lancé en février, accompagné jusqu'à la foire de mai."],
@@ -451,14 +465,14 @@ export default async function HomePage() {
           <ul className="mt-12 grid md:grid-cols-3">
             {spaces.map((s, i) => (
               <li key={s.id} className={i > 0 ? "border-t border-line-strong md:border-t-0 md:border-l" : ""}>
-                <Link href={s.href} className="group flex h-full flex-col gap-4 py-8 md:px-8 md:first:pl-0">
+                <Link href={s.href} className="door group flex h-full flex-col gap-4 px-5 py-8 md:px-8">
                   <span className="flex items-center justify-between">
-                    <span className="t-kicker text-ink-muted">{String(i + 1).padStart(2, "0")} · Espace</span>
-                    <Tag>En préparation</Tag>
+                    <span className="door-text t-kicker text-ink-muted">{String(i + 1).padStart(2, "0")} · Espace</span>
+                    <Tag className="door-tag">En préparation</Tag>
                   </span>
-                  <span className="font-serif text-[2.25rem] leading-none text-navy">{s.short}</span>
-                  <span className="font-serif text-[1.2rem] italic text-navy">{s.tagline}</span>
-                  <span className="mt-auto inline-flex items-center gap-2 pt-4 text-[0.9375rem] font-semibold text-navy">
+                  <span className="door-title font-serif text-[2.25rem] leading-none text-navy">{s.short}</span>
+                  <span className="door-text font-serif text-[1.2rem] italic text-navy">{s.tagline}</span>
+                  <span className="door-text mt-auto inline-flex items-center gap-2 pt-4 text-[0.9375rem] font-semibold text-navy">
                     <span className="link-underline">En savoir plus</span>
                     <ArrowUpRight aria-hidden="true" className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </span>

@@ -35,7 +35,7 @@ export default function ConnexionPage() {
             <li key={s.id} className="border-b border-line md:border-b-0 md:border-r md:last:border-r-0">
               <Link
                 href={s.href}
-                className="group flex h-full flex-col gap-6 bg-white p-7 transition-colors duration-200 hover:bg-navy md:min-h-[22rem] md:p-9"
+                className="door group flex h-full flex-col gap-6 bg-white p-7 md:min-h-[22rem] md:p-9 [&_*]:transition-colors [&_*]:duration-200"
               >
                 <span className="mb-6 flex items-center justify-between md:mb-10">
                   <span aria-hidden="true" className="font-serif text-[2.5rem] leading-none text-navy group-hover:text-gold">0{i + 1}</span>

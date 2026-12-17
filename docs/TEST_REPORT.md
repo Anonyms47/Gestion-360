@@ -58,6 +58,15 @@ arrive (3 fichiers, ≈ 113 Ko). Pistes : retirer l'italique de Playfair du pré
 Corrigés pendant l'audit : Zod embarqué dans le navigateur (violation CSP `eval` + 50 Ko inutiles), ordre des titres
 (formations), liste de définitions invalide (département), contraste des chiffres or sur blanc (connexion).
 
+## Refonte des animations (17 décembre 2026, soir)
+
+- `npm run lint`, `npm run typecheck`, `npm test` (29/29), `npm run build`, `npm run test:e2e` (67 réussis, 3 ignorés par profil) : au vert.
+- Aucun débordement horizontal sur 17 pages × 10 largeurs (320 à 1920 px).
+- Lighthouse mobile : accueil 95 / 100 / 100 / 100 (LCP 2,5 s), formations 93 / 100 / 100 / 100 (LCP 3,1 s), BPG 92 / 100 / 100 / 100 (LCP 3,1 s).
+- Vérifié dans Chromium : balayage des boutons, portes des espaces, lignes de domaines, transitions entre pages (déclenchées à chaque lien interne), aucune erreur console.
+- Avec `prefers-reduced-motion: reduce` : tous les contenus visibles, aucun mouvement.
+- Non vérifié : Safari et Firefox. Sans support des animations pilotées par le défilement ou des View Transitions, ces effets ne jouent pas et le contenu reste visible.
+
 ## Non testé
 
 - Lecteurs d'écran réels (NVDA, VoiceOver, TalkBack) : seule l'analyse automatique et le clavier ont été vérifiés.

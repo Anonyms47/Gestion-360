@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState, useTransition } from "react";
+import { useMemo, useState, useTransition, ViewTransition } from "react";
 import { ArrowUpRight, Columns2, RotateCcw, Search } from "lucide-react";
 import { emptyFilters, filterPrograms, hasActiveFilters, type ProgramCard, type ProgramFilters } from "./filter";
 import { FormationComparison } from "./FormationComparison";
@@ -234,9 +234,12 @@ export function FormationExplorer({ programs }: { programs: ProgramCard[] }) {
           {results.map((p) => {
             const selected = compare.includes(p.slug);
             return (
-              <li key={p.slug} className="grid gap-3 border-b border-line py-7 md:grid-cols-12 md:gap-6">
+              <li key={p.slug} className="group/row relative grid gap-3 border-b border-line py-7 md:grid-cols-12 md:gap-6">
+                <span aria-hidden="true" className="absolute -left-4 top-7 hidden h-8 w-[3px] origin-bottom skew-x-[-22deg] scale-y-0 bg-gold transition-transform duration-200 ease-out group-hover/row:scale-y-100 md:block" />
                 <div className="md:col-span-3">
-                  <p className="font-serif text-[2rem] leading-none text-navy">{p.acronym}</p>
+                  <ViewTransition name={`sigle-${p.slug}`} share="morph" default="none">
+                    <p className="w-fit font-serif text-[2rem] leading-none text-navy">{p.acronym}</p>
+                  </ViewTransition>
                   <div className="mt-3">
                     <Tag tone={p.offer === "classes-actives" ? "neutral" : "muted"}>
                       {p.offer === "classes-actives" ? "Classes en cours" : "Ouverture à confirmer"}

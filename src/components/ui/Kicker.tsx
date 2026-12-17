@@ -5,7 +5,7 @@ import { Diag } from "./Diag";
 export function Kicker({ children, light = false, className }: { children: React.ReactNode; light?: boolean; className?: string }) {
   return (
     <p className={cn("t-kicker flex items-center gap-3", light ? "text-gold" : "text-navy", className)}>
-      <Diag className="h-[1.1em]" />
+      <Diag className="sr-diag h-[1.1em]" />
       <span>{children}</span>
     </p>
   );

@@ -28,6 +28,7 @@ export default async function ProjectPage({ params }: PageProps<"/projets/[slug]
 
   return (
     <article>
+      <div aria-hidden="true" className="read-progress" />
       <header className="on-navy bg-navy text-white">
         <div className="wrap pt-8 pb-14">
           <Breadcrumb items={[{ label: "Projets", href: "/projets" }, { label: p.name }]} light />

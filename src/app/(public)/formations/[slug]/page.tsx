@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -86,9 +87,11 @@ export default async function ProgramPage({ params }: PageProps<"/formations/[sl
               <div className="flex flex-wrap items-center gap-3">
                 <Kicker>{p.domains.map((d) => domains[d].short).join(" · ")}</Kicker>
               </div>
-              <p className="mt-6 font-serif text-[clamp(3.5rem,2rem+7vw,7.5rem)] leading-[0.9] tracking-[-0.02em] text-navy" aria-hidden="true">
-                {p.acronym}
-              </p>
+              <ViewTransition name={`sigle-${p.slug}`} share="morph" default="none">
+                <p className="mt-6 w-fit font-serif text-[clamp(3.5rem,2rem+7vw,7.5rem)] leading-[0.9] tracking-[-0.02em] text-navy" aria-hidden="true">
+                  {p.acronym}
+                </p>
+              </ViewTransition>
               <h1 className="mt-5 max-w-[30ch] font-sans text-[1.25rem] font-semibold leading-snug text-navy sm:text-[1.5rem]">
                 <span className="sr-only">{p.acronym} — </span>
                 {p.name}

@@ -41,12 +41,23 @@ export default async function AlumniPage() {
               </h1>
             </div>
           </div>
+          {/* Le fil des générations : un même trait relie les trois temps. Décoratif. */}
+          <div aria-hidden="true" className="relative mt-14 md:mt-20">
+            <svg viewBox="0 0 1200 80" preserveAspectRatio="none" className="curve-draw block h-16 w-full md:h-20">
+              <path d="M0 70 C 300 70, 420 18, 640 22 S 1000 60, 1200 8" fill="none" stroke="#C9A35A" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+            </svg>
+            <ol className="mt-4 grid gap-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-ink-muted md:grid-cols-3 md:gap-4">
+              <li>Hier, étudiant</li>
+              <li className="md:text-center">Aujourd&apos;hui, alumni</li>
+              <li className="text-navy md:text-right">Demain, celui qui ouvre la voie</li>
+            </ol>
+          </div>
         </div>
       </header>
 
       {/* Le réseau et la transmission */}
       <section aria-labelledby="reseau" className="on-navy relative overflow-hidden bg-navy text-white">
-        <Curve className="absolute -right-24 bottom-0 h-full w-[34rem] opacity-60" />
+        <Curve className="sr-curve absolute -right-24 bottom-0 h-full w-[34rem] opacity-60" />
         <div className="wrap relative grid gap-12 py-20 md:py-24 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Kicker light>Le réseau</Kicker>
@@ -115,10 +126,10 @@ export default async function AlumniPage() {
           <h2 id="contribuer" className="t-h2 mt-5 max-w-[22ch]">
             Trois façons de rester dans l&apos;histoire.
           </h2>
-          <ol className="mt-12 grid gap-px bg-line-strong md:grid-cols-3">
+          <ol className="sr-stagger mt-12 grid gap-px bg-line-strong md:grid-cols-3">
             {contributions.map(([t, d], i) => (
               <li key={t} className="bg-mist p-7 md:p-8">
-                <span className="font-serif text-[2.5rem] leading-none text-gold [-webkit-text-stroke:0.5px_#0B1F3B]" aria-hidden="true">
+                <span className="outline-numeral block text-[5rem] [--numeral-stroke:var(--bpg-primary)]" aria-hidden="true">
                   {i + 1}
                 </span>
                 <h3 className="t-h3 mt-4">{t}</h3>

@@ -2,6 +2,14 @@
 
 **État : non déployé.** Le site est prêt pour une validation interne, pas pour une mise en ligne publique.
 
+## État actuel (17 décembre 2026)
+
+- Projet Vercel `gestion-360`, relié au dépôt GitHub : chaque push sur `main` redéploie la production, chaque autre branche crée une préversion.
+- Adresse de production : https://gestion-360-olive.vercel.app (déploiement du commit `9863608`).
+- Variables définies : `NEXT_PUBLIC_SITE_URL` (production), `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (production et préversions). Aucune clé secrète, `CONTACT_DELIVERY` absent : le formulaire de contact reste en état « non disponible ».
+- Vérifié après déploiement : 17 routes en 200, `/espace/*` redirigé vers `/connexion/*`, vraie 404, en-têtes de sécurité et CSP présents, polices chargées, aucune erreur console ni débordement (1440 px et 375 px).
+- **Attention** : l'adresse de production est publique et `robots.txt` autorise l'indexation. Le site sert à la validation interne ; ne pas diffuser le lien largement avant de lever les points bloquants ci-dessous.
+
 ## Avant la mise en ligne publique (bloquant)
 
 1. Mentions légales et confidentialité complétées et validées (éléments entre crochets).

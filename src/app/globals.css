@@ -294,3 +294,322 @@
     top: 1rem;
   }
 }
+
+/* =====================================================================
+ * MOUVEMENT
+ * Trois gestes seulement, tous tirés de la charte :
+ *   1. le trait diagonal qui balaie (boutons, lignes de liste) ;
+ *   2. la courbe qui se trace (repères décoratifs) ;
+ *   3. le filet qui se déroule (règles, frises).
+ * Aucun contenu n'est masqué en attendant une animation : les apparitions
+ * suivent la position de défilement (CSS scroll-driven), ne tournent que si
+ * le navigateur les gère et si l'utilisateur n'a pas demandé moins de mouvement.
+ * ===================================================================== */
+
+@layer components {
+  /* 1. Balayage diagonal : un aplat incliné traverse le bouton au survol. */
+  .sweep {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transition: color var(--duration-slow) var(--ease-out), border-color var(--duration-slow) var(--ease-out);
+  }
+  .sweep::before {
+    content: "";
+    position: absolute;
+    inset: 0 -30%;
+    z-index: -1;
+    background: var(--sweep-color, var(--bpg-accent));
+    transform: translateX(-102%) skewX(-22deg);
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+  .sweep:hover::before,
+  .sweep:focus-visible::before {
+    transform: translateX(0) skewX(-22deg);
+  }
+
+  /* Ligne de liste : fond qui glisse en diagonale, titre qui avance d'un cran. */
+  .row-sweep {
+    position: relative;
+    isolation: isolate;
+  }
+  .row-sweep::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 -1.5rem;
+    z-index: -1;
+    background: var(--row-sweep-color, color-mix(in srgb, white 6%, transparent));
+    clip-path: polygon(0 0, 0 0, -3rem 100%, -3rem 100%);
+    transition: clip-path var(--duration-slow) var(--ease-out);
+  }
+  .row-sweep:hover::before,
+  .row-sweep:focus-visible::before {
+    clip-path: polygon(0 0, calc(100% + 3rem) 0, 100% 100%, -3rem 100%);
+  }
+  .row-sweep .row-shift {
+    transition: transform var(--duration-slow) var(--ease-out), color var(--duration-base) var(--ease-out);
+  }
+  .row-sweep:hover .row-shift,
+  .row-sweep:focus-visible .row-shift {
+    transform: translateX(0.5rem);
+  }
+
+  /* Filet or sous un mot : se déroule une fois, au chargement (décoratif). */
+  .ink-underline {
+    transform-origin: left center;
+    animation: unroll 900ms var(--ease-out) 350ms both;
+  }
+
+  /* 2. La courbe se trace de gauche à droite, comme elle monte. */
+  .curve-draw {
+    animation: curve-draw 1400ms cubic-bezier(0.6, 0.05, 0.2, 1) 150ms both;
+  }
+
+  /* Traits diagonaux qui poussent depuis le bas (décoratifs). */
+  .stroke-grow {
+    transform-origin: bottom center;
+    animation: stroke-grow 1000ms var(--ease-out) both;
+  }
+
+  /* Chiffre ou année en filigrane : contour seul, jamais porteur d'information. */
+  .outline-numeral {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--numeral-stroke, color-mix(in srgb, var(--bpg-primary) 14%, transparent));
+    user-select: none;
+  }
+
+  /* Barre de lecture (articles) */
+  .read-progress {
+    position: fixed;
+    inset: var(--header-height) 0 auto 0;
+    height: 3px;
+    z-index: var(--z-header);
+    background: var(--bpg-accent);
+    transform-origin: left;
+    transform: scaleX(0);
+    pointer-events: none;
+  }
+}
+
+@keyframes unroll {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes curve-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes stroke-grow {
+  from { transform: scaleY(0) skewX(-22deg); }
+  to { transform: scaleY(1) skewX(-22deg); }
+}
+@keyframes sr-rise {
+  from { opacity: 0; transform: translateY(1.75rem); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sr-unroll {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes sr-unroll-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes sr-drift {
+  from { transform: translateY(2.5rem); }
+  to { transform: translateY(-2.5rem); }
+}
+@keyframes sr-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-18%); }
+}
+@keyframes sr-fill {
+  from { background-color: transparent; }
+  to { background-color: var(--bpg-accent); }
+}
+@keyframes sr-header {
+  from { box-shadow: 0 0 0 0 transparent; }
+  to { box-shadow: 0 6px 18px -14px color-mix(in srgb, var(--bpg-primary) 60%, transparent); }
+}
+@keyframes sr-progress {
+  to { transform: scaleX(1); }
+}
+
+/* 3. Apparitions liées au défilement. Sans support, à l'impression ou avec
+ * « moins de mouvement » : tout reste visible, rien n'est animé. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sr-rise,
+    .sr-stagger > * {
+      animation: sr-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .sr-stagger > :nth-child(2) { animation-range: entry 8% entry 98%; }
+    .sr-stagger > :nth-child(3) { animation-range: entry 16% entry 100%; }
+    .sr-stagger > :nth-child(n + 4) { animation-range: entry 22% entry 100%; }
+
+    .sr-unroll {
+      transform-origin: left center;
+      animation: sr-unroll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    .sr-unroll-y {
+      transform-origin: top center;
+      animation: sr-unroll-y linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+    .sr-fill {
+      animation: sr-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 40%;
+    }
+    .sr-drift {
+      animation: sr-drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    .sr-slide {
+      animation: sr-slide linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    .sr-curve {
+      animation: curve-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+    .sr-diag {
+      transform-origin: bottom center;
+      animation: stroke-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 20%;
+    }
+    .site-header {
+      animation: sr-header linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 8rem;
+    }
+    .read-progress {
+      animation: sr-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* Menu mobile : les rubriques arrivent l'une après l'autre (≈ 260 ms au total). */
+@media (prefers-reduced-motion: no-preference) {
+  .menu-item {
+    animation: vt-fade 220ms var(--ease-out) both, menu-slide 260ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 28ms);
+  }
+  .menu-panel {
+    animation: menu-open 260ms var(--ease-out) both;
+  }
+}
+@keyframes menu-slide {
+  from { transform: translateX(-0.75rem); }
+  to { transform: none; }
+}
+@keyframes menu-open {
+  from { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+
+/* Sans défilement piloté, la barre de lecture n'a pas de sens : on la cache. */
+@supports not (animation-timeline: scroll()) {
+  .read-progress { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .read-progress { display: none; }
+}
+
+/* ---------------------------------------------------------------------
+ * Transitions entre pages (View Transitions, via React <ViewTransition>)
+ * La page sortante s'efface vite ; la nouvelle monte d'un cran.
+ * L'en-tête reste fixe : c'est le repère.
+ * ------------------------------------------------------------------- */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(.page-out) {
+  animation: 140ms ease-in both vt-fade reverse;
+}
+::view-transition-new(.page-in) {
+  animation:
+    240ms var(--ease-out) 100ms both vt-fade,
+    320ms var(--ease-out) 60ms both vt-rise;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+::view-transition-group(.morph) {
+  animation-duration: 380ms;
+  animation-timing-function: var(--ease-out);
+}
+@keyframes vt-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes vt-rise {
+  from { transform: translateY(14px); }
+  to { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* Hors couche : doit l'emporter sur les utilitaires de couleur (text-navy…). */
+/* Porte d'espace : l'aplat bleu nuit monte, bord supérieur en diagonale. */
+.door {
+  position: relative;
+  isolation: isolate;
+}
+.door::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bpg-primary);
+  clip-path: polygon(0 130%, 100% 100%, 100% 130%, 0 130%);
+  transition: clip-path var(--duration-slow) var(--ease-out);
+}
+.door:hover::before,
+.door:focus-visible::before {
+  clip-path: polygon(0 0, 100% -30%, 100% 130%, 0 130%);
+}
+.door .door-title,
+.door .door-text,
+.door .door-tag {
+  transition: color var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out);
+}
+.door:hover .door-title,
+.door:focus-visible .door-title,
+.door:hover .door-text,
+.door:focus-visible .door-text {
+  color: white;
+}
+.door:hover .door-tag,
+.door:focus-visible .door-tag {
+  color: var(--bpg-accent);
+  border-color: var(--bpg-accent);
+}
+

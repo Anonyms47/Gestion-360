@@ -14,7 +14,13 @@ const routes = [
 export function NotFoundContent() {
   return (
     <section className="on-navy relative overflow-hidden border-b border-white/10 bg-navy text-white">
-      <Curve className="absolute -bottom-48 -left-48 h-[26rem] w-[32rem] opacity-30" />
+      <Curve className="curve-draw absolute -bottom-48 -left-48 h-[26rem] w-[32rem] opacity-30" />
+      <span
+        aria-hidden="true"
+        className="outline-numeral absolute -right-[0.05em] top-1/2 hidden -translate-y-1/2 text-[clamp(12rem,8rem+14vw,26rem)] [--numeral-stroke:color-mix(in_srgb,var(--bpg-accent)_26%,transparent)] lg:block"
+      >
+        404
+      </span>
       <div className="wrap relative grid gap-12 py-24 md:py-32 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <Kicker light>Erreur 404</Kicker>
@@ -35,9 +41,9 @@ export function NotFoundContent() {
           <ul className="border-t border-white/20">
             {routes.map(([href, label]) => (
               <li key={href} className="border-b border-white/20">
-                <Link href={href} className="flex min-h-14 items-center justify-between font-serif text-[1.25rem] text-white hover:text-gold">
-                  {label}
-                  <span aria-hidden="true" className="h-4 w-px skew-x-[-22deg] bg-gold" />
+                <Link href={href} className="row-sweep group flex min-h-14 items-center justify-between font-serif text-[1.25rem] text-white hover:text-gold">
+                  <span className="row-shift">{label}</span>
+                  <span aria-hidden="true" className="h-4 w-px skew-x-[-22deg] bg-gold transition-all duration-200 group-hover:h-6 group-hover:w-[3px]" />
                 </Link>
               </li>
             ))}

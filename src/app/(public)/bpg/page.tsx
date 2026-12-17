@@ -31,14 +31,26 @@ export default async function BpgPage() {
     <>
       {/* Couverture de rapport */}
       <header className="on-navy relative overflow-hidden bg-navy text-white">
-        <Curve className="absolute -right-16 top-10 hidden h-[34rem] w-[34rem] opacity-70 md:block" />
+        <Curve className="curve-draw absolute -right-16 top-10 hidden h-[34rem] w-[34rem] opacity-70 md:block" />
+        {mandate && (
+          <span
+            aria-hidden="true"
+            className="outline-numeral absolute -bottom-[0.1em] right-[4%] hidden text-[clamp(8rem,4rem+12vw,17rem)] [--numeral-stroke:color-mix(in_srgb,var(--bpg-accent)_34%,transparent)] lg:block"
+          >
+            {mandate.startYear}
+          </span>
+        )}
         <div className="pattern-diag absolute inset-y-0 left-0 w-24 opacity-40" aria-hidden="true" />
         <div className="wrap relative pt-8 pb-20 md:pb-28">
           <Breadcrumb items={[{ label: "Le BPG" }]} light />
           <div className="mt-16 max-w-[56rem]">
             <Kicker light>BPG — Bureau des Gestionnaires</Kicker>
             <h1 className="t-display mt-7 text-white">
-              De l&apos;engagement <span className="italic text-gold">à l&apos;action.</span>
+              De l&apos;engagement{" "}
+              <span className="relative inline-block italic text-gold">
+                à l&apos;action.
+                <span aria-hidden="true" className="ink-underline absolute -bottom-1 left-0 h-[0.07em] w-full bg-gold" />
+              </span>
             </h1>
           </div>
           {mandate && (

@@ -1,3 +1,4 @@
+import { Curve } from "@/components/editorial/Curve";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
@@ -44,14 +45,18 @@ export default async function VieEtudiantePage() {
   return (
     <>
       {/* Bandeau de magazine */}
-      <header className="on-navy bg-navy text-white">
-        <div className="wrap pt-8 pb-12 md:pb-16">
+      <header className="on-navy relative overflow-hidden bg-navy text-white">
+        <Curve className="curve-draw absolute -right-10 top-6 hidden h-[24rem] w-[30rem] opacity-80 [mask-image:linear-gradient(to_top,transparent,black_40%)] md:block" />
+        <div className="wrap relative pt-8 pb-12 md:pb-16">
           <Breadcrumb items={[{ label: "Vie étudiante" }]} light />
           <div className="mt-12 flex flex-col justify-between gap-6 border-b border-white/20 pb-8 md:flex-row md:items-end">
             <h1 className="font-serif text-[clamp(3rem,1.6rem+6vw,7rem)] leading-[0.92] tracking-[-0.02em] text-white">
               Au-delà
               <br />
-              <span className="italic text-gold">des salles.</span>
+              <span className="relative inline-block italic text-gold">
+                des salles.
+                <span aria-hidden="true" className="ink-underline absolute -bottom-1 left-0 h-[0.06em] w-full bg-gold" />
+              </span>
             </h1>
             <p className="max-w-[34ch] text-on-navy-muted">
               Le magazine des gestionnaires : ce qu&apos;on organise, ce qu&apos;on construit, ce qu&apos;on vit ensemble.
@@ -61,9 +66,10 @@ export default async function VieEtudiantePage() {
             <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
               {rubrics.map((r) => (
                 <li key={r.href}>
-                  <Link href={r.href} className="group block">
-                    <span className="flex items-center gap-2 font-semibold text-white group-hover:text-gold">
-                      {r.label} <ArrowUpRight aria-hidden="true" className="size-4 text-gold" />
+                  <Link href={r.href} className="row-sweep group block py-2">
+                    <span className="row-shift flex items-center gap-2 font-semibold text-white group-hover:text-gold">
+                      {r.label}{" "}
+                      <ArrowUpRight aria-hidden="true" className="size-4 text-gold transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </span>
                     <span className="mt-1 block text-[0.8125rem] text-on-navy-muted">{r.text}</span>
                   </Link>
