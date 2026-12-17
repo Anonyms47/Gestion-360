@@ -92,7 +92,7 @@ export default async function HomePage() {
 
           {/* Aplat bleu nuit + courbe : le repère du mandat */}
           <div className="on-navy relative -mx-[clamp(1.125rem,0.6rem+2.6vw,3rem)] bg-navy text-white lg:col-span-5 lg:mx-0 lg:-mr-[max(0px,calc((100vw-82rem)/2+3rem))]">
-            <Curve className="absolute right-0 top-[24%] hidden h-[46%] w-[80%] lg:block" />
+            <Curve className="absolute right-0 top-[20%] hidden h-[48%] w-[85%] [mask-image:linear-gradient(to_top,transparent,black_45%)] lg:block" />
             <div className="pattern-diag absolute inset-y-0 right-0 w-1/3 opacity-40" aria-hidden="true" />
             <div className="relative flex h-full flex-col justify-between gap-12 px-[clamp(1.125rem,0.6rem+2.6vw,3rem)] py-12 lg:px-12 lg:py-24">
               <div>

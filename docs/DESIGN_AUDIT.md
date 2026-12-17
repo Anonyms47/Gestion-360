@@ -1,11 +1,11 @@
 # Audit design et anti-générique
 
-Noté sans complaisance, sur ce qui a pu être vérifié. Limite majeure : **ni la planche de charte ni le logo
-n'ont été fournis**, et **aucune photographie authentique** n'existe encore.
+Noté sans complaisance, sur ce qui a pu être vérifié. La planche d'identité a été reçue et le logo intégré
+(version provisoire extraite de la planche). Limite restante : **aucune photographie authentique** n'existe encore.
 
 | Critère | Points | Note | Justification |
 |---|---:|---:|---|
-| Fidélité à la charte BPG | 15 | 11 | Palette, typographies, trait diagonal et courbe appliqués partout, centralisés en tokens. Mais le logo est absent et la conformité n'a pas pu être confrontée à la planche. |
+| Fidélité à la charte BPG | 15 | 13 | Confrontée à la planche : palette, typographies, logo et ses variantes, trait diagonal, courbe à deux lames, motif, icônes d'univers. Retenu : logo en raster provisoire (pas de SVG), courbe adaptée au fond bleu nuit (voile clair au lieu de la lame bleu nuit). |
 | Originalité des compositions | 15 | 13 | Chaque page a sa structure (index typographique des domaines, frise, rapport d'activité, couverture magazine, trois portes). Restent quelques sections texte + colonne assez classiques (Alumni, légales). |
 | Authenticité des contenus | 15 | 15 | Aucune personne, chiffre, date, témoignage ou partenaire inventé ; sources affichées ; prévisionnel signalé. |
 | Qualité typographique | 10 | 9 | Hiérarchie Playfair / Montserrat nette, italique utilisé pour le relief, mesure de lecture tenue, espaces insécables. |
@@ -15,7 +15,7 @@ n'ont été fournis**, et **aucune photographie authentique** n'existe encore.
 | Cohérence graphique | 5 | 5 | Mêmes composants, mêmes tokens, compositions variées. |
 | Qualité des interactions | 5 | 4 | Transitions courtes, focus soignés, modales natives. Pas d'animation éditoriale (choix assumé). |
 | Attention aux détails | 5 | 4 | États vides, 404, statuts accessibles. Quelques ajustements restent possibles (voir P2). |
-| **Total évaluable** | **90** | **79 / 90 ≈ 88 %** | Objectif 90 % non atteint, principalement à cause de la charte non vérifiable et du logo absent. |
+| **Total évaluable** | **90** | **81 / 90 = 90 %** | Objectif atteint de justesse. Le principal levier restant : de vraies photographies. |
 
 ## Questions de contrôle
 

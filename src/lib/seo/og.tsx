@@ -10,14 +10,17 @@ const fontsPromise = Promise.all([
   readFile(join(fontsDir, "PlayfairDisplay-SemiBold.ttf")),
   readFile(join(fontsDir, "Montserrat-SemiBold.ttf")),
 ]);
+const logoPromise = readFile(join(process.cwd(), "public/brand/bpg-logo-blanc.png")).then(
+  (b) => `data:image/png;base64,${b.toString("base64")}`,
+);
 
 /**
  * Image de partage (WhatsApp, réseaux) : composition typographique aux
  * couleurs de la charte. Aucune photographie générée.
- * Le logo BPG y sera ajouté quand le fichier officiel sera fourni.
+ * Logo BPG blanc (version provisoire extraite de la planche).
  */
 export async function renderOgImage({ kicker, title }: { kicker: string; title: string }) {
-  const [playfair, montserrat] = await fontsPromise;
+  const [[playfair, montserrat], logo] = await Promise.all([fontsPromise, logoPromise]);
   const size = title.length > 70 ? 54 : title.length > 40 ? 64 : 76;
   return new ImageResponse(
     (
@@ -40,8 +43,8 @@ export async function renderOgImage({ kicker, title }: { kicker: string; title: 
           viewBox="0 0 1200 630"
           style={{ position: "absolute", top: 0, left: 0 }}
         >
-          <path d="M760 660 C 900 420, 1040 300, 1260 250" stroke="#C9A35A" strokeWidth="6" fill="none" />
-          <path d="M840 660 C 960 470, 1080 380, 1260 350" stroke="#C9A35A" strokeOpacity="0.35" strokeWidth="2" fill="none" />
+          <path d="M700 630 C 820 440, 1000 300, 1200 236 C 1000 330, 860 460, 790 630 Z" fill="#FFFFFF" fillOpacity="0.07" />
+          <path d="M900 630 C 980 500, 1080 420, 1200 380 C 1090 440, 1010 520, 962 630 Z" fill="#C9A35A" />
         </svg>
         <div style={{ display: "flex", alignItems: "center", gap: 18, color: "#C9A35A", fontSize: 24, letterSpacing: 4, textTransform: "uppercase" }}>
           <div style={{ width: 10, height: 30, background: "#C9A35A", transform: "skewX(-22deg)" }} />
@@ -51,9 +54,12 @@ export async function renderOgImage({ kicker, title }: { kicker: string; title: 
           {title}
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", color: "white", fontSize: 24 }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-            <div style={{ fontFamily: "Playfair Display", fontSize: 38 }}>Gestion 360</div>
-            <div style={{ color: "#C9A35A", fontSize: 20, letterSpacing: 2 }}>UNE INITIATIVE DU BPG</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={logo} width={160} height={96} alt="" />
+            <div style={{ fontFamily: "Playfair Display", fontSize: 34, borderLeft: "1px solid rgba(255,255,255,0.3)", paddingLeft: 24 }}>
+              Gestion 360
+            </div>
           </div>
         </div>
       </div>

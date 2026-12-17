@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "./BrandLogo";
+import { Curve } from "@/components/editorial/Curve";
 import { mainNav, spaces } from "@/lib/navigation";
 import { siteSettingsData } from "@/content/site";
 
@@ -22,10 +23,7 @@ export function Footer() {
   return (
     <footer className="on-navy relative overflow-hidden bg-navy text-white">
       {/* La courbe bleu nuit et or : continuité */}
-      <svg aria-hidden="true" className="pointer-events-none absolute -right-28 -top-16 h-[22rem] w-auto opacity-80" viewBox="0 0 600 700" fill="none">
-        <path d="M80 720 C 180 420, 360 220, 640 140" stroke="#C9A35A" strokeWidth="3" />
-        <path d="M170 720 C 260 470, 420 300, 640 240" stroke="#C9A35A" strokeOpacity="0.28" strokeWidth="1.5" />
-      </svg>
+      <Curve className="absolute -right-10 -top-6 h-[16rem] w-[22rem] opacity-90 [mask-image:linear-gradient(to_top,transparent,black_50%)]" />
 
       <div className="wrap relative pt-16 pb-10 md:pt-24">
         <p className="t-h2 max-w-[18ch] font-serif text-white">
@@ -34,7 +32,7 @@ export function Footer() {
 
         <div className="mt-14 grid gap-12 border-t border-white/15 pt-12 md:grid-cols-12">
           <div className="md:col-span-4">
-            <BrandLogo variant="white" />
+            <BrandLogo variant="white" size="lg" />
             <p className="mt-6 max-w-[34ch] text-[0.9375rem] leading-relaxed text-on-navy-muted">
               Gestion 360 est une initiative du BPG dédiée à la communauté du département Gestion de l&apos;ESP.
             </p>

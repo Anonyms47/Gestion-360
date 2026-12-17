@@ -1,13 +1,13 @@
-import { Briefcase, CalendarDays, GraduationCap, HeartHandshake, Lightbulb, Trophy, type LucideProps } from "lucide-react";
+import { CalendarDays, ChartColumnIncreasing, GraduationCap, HeartPulse, Trophy, Users, type LucideProps } from "lucide-react";
 import type { UniverseId } from "@/lib/content/schema";
 
-/** Iconographie linéaire des univers de la charte (un seul style d'icônes). */
+/** Iconographie linéaire des univers, alignée sur la planche BPG (un seul style d'icônes). */
 const icons: Record<UniverseId, React.ComponentType<LucideProps>> = {
   formation: GraduationCap,
-  entrepreneuriat: Lightbulb,
-  insertion: Briefcase,
+  entrepreneuriat: ChartColumnIncreasing,
+  insertion: Users,
   competitions: Trophy,
-  "bien-etre": HeartHandshake,
+  "bien-etre": HeartPulse,
   evenements: CalendarDays,
 };
 
