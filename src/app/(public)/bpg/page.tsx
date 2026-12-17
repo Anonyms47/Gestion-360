@@ -1,0 +1,217 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { getCurrentMandate, getMandates } from "@/lib/content/repository";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { Kicker } from "@/components/ui/Kicker";
+import { TextLink } from "@/components/ui/TextLink";
+import { ButtonLink } from "@/components/ui/Button";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { Diag } from "@/components/ui/Diag";
+import { AnnualRoadmap } from "@/components/editorial/AnnualRoadmap";
+import { Curve } from "@/components/editorial/Curve";
+import { Media } from "@/components/editorial/Media";
+import { roadmapStatusIds } from "@/lib/content/schema";
+import { roadmapStatuses } from "@/content/taxonomy";
+import { pageMetadata } from "@/lib/seo/metadata";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Le BPG — Bureau des Gestionnaires",
+  description:
+    "Le Bureau des Gestionnaires : son rôle, le mandat 2026-2027 « L'innovation dans la continuité », sa feuille de route et ses actions.",
+  path: "/bpg",
+});
+
+export default async function BpgPage() {
+  const [mandate, mandates] = await Promise.all([getCurrentMandate(), getMandates()]);
+  const previous = mandates.filter((m) => !m.current);
+  const counts = roadmapStatusIds.map((s) => [s, mandate?.roadmap.filter((a) => a.status === s).length ?? 0] as const);
+  const members = mandate?.members.filter((m) => m.consent) ?? [];
+
+  return (
+    <>
+      {/* Couverture de rapport */}
+      <header className="on-navy relative overflow-hidden bg-navy text-white">
+        <Curve className="absolute -right-16 top-10 hidden h-[34rem] w-[34rem] opacity-70 md:block" />
+        <div className="pattern-diag absolute inset-y-0 left-0 w-24 opacity-40" aria-hidden="true" />
+        <div className="wrap relative pt-8 pb-20 md:pb-28">
+          <Breadcrumb items={[{ label: "Le BPG" }]} light />
+          <div className="mt-16 max-w-[56rem]">
+            <Kicker light>BPG — Bureau des Gestionnaires</Kicker>
+            <h1 className="t-display mt-7 text-white">
+              De l&apos;engagement <span className="italic text-gold">à l&apos;action.</span>
+            </h1>
+          </div>
+          {mandate && (
+            <dl className="mt-16 grid max-w-[56rem] gap-8 border-t border-white/20 pt-8 sm:grid-cols-3">
+              <div>
+                <dt className="t-kicker text-on-navy-muted">Mandat</dt>
+                <dd className="mt-2 font-serif text-[1.6rem]">
+                  {mandate.startYear}–{mandate.endYear}
+                </dd>
+              </div>
+              <div className="sm:col-span-2">
+                <dt className="t-kicker text-on-navy-muted">Thème</dt>
+                <dd className="mt-2 font-serif text-[1.6rem] italic text-gold">{mandate.theme}</dd>
+              </div>
+            </dl>
+          )}
+        </div>
+      </header>
+
+      {/* Raison d'être + engagement */}
+      <section aria-labelledby="raison" className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <Kicker>Notre raison d&apos;être</Kicker>
+          <h2 id="raison" className="t-h2 mt-6">
+            Faire vivre la communauté, et la transmettre.
+          </h2>
+        </div>
+        <div className="space-y-5 text-[1.0625rem] leading-relaxed lg:col-span-6 lg:col-start-7">
+          <p>
+            Le BPG réunit des étudiants du département Gestion qui s&apos;engagent, le temps d&apos;un mandat, pour
+            leurs camarades : accueillir, accompagner vers l&apos;emploi, encourager l&apos;entrepreneuriat, organiser
+            les moments qui font une promotion.
+          </p>
+          {mandate && <p className="text-ink">{mandate.intro}</p>}
+        </div>
+      </section>
+
+      {/* Ceux qui s'engagent + nos équipes */}
+      <section aria-label="L'équipe du mandat" className="border-y border-line bg-mist">
+        <div className="wrap grid gap-14 py-20 md:py-24 lg:grid-cols-2">
+          <div>
+            <Kicker>Ceux qui s&apos;engagent</Kicker>
+            <h2 className="t-h3 mt-5">Les membres du bureau</h2>
+            <div className="mt-8">
+              {members.length > 0 ? (
+                <ul className="grid gap-6 sm:grid-cols-2">
+                  {members.map((m) => (
+                    <li key={m.id}>
+                      {m.photo && <Media media={m.photo} ratio="aspect-square" sizes="25vw" className="mb-3" />}
+                      <p className="font-semibold text-navy">{m.name}</p>
+                      <p className="text-[0.875rem] text-ink-muted">{m.role}</p>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <EmptyState title="Présentation de l'équipe à venir.">
+                  Les noms, fonctions et photos des membres seront publiés une fois transmis par le BPG, avec
+                  l&apos;accord de chacun.
+                </EmptyState>
+              )}
+            </div>
+          </div>
+          <div>
+            <Kicker>Nos équipes</Kicker>
+            <h2 className="t-h3 mt-5">Les commissions</h2>
+            <div className="mt-8">
+              {mandate && mandate.commissions.length > 0 ? (
+                <dl className="divide-y divide-line border-y border-line">
+                  {mandate.commissions.map((c) => (
+                    <div key={c.id} className="py-4">
+                      <dt className="font-semibold text-navy">{c.name}</dt>
+                      <dd className="mt-1 text-[0.9375rem] text-ink-muted">{c.mission}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <EmptyState title="Organisation en cours de documentation.">
+                  Les commissions du mandat et leurs missions seront présentées dès leur confirmation.
+                </EmptyState>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Nos ambitions : feuille de route vivante */}
+      {mandate && mandate.roadmap.length > 0 && (
+        <section id="feuille-de-route" aria-labelledby="ambitions" className="scroll-mt-24">
+          <div className="wrap py-20 md:py-28">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-7">
+                <Kicker>Nos ambitions</Kicker>
+                <h2 id="ambitions" className="t-h1 mt-6">
+                  {mandate.roadmapLabel ?? "Feuille de route"}
+                </h2>
+              </div>
+              <div className="lg:col-span-4 lg:col-start-9">
+                {mandate.roadmapNote && <p className="text-ink-muted">{mandate.roadmapNote}</p>}
+                <dl className="mt-6 border-t-2 border-navy">
+                  {counts.map(([s, n]) => (
+                    <div key={s} className="flex items-baseline justify-between border-b border-line py-2">
+                      <dt className="text-[0.8125rem] text-ink-muted">{roadmapStatuses[s]}</dt>
+                      <dd className="font-serif text-[1.25rem] leading-none text-navy">{n}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+            <div className="mt-14">
+              <AnnualRoadmap activities={mandate.roadmap} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* De la parole aux actes + héritage */}
+      <section aria-label="Réalisations et héritage" className="on-navy bg-navy text-white">
+        <div className="wrap grid gap-14 py-20 md:py-24 lg:grid-cols-2">
+          <div>
+            <Kicker light>De la parole aux actes</Kicker>
+            <h2 className="t-h2 mt-6 text-white">Ce qui a été fait</h2>
+            <div className="mt-8">
+              {mandate && mandate.achievements.length > 0 ? (
+                <ul className="space-y-4">
+                  {mandate.achievements.map((a) => (
+                    <li key={a} className="flex gap-3">
+                      <Diag className="mt-1.5 shrink-0" /> {a}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <EmptyState light title="Le compteur démarre avec le mandat.">
+                  Une activité ne sera inscrite ici qu&apos;une fois réellement réalisée, pas avant.
+                </EmptyState>
+              )}
+            </div>
+          </div>
+          <div>
+            <Kicker light>Notre héritage</Kicker>
+            <h2 className="t-h2 mt-6 text-white">Les mandats</h2>
+            <ul className="mt-8 divide-y divide-white/15 border-y border-white/15">
+              {mandates.map((m) => (
+                <li key={m.id}>
+                  <Link href={`/bpg/mandats/${m.slug}`} className="group flex items-baseline justify-between gap-4 py-5">
+                    <span className="font-serif text-[1.5rem] group-hover:text-gold">{m.label}</span>
+                    <span className="text-[0.875rem] italic text-on-navy-muted">{m.theme}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {previous.length === 0 && (
+              <p className="mt-6 text-[0.9375rem] text-on-navy-muted">
+                Les mandats précédents seront ajoutés à mesure que leurs archives (thèmes, bureaux, réalisations) seront
+                retrouvées et vérifiées.
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Participer */}
+      <section aria-labelledby="participer" className="wrap grid gap-8 py-20 md:grid-cols-12 md:items-center md:py-24">
+        <div className="md:col-span-8">
+          <Kicker>Participer</Kicker>
+          <h2 id="participer" className="t-h2 mt-5">
+            Une idée d&apos;activité, l&apos;envie de donner un coup de main ?
+          </h2>
+        </div>
+        <div className="flex flex-col gap-4 md:col-span-4 md:items-end">
+          <ButtonLink href="/contact">Écrire au BPG</ButtonLink>
+          <TextLink href="/connexion/bpg">L&apos;espace BPG (en préparation)</TextLink>
+        </div>
+      </section>
+    </>
+  );
+}

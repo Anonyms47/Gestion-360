@@ -1,0 +1,66 @@
+import type { Activity, RoadmapStatus } from "@/lib/content/schema";
+import { groupByMonth } from "@/features/bpg/roadmap";
+import { roadmapStatuses, universes } from "@/content/taxonomy";
+import { capitalize, monthName } from "@/lib/format";
+import { roadmapStatusIds } from "@/lib/content/ids";
+import { UniverseIcon } from "./UniverseIcon";
+import { cn } from "@/lib/cn";
+
+/** Pastille de statut : forme + libellé, jamais la couleur seule. */
+function StatusMark({ status, light }: { status: RoadmapStatus; light?: boolean }) {
+  const shape: Record<RoadmapStatus, string> = {
+    prevue: "border border-current bg-transparent",
+    "en-preparation": "border border-current bg-[linear-gradient(90deg,currentColor_50%,transparent_50%)]",
+    confirmee: "bg-current",
+    realisee: "bg-current rounded-full",
+    reportee: "border border-dashed border-current bg-transparent",
+  };
+  return <span aria-hidden="true" className={cn("inline-block size-2.5 shrink-0", shape[status], light ? "text-gold" : "text-navy")} />;
+}
+
+/**
+ * Feuille de route vivante : distingue prévu, en préparation, confirmé,
+ * réalisé, reporté. Une activité n'est marquée « réalisée » que si
+ * c'est confirmé dans les données.
+ */
+export function AnnualRoadmap({ activities, light = false }: { activities: Activity[]; light?: boolean }) {
+  const months = groupByMonth(activities);
+  return (
+    <div>
+      <ul className={cn("flex flex-wrap gap-x-6 gap-y-2 text-[0.8125rem]", light ? "text-on-navy-muted" : "text-ink-muted")} aria-label="Légende des statuts">
+        {roadmapStatusIds.map((s) => (
+          <li key={s} className="flex items-center gap-2">
+            <StatusMark status={s} light={light} /> {roadmapStatuses[s]}
+          </li>
+        ))}
+      </ul>
+
+      <ol className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+        {months.map(({ month, items }) => (
+          <li key={month} className={cn("border-t-2 pt-5 pb-10", light ? "border-gold" : "border-navy")}>
+            <h3 className={cn("font-serif text-[1.9rem] leading-none", light ? "text-white" : "text-navy")}>
+              {capitalize(monthName(month))} <span className={cn("text-[1rem]", light ? "text-gold" : "text-ink-muted")}>{month.slice(0, 4)}</span>
+            </h3>
+            <ul className="mt-5 space-y-4">
+              {items.map((a) => (
+                <li key={a.id} className="grid grid-cols-[1.5rem_1fr] gap-x-3">
+                  <UniverseIcon id={a.universe} className={cn("mt-0.5 size-5", light ? "text-gold" : "text-navy")} />
+                  <div>
+                    <p className={cn("font-medium leading-snug", light ? "text-white" : "text-ink")}>{a.title}</p>
+                    <p className={cn("mt-1 flex flex-wrap items-center gap-x-2 text-[0.75rem]", light ? "text-on-navy-muted" : "text-ink-muted")}>
+                      <StatusMark status={a.status} light={light} />
+                      <span>{roadmapStatuses[a.status]}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{universes[a.universe]}</span>
+                    </p>
+                    {a.note && <p className={cn("mt-1 text-[0.75rem] italic", light ? "text-on-navy-muted" : "text-ink-muted")}>{a.note}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}

@@ -1,51 +1,23 @@
-import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC_PATHS = ["/login", "/auth"];
+const SPACES = ["etudiant", "alumni", "bpg"] as const;
 
-/** Rafraîchit la session Supabase et protège les pages privées. */
+/**
+ * Garde des futurs espaces privés (/espace/...).
+ *
+ * Phase 01 : aucun espace n'est ouvert, même pour une personne disposant
+ * d'une session. Toute requête est renvoyée vers la page de connexion de
+ * l'espace demandé, qui explique honnêtement la situation.
+ *
+ * Phase suivante (voir docs/NEXT_PHASES.md) : créer ici le client
+ * `createServerClient` de @supabase/ssr, appeler `supabase.auth.getClaims()`
+ * pour rafraîchir et vérifier la session, puis laisser passer les sessions
+ * valides ; le contrôle du rôle se fait ensuite dans chaque espace.
+ */
 export async function updateSession(request: NextRequest) {
-  let supabaseResponse = NextResponse.next({ request });
-
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
-        setAll(cookiesToSet, headers) {
-          cookiesToSet.forEach(({ name, value }) =>
-            request.cookies.set(name, value),
-          );
-          supabaseResponse = NextResponse.next({ request });
-          cookiesToSet.forEach(({ name, value, options }) =>
-            supabaseResponse.cookies.set(name, value, options),
-          );
-          Object.entries(headers).forEach(([key, value]) =>
-            supabaseResponse.headers.set(key, value),
-          );
-        },
-      },
-    },
-  );
-
-  // Ne rien exécuter entre createServerClient et getClaims() :
-  // getClaims() vérifie le jeton et rafraîchit la session si besoin.
-  const { data } = await supabase.auth.getClaims();
-  const user = data?.claims;
-
-  const isPublic = PUBLIC_PATHS.some((p) =>
-    request.nextUrl.pathname.startsWith(p),
-  );
-
-  if (!user && !isPublic) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/login";
-    return NextResponse.redirect(url);
-  }
-
-  // Toujours renvoyer supabaseResponse tel quel (il porte les cookies à jour).
-  return supabaseResponse;
+  const space = SPACES.find((s) => request.nextUrl.pathname.startsWith(`/espace/${s}`));
+  const target = request.nextUrl.clone();
+  target.pathname = space ? `/connexion/${space}` : "/connexion";
+  target.search = "";
+  return NextResponse.redirect(target);
 }

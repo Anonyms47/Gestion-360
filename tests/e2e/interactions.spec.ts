@@ -1,0 +1,99 @@
+import { expect, test } from "@playwright/test";
+
+test("menu mobile : ouverture, navigation, Échap", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "menu mobile uniquement");
+  await page.goto("/");
+  const open = page.getByRole("button", { name: /menu/i });
+  await open.click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(open).toBeFocused();
+  await open.click();
+  await dialog.getByRole("link", { name: /Formations/ }).click();
+  await expect(page).toHaveURL(/\/formations$/);
+  await expect(page.getByRole("dialog")).toBeHidden();
+});
+
+test("navigation desktop et état actif", async ({ page, isMobile }) => {
+  test.skip(isMobile, "navigation desktop");
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: /principale/i });
+  await nav.getByRole("link", { name: "Le BPG" }).click();
+  await expect(page).toHaveURL(/\/bpg$/);
+  await expect(nav.getByRole("link", { name: "Le BPG" })).toHaveAttribute("aria-current", "page");
+});
+
+test("formations : recherche, filtres, réinitialisation, état vide", async ({ page }) => {
+  await page.goto("/formations");
+  const search = page.getByLabel("Nom ou sigle");
+  await search.fill("descaf");
+  await expect(page.getByRole("link", { name: /DESCAF/ }).first()).toBeVisible();
+  await expect(page).toHaveURL(/q=descaf/);
+  await search.fill("astrophysique");
+  await expect(page.getByText(/Aucune formation/i)).toBeVisible();
+  await page.getByRole("button", { name: /Réinitialiser/i }).first().click();
+  await expect(search).toHaveValue("");
+});
+
+test("formations : comparer deux formations", async ({ page }) => {
+  await page.goto("/formations");
+  const boxes = page.getByRole("checkbox", { name: /^Comparer/ });
+  await boxes.nth(0).check();
+  await boxes.nth(1).check();
+  await page.getByRole("button", { name: /^Comparer/ }).last().click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("table")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});
+
+test("formations : exploration par ambition", async ({ page }) => {
+  await page.goto("/formations");
+  await page.getByRole("button", { name: "Par ambition" }).click();
+  await page.getByRole("radio", { name: /audit/i }).check();
+  await expect(page).toHaveURL(/ambition=audit/);
+});
+
+test("recherche publique : sigle, accents, aucun résultat", async ({ page }) => {
+  await page.goto("/recherche");
+  await page.getByRole("searchbox").fill("D.S.E.C.G");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("link", { name: /DSECG/ }).first()).toBeVisible();
+  await page.goto("/recherche?q=evenements");
+  await expect(page.getByRole("link", { name: /^Événements À venir/ })).toBeVisible();
+  await page.goto("/recherche?q=zzzz");
+  await expect(page.getByText("Rien ne correspond, pour l'instant.")).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link", { name: "DSECG", exact: true })).toBeVisible();
+});
+
+test("contact : erreurs claires, puis refus honnête faute de canal", async ({ page }) => {
+  await page.goto("/contact");
+  await expect(page.getByText("La réception des messages n'est pas encore activée.")).toBeVisible();
+  await page.getByRole("button", { name: "Envoyer" }).click();
+  await expect(page.getByText("Quelques champs sont à corriger avant l'envoi.")).toBeVisible({ timeout: 10_000 });
+
+  await page.waitForTimeout(2600);
+  await page.getByLabel("Nom", { exact: true }).fill("Test Automatique");
+  await page.getByLabel("E-mail", { exact: true }).fill("test@example.com");
+  await page.getByRole("radio", { name: "Visiteur" }).check();
+  await page.getByLabel("Objet").selectOption("suggestion");
+  await page.getByRole("textbox", { name: "Message" }).fill("Message de test automatique, à ne pas transmettre.");
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Envoyer" }).click();
+  await expect(page.getByText("Ton message n'a pas été envoyé.")).toBeVisible();
+  await expect(page.getByText("Message reçu.")).toHaveCount(0);
+  await expect(page.getByRole("textbox", { name: "Message" })).toHaveValue(/Message de test automatique/);
+});
+
+test("navigation clavier : lien d'évitement", async ({ page, isMobile }) => {
+  test.skip(isMobile, "clavier");
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: "Aller au contenu" });
+  await expect(skip).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#contenu")).toBeFocused();
+});
