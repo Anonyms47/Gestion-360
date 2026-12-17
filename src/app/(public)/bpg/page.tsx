@@ -191,22 +191,45 @@ export default async function BpgPage() {
           <div>
             <Kicker light>Notre héritage</Kicker>
             <h2 className="t-h2 mt-6 text-white">Les mandats</h2>
-            <ul className="mt-8 divide-y divide-white/15 border-y border-white/15">
+            {/* Le relais : ce qui précède (à documenter), le mandat en cours, celui qui suivra. */}
+            <ol className="relative mt-10">
+              <span aria-hidden="true" className="sr-unroll-y absolute bottom-3 left-[5px] top-3 w-px bg-gold/50" />
+              {previous.length === 0 && (
+                <li className="relative pb-8 pl-9">
+                  <span aria-hidden="true" className="absolute left-0 top-1.5 size-[11px] border border-dashed border-white/50 bg-navy" />
+                  <p className="t-kicker text-on-navy-muted">Avant</p>
+                  <p className="mt-1 text-[0.9375rem] text-on-navy-muted">
+                    Les mandats précédents, à mesure que leurs archives (thèmes, bureaux, réalisations) seront retrouvées
+                    et vérifiées.
+                  </p>
+                </li>
+              )}
               {mandates.map((m) => (
-                <li key={m.id}>
-                  <Link href={`/bpg/mandats/${m.slug}`} className="group flex items-baseline justify-between gap-4 py-5">
-                    <span className="font-serif text-[1.5rem] group-hover:text-gold">{m.label}</span>
-                    <span className="text-[0.875rem] italic text-on-navy-muted">{m.theme}</span>
+                <li key={m.id} className="relative pb-8 pl-9">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute left-0 top-2 size-[11px] ${m.current ? "bg-gold" : "border border-gold bg-navy"}`}
+                  />
+                  <Link href={`/bpg/mandats/${m.slug}`} className="group block">
+                    <span className="t-kicker block text-gold">{m.current ? "Mandat en cours" : "Mandat"}</span>
+                    <span className="mt-1 block font-serif text-[1.75rem] leading-tight transition-colors group-hover:text-gold">
+                      {m.label}
+                    </span>
+                    <span className="mt-1 block italic text-on-navy-muted">{m.theme}</span>
                   </Link>
                 </li>
               ))}
-            </ul>
-            {previous.length === 0 && (
-              <p className="mt-6 text-[0.9375rem] text-on-navy-muted">
-                Les mandats précédents seront ajoutés à mesure que leurs archives (thèmes, bureaux, réalisations) seront
-                retrouvées et vérifiées.
-              </p>
-            )}
+              {mandate && (
+                <li className="relative pl-9">
+                  <span aria-hidden="true" className="absolute left-0 top-1.5 size-[11px] border border-dashed border-gold bg-navy" />
+                  <p className="t-kicker text-on-navy-muted">Ensuite</p>
+                  <p className="mt-1 font-serif text-[1.35rem] italic text-white">
+                    {mandate.endYear}–{mandate.endYear + 1} : le prochain bureau reprendra le flambeau.
+                  </p>
+                  <p className="mt-1 text-[0.875rem] text-on-navy-muted">Gestion 360 est conçu pour lui être transmis.</p>
+                </li>
+              )}
+            </ol>
           </div>
         </div>
       </section>

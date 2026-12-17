@@ -613,3 +613,40 @@
   border-color: var(--bpg-accent);
 }
 
+
+/* Sommaire vivant de l'accueil : le fil se remplit avec la lecture. */
+.rail-fill {
+  transform: scaleY(0);
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .rail-fill {
+      animation: sr-rail linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+  .rail-label {
+    animation: vt-fade 260ms var(--ease-out) both;
+  }
+}
+@keyframes sr-rail {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+/* Aperçu des sigles d'un domaine (accueil) */
+@media (prefers-reduced-motion: no-preference) {
+  .picker-sigle {
+    animation: vt-fade 240ms var(--ease-out) both, vt-rise 280ms var(--ease-out) both;
+  }
+}
+
+/* Feuille de route : au changement de filtre, les mois réapparaissent en cascade. */
+@media (prefers-reduced-motion: no-preference) {
+  .roadmap-months > li {
+    animation: vt-fade 220ms var(--ease-out) both, vt-rise 280ms var(--ease-out) both;
+  }
+  .roadmap-months > li:nth-child(2) { animation-delay: 40ms; }
+  .roadmap-months > li:nth-child(3) { animation-delay: 80ms; }
+  .roadmap-months > li:nth-child(n + 4) { animation-delay: 120ms; }
+}

@@ -1,4 +1,7 @@
-import type { Activity, RoadmapStatus } from "@/lib/content/schema";
+"use client";
+
+import { useState } from "react";
+import type { Activity, RoadmapStatus, UniverseId } from "@/lib/content/schema";
 import { groupByMonth } from "@/features/bpg/roadmap";
 import { roadmapStatuses, universes } from "@/content/taxonomy";
 import { capitalize, monthName } from "@/lib/format";
@@ -24,9 +27,50 @@ function StatusMark({ status, light }: { status: RoadmapStatus; light?: boolean 
  * c'est confirmé dans les données.
  */
 export function AnnualRoadmap({ activities, light = false }: { activities: Activity[]; light?: boolean }) {
-  const months = groupByMonth(activities);
+  const [filter, setFilter] = useState<UniverseId | null>(null);
+  const present = Array.from(new Set(activities.map((a) => a.universe)));
+  const shown = filter ? activities.filter((a) => a.universe === filter) : activities;
+  const months = groupByMonth(shown);
+
+  const chip = (selected: boolean) =>
+    cn(
+      "inline-flex min-h-10 items-center gap-2 border px-3.5 text-[0.8125rem] font-semibold transition-colors duration-200",
+      selected
+        ? light
+          ? "border-gold bg-gold text-navy"
+          : "border-navy bg-navy text-white"
+        : light
+          ? "border-white/30 text-white hover:border-gold hover:text-gold"
+          : "border-line-strong text-navy hover:border-navy",
+    );
+
   return (
     <div>
+      {present.length > 1 && (
+        <div className="mb-8">
+          <div role="group" aria-label="Filtrer par univers" className="flex flex-wrap gap-2">
+            <button type="button" aria-pressed={filter === null} onClick={() => setFilter(null)} className={chip(filter === null)}>
+              Tout <span className="tabular-nums opacity-70">{activities.length}</span>
+            </button>
+            {present.map((u) => (
+              <button
+                key={u}
+                type="button"
+                aria-pressed={filter === u}
+                onClick={() => setFilter(filter === u ? null : u)}
+                className={chip(filter === u)}
+              >
+                <UniverseIcon id={u} className="size-4" />
+                {universes[u]}
+                <span className="tabular-nums opacity-70">{activities.filter((a) => a.universe === u).length}</span>
+              </button>
+            ))}
+          </div>
+          <p aria-live="polite" className="sr-only">
+            {filter ? `${shown.length} activités : ${universes[filter]}` : `${activities.length} activités`}
+          </p>
+        </div>
+      )}
       <ul className={cn("flex flex-wrap gap-x-6 gap-y-2 text-[0.8125rem]", light ? "text-on-navy-muted" : "text-ink-muted")} aria-label="Légende des statuts">
         {roadmapStatusIds.map((s) => (
           <li key={s} className="flex items-center gap-2">
@@ -35,7 +79,7 @@ export function AnnualRoadmap({ activities, light = false }: { activities: Activ
         ))}
       </ul>
 
-      <ol className="sr-stagger mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+      <ol key={filter ?? "tout"} className="roadmap-months mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
         {months.map(({ month, items }) => (
           <li key={month} className="relative pt-5 pb-10">
             {/* Le filet du mois se déroule au défilement ; le numéro du mois reste en filigrane. */}

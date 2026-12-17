@@ -67,6 +67,12 @@ Corrigés pendant l'audit : Zod embarqué dans le navigateur (violation CSP `eva
 - Avec `prefers-reduced-motion: reduce` : tous les contenus visibles, aucun mouvement.
 - Non vérifié : Safari et Firefox. Sans support des animations pilotées par le défilement ou des View Transitions, ces effets ne jouent pas et le contenu reste visible.
 
+## Interactions de lecture (17 décembre 2026, nuit)
+
+- `lint`, `typecheck`, tests unitaires (29/29), `build`, e2e : 71 réussis, 5 ignorés par profil. Trois tests ajoutés : filtre de la feuille de route, raccourci « / », sommaire et aperçu des domaines.
+- Aucun débordement sur 17 pages × 10 largeurs.
+- Lighthouse mobile, accueil, trois mesures : performance 96, 91 et 87 (LCP 2,5 à 3,3 s). L'accueil charge un peu plus de JavaScript (sommaire, aperçu des domaines). BPG 92, fiche DSECG 93. Accessibilité, bonnes pratiques, SEO : 100.
+
 ## Non testé
 
 - Lecteurs d'écran réels (NVDA, VoiceOver, TalkBack) : seule l'analyse automatique et le clavier ont été vérifiés.

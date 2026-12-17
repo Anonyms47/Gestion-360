@@ -1,4 +1,5 @@
 import { ViewTransition } from "react";
+import { PageToc } from "@/components/editorial/PageToc";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -164,6 +165,7 @@ export default async function ProgramPage({ params }: PageProps<"/formations/[sl
         </div>
 
         <aside className="space-y-10 lg:col-span-4 lg:col-start-9">
+
           {p.missing.length > 0 && (
             <div className="border-l-2 border-gold bg-mist p-6">
               <p className="flex items-center gap-2 font-semibold text-navy">
@@ -201,6 +203,16 @@ export default async function ProgramPage({ params }: PageProps<"/formations/[sl
           )}
 
           <SourceNote sources={p.sources} />
+
+          {/* Le sommaire reste visible pendant la lecture, une fois les encadrés passés. */}
+          <div className="sticky top-[calc(var(--header-height)+2rem)]">
+            <PageToc
+              items={[
+                ...(p.classes.length > 0 ? [{ id: "classes", label: "Les classes cette année" }] : []),
+                ...sections.map((s) => ({ id: s.id, label: s.title })),
+              ]}
+            />
+          </div>
         </aside>
       </div>
     </article>

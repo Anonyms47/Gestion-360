@@ -97,3 +97,42 @@ test("navigation clavier : lien d'évitement", async ({ page, isMobile }) => {
   await page.keyboard.press("Enter");
   await expect(page.locator("#contenu")).toBeFocused();
 });
+
+test("BPG : filtrer la feuille de route par univers", async ({ page }) => {
+  await page.goto("/bpg");
+  const group = page.getByRole("group", { name: "Filtrer par univers" });
+  const all = group.getByRole("button", { name: /^Tout/ });
+  await expect(all).toHaveAttribute("aria-pressed", "true");
+  const entrepreneuriat = group.getByRole("button", { name: /Entrepreneuriat/ });
+  await entrepreneuriat.click();
+  await expect(entrepreneuriat).toHaveAttribute("aria-pressed", "true");
+  const roadmap = page.locator("#feuille-de-route");
+  await expect(roadmap.getByText("Lancement du projet entrepreneuriat")).toBeVisible();
+  await expect(roadmap.getByText("Tournoi de football")).toHaveCount(0);
+  await entrepreneuriat.click();
+  await expect(all).toHaveAttribute("aria-pressed", "true");
+  await expect(roadmap.getByText("Tournoi de football")).toBeVisible();
+});
+
+test("raccourci « / » : ouvre la recherche", async ({ page, isMobile }) => {
+  test.skip(isMobile, "clavier");
+  await page.goto("/bpg");
+  await page.keyboard.press("/");
+  await expect(page).toHaveURL(/\/recherche$/);
+  await expect(page.getByRole("searchbox")).toBeFocused();
+});
+
+test("accueil : sommaire de page et aperçu des domaines", async ({ page, isMobile }) => {
+  test.skip(isMobile, "grand écran");
+  await page.goto("/");
+  const rail = page.getByRole("navigation", { name: "Sommaire de la page" });
+  // Le sommaire n'apparaît qu'une fois la couverture passée.
+  await expect(rail).toBeHidden();
+  await page.locator("#adn").scrollIntoViewIfNeeded();
+  await expect(rail).toBeVisible();
+  await rail.getByRole("link", { name: "Trouve ta voie" }).click();
+  await expect(page).toHaveURL(/#trouve-ta-voie$/);
+  await expect(rail.getByRole("link", { name: "Trouve ta voie" })).toHaveAttribute("aria-current", "location");
+  await page.getByRole("link", { name: /Ressources humaines/ }).first().hover();
+  await expect(page.locator("#trouve-ta-voie").getByText("GRH", { exact: true })).toBeVisible();
+});

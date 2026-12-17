@@ -69,3 +69,14 @@ Autres éléments :
 - **Menu mobile** : le panneau s'ouvre de haut en bas, les rubriques arrivent l'une après l'autre (28 ms d'écart, 260 ms au total).
 
 Rien n'est retardé avant d'être utilisable, aucune bibliothèque d'animation n'est chargée, et `prefers-reduced-motion: reduce` coupe tout mouvement.
+
+## Interactions de lecture
+
+- **Sommaire vivant de l'accueil** (`ChapterRail`) : en marge gauche à partir de 1360 px, une fois la couverture passée. Un repère par chapitre (liens vers les sections), un fil qui se remplit avec le défilement, le chapitre en cours écrit à la verticale. Sur les sections bleu nuit, il passe en clair.
+- **Aperçu des domaines** (`DomainPicker`, accueil) : au survol ou au focus d'un domaine, ses sigles apparaissent dans la colonne de gauche. C'est un complément du lien, absent sur téléphone.
+- **Sommaire des fiches formation** (`PageToc`) : en bas de la colonne latérale, collé pendant la lecture, la section en cours marquée du trait diagonal.
+- **Feuille de route filtrable** (`AnnualRoadmap`) : boutons par univers (`aria-pressed`), nombre d'activités annoncé aux lecteurs d'écran, les mois réapparaissent en cascade.
+- **Le relais des mandats** (page BPG) : avant (archives à retrouver), le mandat en cours, puis le suivant, présenté comme à venir.
+- **Raccourci « / »** : ouvre la recherche (ou place le curseur dans le champ s'il existe déjà sur la page). Indiqué dans l'en-tête sur grand écran.
+
+Ces composants partagent `useActiveSection` (`src/lib/hooks`) : une seule IntersectionObserver, aucun calcul au défilement.
