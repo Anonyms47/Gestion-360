@@ -9,7 +9,7 @@ en attendant. Chaque image de personne nécessite l'accord écrit de la personne
 | 2 | Logo BPG, variante noire | SVG | vectoriel | Header | — | **Reçu et intégré** | Bureau |
 | 3 | Logo BPG, autres variantes (sur or, sur noir, bleu nuit) | SVG | vectoriel | Réserve | — | Reçues, archivées dans `docs/brand/svg-originaux/` | Bureau |
 | 4 | Planche d'identité visuelle | PDF / PNG | — | Contrôle de conformité de la charte | — | **Reçue** (image) ; une version PDF haute définition reste utile | — |
-| 5 | Photo hero de l'accueil (vie réelle du département) | JPEG haute qualité | ≥ 2400 × 1600 px, paysage + recadrage portrait | Accueil, section 1 | P1 | Manquante (composition typographique en place) | Auteur + personnes visibles |
+| 5 | Photo hero de l'accueil (vie réelle du département) | JPEG haute qualité | ≥ 2400 × 1600 px, paysage + recadrage portrait | Accueil, section 1 | P1 | **Reçue le 18/12/2026** : bâtiment du campus de l'ESP, 800 × 533 px, en place (`src/assets/campus-esp.webp`). Une version ≥ 1600 px de large rendrait l'image nette sur écrans haute densité ; nom de l'auteur à confirmer pour le crédit | Auteur (aucune personne visible) |
 | 6 | Photos documentaires du département | JPEG | ≥ 2000 px | Accueil « Notre ADN », page Département | P1 | Manquantes | Auteur + personnes |
 | 7 | Membres du bureau 2026-2027 : nom, fonction, portrait | JPEG + tableau | portrait 1200 × 1500 px | Page BPG | P1 | Manquants | Chaque membre |
 | 8 | Liste et missions des commissions | Texte | — | Page BPG | P1 | Manquante | Bureau |

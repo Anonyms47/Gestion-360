@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import campusPhoto from "@/assets/campus-esp.webp";
 import { ButtonLink } from "@/components/ui/Button";
 import { TextLink } from "@/components/ui/TextLink";
 import { Kicker } from "@/components/ui/Kicker";
@@ -90,7 +91,7 @@ export default async function HomePage() {
       {/* 1 — HERO ------------------------------------------------------- */}
       <section aria-labelledby="hero-title" className="relative overflow-hidden">
         <div className="wrap grid gap-0 lg:grid-cols-12">
-          <div className="relative z-10 pt-12 pb-12 sm:pt-16 lg:col-span-7 lg:pt-24 lg:pb-24 lg:pr-12">
+          <div className="relative z-10 pt-12 pb-12 sm:pt-16 lg:col-span-7 lg:pt-24 lg:pb-24 lg:pr-24">
             <Kicker>Gestion 360 · Département Gestion de l&apos;ESP</Kicker>
             <h1 id="hero-title" className="t-display mt-7 text-navy">
               On n&apos;apprend pas seulement la gestion.
@@ -114,35 +115,46 @@ export default async function HomePage() {
             </div>
           </div>
 
-          {/* Aplat bleu nuit + courbe : le repère du mandat */}
-          <div className="on-navy relative -mx-[clamp(1.125rem,0.6rem+2.6vw,3rem)] bg-navy text-white lg:col-span-5 lg:mx-0 lg:-mr-[max(0px,calc((100vw-82rem)/2+3rem))]">
-            <Curve className="curve-draw absolute right-0 top-[20%] hidden h-[48%] w-[85%] [mask-image:linear-gradient(to_top,transparent,black_45%)] lg:block" />
-            <div className="pattern-diag absolute inset-y-0 right-0 w-1/3 opacity-40" aria-hidden="true" />
-            {/* Repère vérifié (août 2005), en filigrane : l'information reste dans le texte. */}
-            <span
-              aria-hidden="true"
-              className="outline-numeral absolute left-[clamp(1.125rem,0.6rem+2.6vw,3rem)] top-1/2 hidden -translate-y-1/2 text-[clamp(7rem,3rem+9vw,13rem)] [--numeral-stroke:color-mix(in_srgb,var(--bpg-accent)_36%,transparent)] lg:block"
-            >
-              2005
-            </span>
-            {/* Les deux traits diagonaux de la charte, qui poussent au chargement */}
-            <span aria-hidden="true" className="stroke-grow absolute right-[18%] top-0 hidden h-28 w-[3px] bg-gold lg:block" />
-            <span aria-hidden="true" className="stroke-grow absolute right-[calc(18%+1.25rem)] top-0 hidden h-16 w-px bg-gold/60 [animation-delay:120ms] lg:block" />
-            <div className="relative flex h-full flex-col justify-between gap-12 px-[clamp(1.125rem,0.6rem+2.6vw,3rem)] py-12 lg:px-12 lg:py-24">
-              <div>
-                <p className="t-kicker text-gold">Depuis août 2005</p>
-                <p className="mt-4 max-w-[22ch] font-serif text-[1.65rem] leading-snug">
-                  Le département Gestion de l&apos;École Supérieure Polytechnique de Dakar.
-                </p>
+          {/* La photo du campus, posée sur l'aplat bleu nuit et cadrée par la courbe de la charte */}
+          <figure className="hero-figure on-navy relative -mx-[clamp(1.125rem,0.6rem+2.6vw,3rem)] bg-navy text-white lg:col-span-5 lg:mx-0 lg:-mr-[max(clamp(1.125rem,0.6rem+2.6vw,3rem),calc((100vw-82rem)/2+clamp(1.125rem,0.6rem+2.6vw,3rem)))] lg:flex lg:flex-col lg:justify-center lg:py-16 lg:pr-[max(clamp(1.125rem,0.6rem+2.6vw,3rem),calc((100vw-82rem)/2+clamp(1.125rem,0.6rem+2.6vw,3rem)))]">
+            <div className="pattern-diag absolute inset-y-0 right-0 hidden w-1/3 opacity-40 lg:block" aria-hidden="true" />
+            <span aria-hidden="true" className="stroke-grow absolute right-[18%] top-0 hidden h-24 w-[3px] bg-gold lg:block" />
+            <span aria-hidden="true" className="stroke-grow absolute right-[calc(18%+1.25rem)] top-0 hidden h-14 w-px bg-gold/60 [animation-delay:120ms] lg:block" />
+
+            <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/10] lg:-ml-16 lg:aspect-[4/3]">
+              <div className="hero-photo absolute inset-0">
+                <Image
+                  src={campusPhoto}
+                  alt="Un bâtiment blanc à galeries du campus de l'ESP, entre palmiers et massifs fleuris."
+                  fill
+                  preload
+                  placeholder="blur"
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover object-[58%_50%]"
+                />
               </div>
-              <div className="border-t border-white/20 pt-6">
+              {/* Le trait diagonal de la charte traverse la photo une fois, au chargement */}
+              <span aria-hidden="true" className="hero-sweep pointer-events-none absolute inset-y-[-10%] left-0 w-[14%] bg-gold/85" />
+              <Curve variant="frame" className="absolute -bottom-px left-0 h-[44%] w-[76%]" />
+            </div>
+            <figcaption className="relative flex items-center gap-3 px-[clamp(1.125rem,0.6rem+2.6vw,3rem)] pt-4 text-[0.7rem] font-medium tracking-[0.12em] text-on-navy-muted uppercase lg:pl-10 lg:pr-0">
+              <span aria-hidden="true" className="h-px w-6 bg-gold" />
+              Campus de l&apos;ESP, Dakar
+            </figcaption>
+
+            <div className="relative px-[clamp(1.125rem,0.6rem+2.6vw,3rem)] pt-8 pb-10 lg:pr-0 lg:pl-10 lg:pt-10 lg:pb-0">
+              <p className="t-kicker text-gold">Depuis août 2005</p>
+              <p className="mt-3 max-w-[26ch] font-serif text-[1.3rem] leading-snug">
+                Le département Gestion de l&apos;École Supérieure Polytechnique de Dakar.
+              </p>
+              <div className="mt-6 border-t border-white/20 pt-5">
                 <p className="t-kicker text-on-navy-muted">{mandate?.label ?? "Mandat en cours"} · BPG</p>
-                <p className="mt-3 font-serif text-[2rem] italic leading-tight text-gold sm:text-[2.4rem]">
+                <p className="mt-2 font-serif text-[1.7rem] italic leading-tight text-gold">
                   {mandate?.theme ?? "L'innovation dans la continuité."}
                 </p>
               </div>
             </div>
-          </div>
+          </figure>
         </div>
       </section>
 

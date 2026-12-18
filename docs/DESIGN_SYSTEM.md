@@ -96,3 +96,10 @@ Ces composants partagent `useActiveSection` (`src/lib/hooks`) : une seule Inters
   grand livre, sources), navigation précédente / suivante.
 - Liste : résultats groupés par statut (classes en cours / ouverture à confirmer), ligne entière cliquable,
   fond qui glisse en diagonale au survol.
+
+## Accueil — photographie du campus (vague 4)
+
+- La photo est posée sur l'aplat bleu nuit, débordant de 4 rem sur la colonne du titre (ordinateur), pleine largeur sous le titre (téléphone).
+- La courbe de la charte (`<Curve variant="frame" />`) cadre la photo par le bas : lame bleu nuit et lame or, comme sur la planche, puisqu'elle est posée sur une image et non sur un aplat.
+- Mouvement : la photo est visible dès le premier affichage. Elle se pose (recul de 4 %, 1,4 s), le trait diagonal or la traverse une fois (1,1 s), puis elle glisse légèrement quand on quitte le haut de page. Avec « moins de mouvement », rien ne bouge.
+- Image servie par `next/image` (AVIF/WebP, `preload`, flou de chargement) : c'est l'élément principal de la page pour Lighthouse.
