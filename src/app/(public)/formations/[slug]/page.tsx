@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowUpRight, Info } from "lucide-react";
-import { getProgram, getPrograms } from "@/lib/content/repository";
+import { getCatalogueEntriesFor, getProgram, getPrograms } from "@/lib/content/repository";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Kicker } from "@/components/ui/Kicker";
 import { Tag } from "@/components/ui/Tag";
@@ -56,6 +56,7 @@ export default async function ProgramPage({ params }: PageProps<"/formations/[sl
   if (!p) notFound();
 
   const all = await getPrograms();
+  const recorded = await getCatalogueEntriesFor(p.slug);
   const related = p.related.map((s) => all.find((x) => x.slug === s)).filter((x) => x !== undefined);
 
   const facts: Array<[string, string | undefined]> = [
@@ -183,6 +184,30 @@ export default async function ProgramPage({ params }: PageProps<"/formations/[sl
                 </Link>
                 .
               </p>
+            </div>
+          )}
+
+          {recorded.length > 0 && (
+            <div>
+              <p className="t-kicker text-navy">Dans le grand livre</p>
+              <p className="mt-3 text-[0.875rem] text-ink">
+                {recorded.length > 1
+                  ? `Le recensement indépendant cite cette formation sous ${recorded.length} intitulés, rapprochés ici :`
+                  : "Le recensement indépendant la cite sous cet intitulé :"}
+              </p>
+              <ul className="mt-3 divide-y divide-line border-y border-line">
+                {recorded.map((e) => (
+                  <li key={e.id}>
+                    <Link href={`/formations/registre#${e.id}`} className="group flex items-baseline gap-4 py-3">
+                      <span className="w-8 shrink-0 font-serif text-[1.05rem] text-navy tabular-nums">{String(e.number).padStart(2, "0")}</span>
+                      <span className="text-[0.875rem] text-ink group-hover:text-navy group-hover:underline">
+                        {e.title}
+                        {e.standing === "doublon" && <span className="text-ink-muted"> · doublon fusionné</span>}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 

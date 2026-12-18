@@ -26,6 +26,17 @@
 
 Les brouillons ne sont ni affichés, ni indexés, ni cherchables (testé).
 
+## Grand livre (`src/content/catalogue.ts`)
+
+35 entrées du recensement indépendant, numérotées 1 à 35, chacune avec : intitulé d'origine, ce que dit le
+recensement (`recorded`, jamais tenu pour vérifié), l'état établi (`standing`), la fiche rattachée et une
+note de rapprochement. Règles vérifiées au chargement (`checkCatalogue` dans `repository.ts`) et par
+`tests/unit/catalogue.test.ts` : numéros uniques, fiches rattachées publiées et de même état, entrées
+historiques sans fiche, doublons pointant vers une référence. Détail : `docs/CONTENT_SOURCES.md`.
+
+Pour confirmer une formation historique : créer sa fiche dans `programs.ts`, puis passer l'entrée en
+`fiche-officielle` ou `classes-actives` avec `programSlug`.
+
 ## Autres contenus
 
 | Contenu | Fichier | État |

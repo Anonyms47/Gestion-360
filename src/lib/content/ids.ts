@@ -56,3 +56,12 @@ export const universeIds = [
   "bien-etre",
   "evenements",
 ] as const;
+
+/**
+ * État d'une entrée du registre documentaire des formations :
+ * - classes-actives : des classes existent en 2026-2027 (information du BPG) ;
+ * - fiche-officielle : une fiche figure aujourd'hui sur esp.sn, ouverture à confirmer ;
+ * - historique : citée par d'anciens documents seulement, ouverture à confirmer ;
+ * - doublon : même formation qu'une autre entrée, fusionnée.
+ */
+export const catalogueStandingIds = ["classes-actives", "fiche-officielle", "historique", "doublon"] as const;

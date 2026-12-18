@@ -32,7 +32,8 @@ Mode `CONTENT_SOURCE=fixtures` : remplace les collections vides par `tests/fixtu
 
 Tables prévues pour la migration vers Supabase : `programs`, `program_sources`, `articles`, `events`,
 `student_projects`, `albums`, `album_items`, `portraits`, `mandates`, `mandate_members`, `commissions`,
-`annual_activities`, `site_settings`, `contact_requests` (cette dernière déjà écrite en migration).
+`annual_activities`, `site_settings`, `contact_requests` et `program_catalogue_entries` (ces deux dernières
+déjà écrites en migration, non appliquées).
 
 ## Proxy
 

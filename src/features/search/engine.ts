@@ -1,6 +1,6 @@
 import { normalize, terms } from "./normalize";
 
-export type SearchKind = "formation" | "page" | "article" | "evenement" | "projet" | "portrait" | "album";
+export type SearchKind = "formation" | "registre" | "page" | "article" | "evenement" | "projet" | "portrait" | "album";
 
 export type SearchDoc = {
   kind: SearchKind;
@@ -17,6 +17,7 @@ export type SearchHit = SearchDoc & { score: number };
 
 export const kindLabels: Record<SearchKind, string> = {
   formation: "Formations",
+  registre: "Grand livre · intitulés anciens",
   page: "Pages",
   article: "Actualités",
   evenement: "Événements",
@@ -58,7 +59,7 @@ export function search(docs: SearchDoc[], query: string): SearchHit[] {
 }
 
 export function groupHits(hits: SearchHit[]) {
-  const order: SearchKind[] = ["formation", "page", "article", "evenement", "projet", "portrait", "album"];
+  const order: SearchKind[] = ["formation", "registre", "page", "article", "evenement", "projet", "portrait", "album"];
   return order
     .map((kind) => ({ kind, label: kindLabels[kind], hits: hits.filter((h) => h.kind === kind) }))
     .filter((g) => g.hits.length > 0);

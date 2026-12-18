@@ -26,6 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/",
     "/departement",
     "/formations",
+    "/formations/registre",
     "/vie-etudiante",
     "/evenements",
     "/alumni",

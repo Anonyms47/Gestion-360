@@ -92,3 +92,33 @@ export const articleCategories: Record<ArticleCategory, string> = {
   "ils-entreprennent": "Ils entreprennent",
   "retour-sur": "Retour sur",
 };
+
+export const catalogueStandings: Record<
+  import("@/lib/content/schema").CatalogueStanding,
+  { label: string; short: string; tone: "neutral" | "muted" | "positive" | "alert"; text: string }
+> = {
+  "classes-actives": {
+    label: "Classes en cours en 2026-2027",
+    short: "Classes en cours",
+    tone: "neutral",
+    text: "Le BPG confirme des classes cette année. C'est notre seule confirmation d'ouverture.",
+  },
+  "fiche-officielle": {
+    label: "Fiche sur esp.sn · ouverture à confirmer",
+    short: "Fiche officielle",
+    tone: "muted",
+    text: "Une fiche figure aujourd'hui sur esp.sn. Une fiche n'est pas une preuve d'ouverture.",
+  },
+  historique: {
+    label: "Documents anciens seulement · à confirmer",
+    short: "Historique",
+    tone: "muted",
+    text: "Citée par le recensement ou d'anciens rapports, sans fiche actuelle trouvée.",
+  },
+  doublon: {
+    label: "Doublon · fusionné",
+    short: "Doublon",
+    tone: "muted",
+    text: "La même formation qu'une autre entrée, recensée deux fois.",
+  },
+};

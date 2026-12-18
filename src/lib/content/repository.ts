@@ -7,6 +7,8 @@ import {
   mandateSchema,
   milestoneSchema,
   portraitSchema,
+  catalogueEntrySchema,
+  type CatalogueEntry,
   programSchema,
   projectSchema,
   siteSettingsSchema,
@@ -19,6 +21,7 @@ import {
   type Project,
 } from "./schema";
 import { programsData } from "@/content/programs";
+import { catalogueEntriesData } from "@/content/catalogue";
 import { siteSettingsData } from "@/content/site";
 import { milestonesData } from "@/content/department";
 import { mandatesData } from "@/content/bpg";
@@ -78,7 +81,40 @@ const store = {
   projects: parseAll(projectSchema, preview ? fixtureProjects : projectsData, "projets"),
   albums: parseAll(albumSchema, preview ? fixtureAlbums : albumsData, "albums"),
   portraits: parseAll(portraitSchema, preview ? fixturePortraits : portraitsData, "portraits"),
+  catalogue: checkCatalogue(parseAll(catalogueEntrySchema, catalogueEntriesData, "registre des formations")),
 };
+
+/**
+ * Cohérence du registre : numéros et identifiants uniques, chaque lien vers une
+ * fiche pointe vers une formation publiée, chaque doublon vers une entrée de
+ * référence qui n'est pas elle-même un doublon, et seules les entrées
+ * « classes actives » ou « fiche officielle » se disent rattachées à une fiche
+ * du même état.
+ */
+function checkCatalogue(entries: CatalogueEntry[]) {
+  const ids = new Set<string>();
+  const numbers = new Set<number>();
+  const published = new Map(parseAll(programSchema, programsData, "formations").filter((p) => p.status === "published").map((p) => [p.slug, p]));
+  for (const e of entries) {
+    if (ids.has(e.id) || numbers.has(e.number)) throw new Error(`Registre : entrée en double ${e.id}`);
+    ids.add(e.id);
+    numbers.add(e.number);
+    if (e.id !== `rec-${String(e.number).padStart(2, "0")}`) throw new Error(`Registre : identifiant incohérent ${e.id}`);
+  }
+  for (const e of entries) {
+    const program = e.programSlug ? published.get(e.programSlug) : undefined;
+    if (e.programSlug && !program) throw new Error(`Registre : ${e.id} renvoie vers une fiche absente ou non publiée (${e.programSlug})`);
+    if (e.standing === "historique" && e.programSlug) throw new Error(`Registre : ${e.id} est historique mais rattachée à une fiche`);
+    if ((e.standing === "classes-actives" || e.standing === "fiche-officielle") && program?.offer !== e.standing)
+      throw new Error(`Registre : ${e.id} (${e.standing}) ne correspond pas à l'état de la fiche ${e.programSlug}`);
+    if (e.standing === "doublon") {
+      const ref = entries.find((r) => r.id === e.duplicateOf);
+      if (!ref || ref.standing === "doublon") throw new Error(`Registre : doublon ${e.id} sans entrée de référence valide`);
+      if (ref.programSlug !== e.programSlug) throw new Error(`Registre : doublon ${e.id} rattaché à une autre fiche que sa référence`);
+    } else if (e.duplicateOf) throw new Error(`Registre : ${e.id} a un duplicateOf sans être un doublon`);
+  }
+  return entries.sort((a, b) => a.number - b.number);
+}
 
 /* Règles de publication, appliquées ici et nulle part ailleurs. */
 const isPublished = <T extends { status: string }>(item: T) => item.status === "published";
@@ -100,6 +136,15 @@ export async function getProgram(slug: string): Promise<Program | undefined> {
 /** Pour la documentation interne et les tests : toutes les formations, brouillons compris. */
 export async function getAllProgramsForAudit(): Promise<Program[]> {
   return store.programs;
+}
+
+/** Registre documentaire : toutes les entrées, triées par numéro. */
+export async function getCatalogueEntries(): Promise<CatalogueEntry[]> {
+  return store.catalogue;
+}
+/** Entrées du registre rattachées à une fiche formation. */
+export async function getCatalogueEntriesFor(slug: string): Promise<CatalogueEntry[]> {
+  return store.catalogue.filter((e) => e.programSlug === slug);
 }
 
 /* Département */
