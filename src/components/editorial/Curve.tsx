@@ -7,7 +7,17 @@ import { cn } from "@/lib/cn";
  * un aplat bleu nuit, où la lame bleu nuit de la planche devient un voile clair.
  * Décorative.
  */
-export function Curve({ className, variant = "rise" }: { className?: string; variant?: "rise" | "arc" }) {
+export function Curve({ className, variant = "rise" }: { className?: string; variant?: "rise" | "arc" | "frame" }) {
+  if (variant === "frame") {
+    // Version de la planche posée sur une photographie : la lame bleu nuit
+    // redevient bleu nuit, la lame or l'accompagne. Elle cadre l'image par le bas.
+    return (
+      <svg aria-hidden="true" viewBox="0 0 400 200" className={cn("pointer-events-none", className)} preserveAspectRatio="none">
+        <path d="M0 200 L0 120 C 110 92, 250 44, 400 0 C 270 70, 140 150, 70 200 Z" fill="#0B1F3B" />
+        <path d="M70 200 C 150 146, 270 74, 400 0 C 300 92, 200 160, 150 200 Z" fill="#C9A35A" />
+      </svg>
+    );
+  }
   if (variant === "arc") {
     // Version allongée, pour les bas de sections larges.
     return (

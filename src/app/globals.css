@@ -365,6 +365,12 @@
     animation: curve-draw 1400ms cubic-bezier(0.6, 0.05, 0.2, 1) 150ms both;
   }
 
+  /* Accueil : le trait or traverse la photo une fois ; la photo, toujours visible, se pose. */
+  .hero-sweep {
+    transform: translateX(-120%) skewX(-22deg);
+    opacity: 0;
+  }
+
   /* Traits diagonaux qui poussent depuis le bas (décoratifs). */
   .stroke-grow {
     transform-origin: bottom center;
@@ -719,4 +725,37 @@
 @keyframes unroll-x {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
+}
+
+/* Accueil — photographie du campus.
+   Rien n'est masqué : la photo est visible dès le premier affichage ; elle se pose
+   (léger recul de 4 %), le trait or la traverse une fois, puis au défilement elle
+   glisse un peu moins vite que la page. Sans préférence de mouvement : image fixe. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero-photo {
+    animation: hero-settle 1400ms var(--ease-out) both;
+  }
+  .hero-sweep {
+    animation: hero-sweep 1100ms cubic-bezier(0.6, 0.05, 0.25, 1) 250ms both;
+  }
+  @supports (animation-timeline: view()) {
+    .hero-figure .hero-photo > img {
+      animation: hero-drift linear both;
+      animation-timeline: view();
+      animation-range: exit;
+    }
+  }
+}
+@keyframes hero-settle {
+  from { transform: scale(1.04); }
+  to { transform: none; }
+}
+@keyframes hero-sweep {
+  0% { transform: translateX(-120%) skewX(-22deg); opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(820%) skewX(-22deg); opacity: 0; }
+}
+@keyframes hero-drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(5%) scale(1.1); }
 }
