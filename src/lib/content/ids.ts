@@ -25,6 +25,9 @@ export const ambitionIds = [
 
 export const levelIds = ["bac-2", "bac-3", "bac-5"] as const;
 
+/** Années après le bac, pour ordonner les niveaux. */
+export const levelRank: Record<(typeof levelIds)[number], number> = { "bac-2": 2, "bac-3": 3, "bac-5": 5 };
+
 export const modalityIds = ["jour", "soir", "continue", "en-ligne"] as const;
 
 export const articleCategoryIds = [

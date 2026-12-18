@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { getCatalogueEntries, getPrograms } from "@/lib/content/repository";
 import { FormationExplorer } from "@/features/formations/FormationExplorer";
+import { CursusStairs } from "@/features/formations/CursusStairs";
 import { toCard } from "@/features/formations/card";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Kicker } from "@/components/ui/Kicker";
@@ -57,7 +58,33 @@ export default async function FormationsPage() {
         </div>
       </header>
 
-      <section aria-label="Explorer les formations" className="wrap py-12 md:py-16">
+      <section aria-labelledby="escalier" className="wrap pt-14 pb-6 md:pt-20 md:pb-10">
+        <div className="mb-10 grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-6">
+            <Kicker>Vue d&apos;ensemble</Kicker>
+            <h2 id="escalier" className="t-h2 mt-5">
+              L&apos;escalier <span className="italic">des niveaux.</span>
+            </h2>
+          </div>
+          <p className="text-ink lg:col-span-5 lg:col-start-8">
+            Du Bac+2 au Bac+5, chaque formation à sa marche. Les passages d&apos;une formation à l&apos;autre ne sont
+            indiqués que lorsqu&apos;une fiche officielle les mentionne.
+          </p>
+        </div>
+        <CursusStairs
+          programs={programs.map(({ slug, acronym, name, level, offer, leadsTo }) => ({ slug, acronym, name, level, offer, leadsTo }))}
+        />
+      </section>
+
+      <section id="explorer" aria-labelledby="explorer-t" className="wrap scroll-mt-24 py-12 md:py-16">
+        <div className="mb-8 grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-6">
+            <Kicker>Explorer</Kicker>
+            <h2 id="explorer-t" className="t-h2 mt-5">
+              Chercher, filtrer, <span className="italic">comparer.</span>
+            </h2>
+          </div>
+        </div>
         <Suspense fallback={<StaticList programs={programs} />}>
           <FormationExplorer programs={programs} />
         </Suspense>

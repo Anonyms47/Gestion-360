@@ -21,6 +21,7 @@ import {
   type Project,
 } from "./schema";
 import { programsData } from "@/content/programs";
+import { levelRank } from "./ids";
 import { catalogueEntriesData } from "@/content/catalogue";
 import { siteSettingsData } from "@/content/site";
 import { milestonesData } from "@/content/department";
@@ -73,7 +74,7 @@ const preview = isPreviewContent();
 
 const store = {
   site: siteSettingsSchema.parse(siteSettingsData),
-  programs: parseAll(programSchema, programsData, "formations"),
+  programs: checkProgression(parseAll(programSchema, programsData, "formations")),
   milestones: parseAll(milestoneSchema, milestonesData, "repères historiques"),
   mandates: parseAll(mandateSchema, mandatesData, "mandats"),
   articles: parseAll(articleSchema, preview ? fixtureArticles : articlesData, "articles"),
@@ -83,6 +84,24 @@ const store = {
   portraits: parseAll(portraitSchema, preview ? fixturePortraits : portraitsData, "portraits"),
   catalogue: checkCatalogue(parseAll(catalogueEntrySchema, catalogueEntriesData, "registre des formations")),
 };
+
+/**
+ * Cohérence des poursuites : chaque « mène vers » vise une formation publiée,
+ * d'un niveau strictement supérieur quand les deux niveaux sont connus.
+ */
+function checkProgression(programs: Program[]) {
+  const bySlug = new Map(programs.map((p) => [p.slug, p]));
+  for (const p of programs) {
+    for (const t of p.leadsTo) {
+      const target = bySlug.get(t);
+      if (!target || (p.status === "published" && target.status !== "published"))
+        throw new Error(`Formation ${p.slug} : « mène vers » ${t} introuvable ou non publiée`);
+      if (p.level && target.level && levelRank[target.level] <= levelRank[p.level])
+        throw new Error(`Formation ${p.slug} : ${t} n'est pas d'un niveau supérieur`);
+    }
+  }
+  return programs;
+}
 
 /**
  * Cohérence du registre : numéros et identifiants uniques, chaque lien vers une

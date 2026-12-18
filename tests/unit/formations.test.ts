@@ -47,3 +47,18 @@ describe("catalogue des formations", async () => {
     expect(hasActiveFilters({ ...emptyFilters, level: "bac-3" })).toBe(true);
   });
 });
+
+describe("poursuites documentées", () => {
+  it("chaque « mène vers » vise une formation publiée de niveau supérieur", async () => {
+    const repo = await import("@/lib/content/repository");
+    const { levelRank } = await import("@/lib/content/ids");
+    const programs = await repo.getPrograms();
+    const bySlug = new Map(programs.map((p) => [p.slug, p]));
+    const links = programs.flatMap((p) => p.leadsTo.map((t) => [p, bySlug.get(t)] as const));
+    expect(links.length).toBeGreaterThan(0);
+    for (const [from, to] of links) {
+      expect(to).toBeDefined();
+      if (from.level && to!.level) expect(levelRank[to!.level]).toBeGreaterThan(levelRank[from.level]);
+    }
+  });
+});

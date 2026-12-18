@@ -8,7 +8,7 @@ import { emptyFilters, filterPrograms, hasActiveFilters, type ProgramCard, type 
 import { FormationComparison } from "./FormationComparison";
 import { ambitions, domains, levels, modalities } from "@/content/taxonomy";
 import { ambitionIds, domainIds, levelIds, modalityIds } from "@/lib/content/ids";
-import { Tag } from "@/components/ui/Tag";
+import { LevelStair } from "@/components/editorial/LevelStair";
 import { Diag } from "@/components/ui/Diag";
 import { cn } from "@/lib/cn";
 
@@ -53,6 +53,22 @@ export function FormationExplorer({ programs }: { programs: ProgramCard[] }) {
   const [compareOpen, setCompareOpen] = useState(false);
 
   const results = useMemo(() => filterPrograms(programs, filters), [programs, filters]);
+  const groups = (
+    [
+      {
+        offer: "classes-actives",
+        title: "Avec des classes cette année",
+        note: "Le BPG confirme des classes en 2026-2027.",
+      },
+      {
+        offer: "fiche-officielle",
+        title: "Fiche officielle, ouverture à confirmer",
+        note: "Une fiche existe sur esp.sn ; rien ne confirme encore l'ouverture en 2026-2027.",
+      },
+    ] as const
+  )
+    .map((g) => ({ ...g, items: results.filter((p) => p.offer === g.offer) }))
+    .filter((g) => g.items.length > 0);
 
   function update(next: ProgramFilters) {
     setFilters(next);
@@ -230,75 +246,99 @@ export function FormationExplorer({ programs }: { programs: ProgramCard[] }) {
           </button>
         </div>
       ) : (
-        <ul>
-          {results.map((p) => {
-            const selected = compare.includes(p.slug);
-            return (
-              <li key={p.slug} className="group/row relative grid gap-3 border-b border-line py-7 md:grid-cols-12 md:gap-6">
-                <span aria-hidden="true" className="absolute -left-4 top-7 hidden h-8 w-[3px] origin-bottom skew-x-[-22deg] scale-y-0 bg-gold transition-transform duration-200 ease-out group-hover/row:scale-y-100 md:block" />
-                <div className="md:col-span-3">
-                  <ViewTransition name={`sigle-${p.slug}`} share="morph" default="none">
-                    <p className="w-fit font-serif text-[2rem] leading-none text-navy">{p.acronym}</p>
-                  </ViewTransition>
-                  <div className="mt-3">
-                    <Tag tone={p.offer === "classes-actives" ? "neutral" : "muted"}>
-                      {p.offer === "classes-actives" ? "Classes en cours" : "Ouverture à confirmer"}
-                    </Tag>
-                  </div>
-                </div>
-                <div className="md:col-span-6">
-                  <h2 className="font-sans text-[1.0625rem] font-semibold leading-snug text-navy">
-                    <Link href={`/formations/${p.slug}`} className="hover:underline hover:decoration-gold hover:decoration-2 hover:underline-offset-4">
-                      {p.name}
-                    </Link>
-                  </h2>
-                  <p className="mt-2 line-clamp-3 text-[0.9375rem] text-ink-muted">{p.summary}</p>
-                </div>
-                <div className="flex flex-col justify-between gap-4 md:col-span-3">
-                  <dl className="space-y-1 text-[0.8125rem] text-ink">
-                    {p.levelLabel && (
-                      <div className="flex gap-2">
-                        <dt className="sr-only">Niveau</dt>
-                        <dd>{p.levelLabel}</dd>
-                      </div>
-                    )}
-                    {p.duration && (
-                      <div>
-                        <dt className="sr-only">Durée</dt>
-                        <dd>{p.duration}</dd>
-                      </div>
-                    )}
-                    {p.modalities.length > 0 && (
-                      <div>
-                        <dt className="sr-only">Régime</dt>
-                        <dd className="text-ink-muted">{p.modalities.map((m) => modalities[m]).join(" · ")}</dd>
-                      </div>
-                    )}
-                  </dl>
-                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                    <Link
-                      href={`/formations/${p.slug}`}
-                      className="inline-flex min-h-11 items-center gap-1.5 text-[0.875rem] font-semibold text-navy"
-                      aria-label={`Voir la fiche ${p.acronym}`}
+        <div className="space-y-14">
+          {groups.map((g) => (
+            <section key={g.offer} aria-labelledby={`grp-${g.offer}`}>
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-line pt-8 pb-4">
+                <h2 id={`grp-${g.offer}`} className="font-serif text-[clamp(1.375rem,1.1rem+0.8vw,1.75rem)] text-navy">
+                  {g.title}
+                </h2>
+                <span className="text-[0.875rem] text-ink-muted tabular-nums">{g.items.length}</span>
+                <p className="w-full text-[0.875rem] text-ink-muted md:ml-auto md:w-auto">{g.note}</p>
+              </div>
+              <ul>
+                {g.items.map((p, index) => {
+                  const selected = compare.includes(p.slug);
+                  return (
+                    <li
+                      key={p.slug}
+                      className="row-sweep group/row relative grid gap-3 border-b border-line py-7 [--row-sweep-color:var(--bpg-background)] md:grid-cols-12 md:gap-6"
                     >
-                      <span className="link-underline">Voir la fiche</span>
-                      <ArrowUpRight aria-hidden="true" className="size-4" />
-                    </Link>
-                    <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-[0.875rem] text-ink">
-                      <input
-                        type="checkbox"
-                        checked={selected}
-                        onChange={() => toggleCompare(p.slug)}
-                        className="size-4 accent-[#0B1F3B]"
-                      />
-                      Comparer<span className="sr-only"> {p.acronym}</span>
-                    </label>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+                      <div className="flex items-start gap-4 md:col-span-3">
+                        <span aria-hidden="true" className="hidden pt-1 font-serif text-[0.875rem] text-ink-muted tabular-nums lg:block">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <div className="row-shift">
+                          <ViewTransition name={`sigle-${p.slug}`} share="morph" default="none">
+                            <p className="w-fit font-serif text-[clamp(1.875rem,1.5rem+1vw,2.5rem)] leading-none text-navy">{p.acronym}</p>
+                          </ViewTransition>
+                          <p className="mt-3 flex items-center gap-2 text-[0.8125rem] text-ink">
+                            <LevelStair level={p.level} />
+                            <span>{p.level ? levels[p.level].split(" · ")[0] : "Niveau à confirmer"}</span>
+                          </p>
+                        </div>
+                      </div>
+                      <div className="md:col-span-6">
+                        <h3 className="font-sans text-[1.0625rem] font-semibold leading-snug text-navy">
+                          <Link
+                            href={`/formations/${p.slug}`}
+                            className="after:absolute after:inset-0 after:content-[''] hover:underline hover:decoration-gold hover:decoration-2 hover:underline-offset-4"
+                          >
+                            {p.name}
+                          </Link>
+                        </h3>
+                        <p className="mt-2 line-clamp-3 text-[0.9375rem] text-ink-muted">{p.summary}</p>
+                        {p.leadsTo.length > 0 && (
+                          <p className="mt-3 text-[0.8125rem] text-navy">
+                            <span className="text-ink-muted">Mène vers</span>{" "}
+                            {p.leadsTo.map((s) => programs.find((x) => x.slug === s)?.acronym ?? s).join(" · ")}
+                          </p>
+                        )}
+                      </div>
+                      <div className="relative z-10 flex flex-col justify-between gap-4 md:col-span-3">
+                        <dl className="space-y-1 text-[0.8125rem] text-ink">
+                          {p.levelLabel && (
+                            <div>
+                              <dt className="sr-only">Niveau</dt>
+                              <dd>{p.levelLabel}</dd>
+                            </div>
+                          )}
+                          {p.duration && (
+                            <div>
+                              <dt className="sr-only">Durée</dt>
+                              <dd>{p.duration}</dd>
+                            </div>
+                          )}
+                          {p.modalities.length > 0 && (
+                            <div>
+                              <dt className="sr-only">Régime</dt>
+                              <dd className="text-ink-muted">{p.modalities.map((m) => modalities[m]).join(" · ")}</dd>
+                            </div>
+                          )}
+                        </dl>
+                        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                          <span aria-hidden="true" className="inline-flex min-h-11 items-center gap-1.5 text-[0.875rem] font-semibold text-navy">
+                            <span className="link-underline">Voir la fiche</span>
+                            <ArrowUpRight className="size-4 transition-transform duration-200 group-hover/row:-translate-y-0.5 group-hover/row:translate-x-0.5" />
+                          </span>
+                          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-[0.875rem] text-ink">
+                            <input
+                              type="checkbox"
+                              checked={selected}
+                              onChange={() => toggleCompare(p.slug)}
+                              className="size-4 accent-[#0B1F3B]"
+                            />
+                            Comparer<span className="sr-only"> {p.acronym}</span>
+                          </label>
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
+        </div>
       )}
 
       {/* Barre de comparaison */}

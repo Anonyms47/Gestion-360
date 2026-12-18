@@ -18,6 +18,7 @@ export type ProgramCard = {
   skills: string[];
   careers: string[];
   subjects: string[];
+  leadsTo: string[];
 };
 
 export type ProgramFilters = {

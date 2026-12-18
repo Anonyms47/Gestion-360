@@ -93,6 +93,11 @@ export const programSchema = z.object({
   domains: z.array(domainId).min(1),
   ambitions: z.array(ambitionId).default([]),
   related: z.array(slugSchema).default([]),
+  /**
+   * Formations du département vers lesquelles celle-ci mène, quand une source le dit
+   * (poursuites d'études documentées). Sert à l'escalier des niveaux.
+   */
+  leadsTo: z.array(slugSchema).default([]),
   offer: offerStatus,
   officialUrl: z.url().optional(),
   sources: z.array(sourceSchema).min(1),

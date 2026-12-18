@@ -18,5 +18,6 @@ export function toCard(p: Program): ProgramCard {
     skills: p.skills,
     careers: p.careers,
     subjects: p.subjects,
+    leadsTo: p.leadsTo,
   };
 }

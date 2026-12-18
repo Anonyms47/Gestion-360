@@ -160,3 +160,23 @@ test("grand livre : filtres, rapprochement, lien direct, renvoi vers la fiche", 
   await page.getByRole("button", { name: "Réinitialiser" }).click();
   await expect(rows).toHaveCount(35);
 });
+
+test("formations : escalier des niveaux, parcours et fiche suivante", async ({ page, isMobile }) => {
+  await page.goto("/formations");
+  const stairs = page.locator(".stairs");
+  await expect(stairs.getByText("Bac+5")).toBeVisible();
+  const dgc = stairs.getByRole("link", { name: /^DGC/ });
+  if (isMobile) await dgc.focus();
+  else await dgc.hover();
+  await expect(page.getByText("DGC mène vers DSGC et Master CCA.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Avec des classes cette année" })).toBeVisible();
+
+  await page.goto("/formations/dgc");
+  const route = page.getByRole("region", { name: "Sa place dans le cursus" });
+  await expect(route.getByRole("link", { name: /^DST CGO/ })).toBeVisible();
+  await route.getByRole("link", { name: /^DSGC/ }).click();
+  await expect(page).toHaveURL(/\/formations\/dsgc$/);
+  const next = page.getByRole("navigation", { name: "Autres formations" }).getByRole("link", { name: /Formation suivante/ });
+  await next.click();
+  await expect(page).not.toHaveURL(/\/formations\/dsgc$/);
+});

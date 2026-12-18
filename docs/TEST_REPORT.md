@@ -89,3 +89,12 @@ Corrigés pendant l'audit : Zod embarqué dans le navigateur (violation CSP `eva
   filtre Doublon, ouverture d'une ligne, renvoi vers la fiche DESCAF, lien direct `#rec-07`, état vide, réinitialisation.
 - Chromium, 1440 et 375 px : pas de débordement horizontal, aucune erreur console.
 - Lighthouse mobile (local, `next start`) sur `/formations/registre` : 100 / 100 / 100 / 100, LCP 0,9 s, TBT 70 ms, CLS 0.
+
+## Formations, vague 3 (18/12/2026)
+
+- lint, typecheck, build : OK. Vitest 35/35. Playwright 75 réussis, 5 ignorés (nouveau test : escalier,
+  parcours DST CGO → DGC → DSGC, fiche suivante).
+- Pas de débordement à 320, 375, 390, 768, 1024, 1440, 1920 px sur `/formations` et quatre fiches.
+- Lighthouse mobile (local) : `/formations` 96 / 100 / 100 / 100 (LCP 0,9 s, TBT 240 ms) ;
+  `/formations/dgc` et `/formations/dsecg` 100 partout. Deux premières mesures ratées (NO_NAVSTART,
+  erreur d'enregistrement de Lighthouse), relancées.
