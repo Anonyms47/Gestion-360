@@ -103,3 +103,10 @@ Ces composants partagent `useActiveSection` (`src/lib/hooks`) : une seule Inters
 - La courbe de la charte (`<Curve variant="frame" />`) cadre la photo par le bas : lame bleu nuit et lame or, comme sur la planche, puisqu'elle est posée sur une image et non sur un aplat.
 - Mouvement : la photo est visible dès le premier affichage. Elle se pose (recul de 4 %, 1,4 s), le trait diagonal or la traverse une fois (1,1 s), puis elle glisse légèrement quand on quitte le haut de page. Avec « moins de mouvement », rien ne bouge.
 - Image servie par `next/image` (AVIF/WebP, `preload`, flou de chargement) : c'est l'élément principal de la page pour Lighthouse.
+
+## Vie étudiante — le magazine (vague 5)
+
+- **Couverture** : bandeau « Le magazine des gestionnaires · Saison 2026-2027 », grand titre, titres de couverture qui mènent aux sections (chiffre réel tiré du programme), photo du campus entamée à gauche par le trait diagonal (grand écran ; l'angle se referme au chargement, la photo reste visible).
+- **Sommaire** : les quatre rubriques numérotées, avec ce qu'elles contiennent aujourd'hui (« Premier article à écrire », « Dates à confirmer »…), calculé depuis les données.
+- **Page blanche** : sans article publié, « À la une » devient le chemin de fer du magazine : les rubriques à écrire, avec un filet pointillé, et le lien pour proposer un sujet.
+- **La saison** (`features/vie-etudiante/SeasonBoard.tsx`) : le programme prévisionnel 2027 en six colonnes de mois, lisible par univers. Choisir un univers allume ses rendez-vous et ses mois sur le fil (losanges or) ; les autres restent affichés, atténués. Légende annoncée aux lecteurs d'écran (`aria-live`).

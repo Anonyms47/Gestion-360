@@ -1,8 +1,10 @@
-import { Curve } from "@/components/editorial/Curve";
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
+import campusPhoto from "@/assets/campus-esp.webp";
 import { getAlbums, getArticles, getCurrentMandate, getEvents, getProjects, isPastEvent } from "@/lib/content/repository";
+import { articleCategories } from "@/content/taxonomy";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Kicker } from "@/components/ui/Kicker";
 import { TextLink } from "@/components/ui/TextLink";
@@ -11,9 +13,8 @@ import { ArticleCard } from "@/components/editorial/ArticleCard";
 import { EventCard } from "@/components/editorial/EventCard";
 import { ProjectCard } from "@/components/editorial/ProjectCard";
 import { Media } from "@/components/editorial/Media";
-import { UniverseIcon } from "@/components/editorial/UniverseIcon";
-import { upcomingMonth } from "@/features/bpg/roadmap";
-import { formatDate, formatMonth } from "@/lib/format";
+import { SeasonBoard } from "@/features/vie-etudiante/SeasonBoard";
+import { formatDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -23,12 +24,16 @@ export const metadata: Metadata = pageMetadata({
   path: "/vie-etudiante",
 });
 
-const rubrics = [
-  { href: "/actualites", label: "Actualités", text: "Ce qui se passe au département et autour." },
-  { href: "/evenements", label: "Agenda", text: "Les rendez-vous à venir, et ceux qui ont eu lieu." },
-  { href: "/projets", label: "Ils entreprennent", text: "Les projets portés par des étudiants." },
-  { href: "/galerie", label: "En images", text: "Les albums photo des événements." },
+/** Ce que chaque rubrique accueille : une invitation à écrire, pas un contenu. */
+const pitches: { id: keyof typeof articleCategories; text: string }[] = [
+  { id: "actualites", text: "Une annonce, une décision, une rencontre qui concerne les gestionnaires." },
+  { id: "coulisses", text: "Comment s'organise une soirée, un tournoi, une semaine des gestionnaires." },
+  { id: "talents", text: "Un concours gagné, un stage marquant, une prise de parole remarquée." },
+  { id: "ils-entreprennent", text: "Un projet lancé, une idée testée, une équipe qui se forme." },
+  { id: "retour-sur", text: "Le récit d'un événement passé, avec ses photos et leurs légendes." },
 ];
+
+const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : one}`;
 
 export default async function VieEtudiantePage() {
   const [articles, events, projects, albums, mandate] = await Promise.all([
@@ -40,177 +45,312 @@ export default async function VieEtudiantePage() {
   ]);
   const [lead, ...others] = articles;
   const upcoming = events.filter((e) => !isPastEvent(e)).slice(0, 3);
-  const next = upcomingMonth(mandate?.roadmap ?? []);
+  const season = mandate?.roadmap ?? [];
+  const first = season[0];
+  const last = season[season.length - 1];
+
+  const sommaire = [
+    {
+      href: "/actualites",
+      label: "Actualités",
+      state: articles.length > 0 ? plural(articles.length, "article", "articles") : "Premier article à écrire",
+    },
+    {
+      href: "/evenements",
+      label: "Agenda",
+      state: upcoming.length > 0 ? plural(upcoming.length, "date confirmée", "dates confirmées") : "Dates à confirmer",
+    },
+    {
+      href: "/projets",
+      label: "Ils entreprennent",
+      state: projects.length > 0 ? plural(projects.length, "projet", "projets") : "Projets à venir",
+    },
+    {
+      href: "/galerie",
+      label: "En images",
+      state: albums.length > 0 ? plural(albums.length, "album", "albums") : "Albums à venir",
+    },
+  ];
 
   return (
     <>
-      {/* Bandeau de magazine */}
+      {/* Couverture du magazine ------------------------------------------ */}
       <header className="on-navy relative overflow-hidden bg-navy text-white">
-        <Curve className="curve-draw absolute -right-10 top-6 hidden h-[24rem] w-[30rem] opacity-80 [mask-image:linear-gradient(to_top,transparent,black_40%)] md:block" />
-        <div className="wrap relative pt-8 pb-12 md:pb-16">
+        <div className="pattern-diag absolute inset-y-0 left-0 w-1/4 opacity-30" aria-hidden="true" />
+        <div className="wrap relative pt-8">
           <Breadcrumb items={[{ label: "Vie étudiante" }]} light />
-          <div className="mt-12 flex flex-col justify-between gap-6 border-b border-white/20 pb-8 md:flex-row md:items-end">
-            <h1 className="font-serif text-[clamp(3rem,1.6rem+6vw,7rem)] leading-[0.92] tracking-[-0.02em] text-white">
-              Au-delà
-              <br />
-              <span className="relative inline-block italic text-gold">
-                des salles.
-                <span aria-hidden="true" className="ink-underline absolute -bottom-1 left-0 h-[0.06em] w-full bg-gold" />
-              </span>
-            </h1>
-            <p className="max-w-[34ch] text-on-navy-muted">
-              Le magazine des gestionnaires : ce qu&apos;on organise, ce qu&apos;on construit, ce qu&apos;on vit ensemble.
-            </p>
+          <div className="mt-8 flex items-center justify-between gap-4 border-y border-white/20 py-2.5 text-[0.7rem] font-semibold tracking-[0.14em] uppercase sm:text-[0.75rem]">
+            <span className="text-gold">
+              Le magazine<span className="hidden sm:inline"> des gestionnaires</span>
+            </span>
+            <span className="whitespace-nowrap text-on-navy-muted">Saison 2026-2027</span>
           </div>
-          <nav aria-label="Rubriques" className="mt-6">
-            <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
-              {rubrics.map((r) => (
-                <li key={r.href}>
-                  <Link href={r.href} className="row-sweep group block py-2">
-                    <span className="row-shift flex items-center gap-2 font-semibold text-white group-hover:text-gold">
-                      {r.label}{" "}
-                      <ArrowUpRight aria-hidden="true" className="size-4 text-gold transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+
+          <div className="grid gap-10 pt-10 pb-12 lg:grid-cols-12 lg:gap-0 lg:pt-14 lg:pb-16">
+            <div className="relative z-10 lg:col-span-7 lg:pr-12">
+              <h1 className="font-serif text-[clamp(3.4rem,1.4rem+8vw,8.5rem)] leading-[0.88] tracking-[-0.025em] text-white">
+                <span className="block">Au-delà</span>
+                <span className="relative inline-block italic text-gold">
+                  des salles.
+                  <span aria-hidden="true" className="ink-underline absolute -bottom-1 left-0 h-[0.05em] w-full bg-gold" />
+                </span>
+              </h1>
+              <p className="mt-8 max-w-[38ch] text-[1.0625rem] text-on-navy-muted">
+                Ce qu&apos;on organise, ce qu&apos;on construit, ce qu&apos;on vit ensemble quand le cours est fini.
+              </p>
+
+              {/* Titres de couverture : chacun mène à sa page du magazine */}
+              <ul className="mt-10 border-t border-white/20">
+                {season.length > 0 && (
+                  <li className="border-b border-white/20">
+                    <a
+                      href="#saison"
+                      className="row-sweep group flex items-baseline gap-4 py-4 [--row-sweep-color:color-mix(in_srgb,white_7%,transparent)]"
+                    >
+                      <span className="w-[3.2rem] shrink-0 font-serif text-[2.6rem] leading-none tabular-nums text-gold">
+                        {season.length}
+                      </span>
+                      <span className="row-shift text-[0.95rem] text-white">
+                        rendez-vous au programme 2027, de « {first?.title} » au « {last?.title} »
+                      </span>
+                    </a>
+                  </li>
+                )}
+                <li className="border-b border-white/20">
+                  <a
+                    href="#ecrire"
+                    className="row-sweep group flex items-baseline gap-4 py-4 [--row-sweep-color:color-mix(in_srgb,white_7%,transparent)]"
+                  >
+                    <span aria-hidden="true" className="w-[3.2rem] shrink-0 font-serif text-[2.6rem] leading-none text-gold">
+                      /
                     </span>
-                    <span className="mt-1 block text-[0.8125rem] text-on-navy-muted">{r.text}</span>
-                  </Link>
+                    <span className="row-shift text-[0.95rem] text-white">
+                      {lead ? "À la une cette saison" : "Une rubrique t'attend : propose ton premier sujet"}
+                    </span>
+                  </a>
                 </li>
-              ))}
-            </ul>
-          </nav>
+              </ul>
+            </div>
+
+            {/* La photo de couverture, entamée par le trait diagonal de la charte */}
+            <figure className="relative lg:col-span-5 lg:-mr-[max(clamp(1.125rem,0.6rem+2.6vw,3rem),calc((100vw-82rem)/2+clamp(1.125rem,0.6rem+2.6vw,3rem)))]">
+              <div className="cover-photo relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:h-full lg:min-h-[30rem]">
+                <Image
+                  src={campusPhoto}
+                  alt="Le campus de l'ESP, ses galeries blanches et ses jardins."
+                  fill
+                  placeholder="blur"
+                  sizes="(min-width: 1024px) 42vw, 100vw"
+                  className="object-cover object-[45%_50%]"
+                />
+              </div>
+              <span aria-hidden="true" className="stroke-grow absolute -top-5 left-[14%] h-20 w-[3px] bg-gold" />
+              <span aria-hidden="true" className="stroke-grow absolute -top-3 left-[calc(14%+1.1rem)] h-12 w-px bg-gold/60 [animation-delay:120ms]" />
+              <figcaption className="mt-3 flex items-center gap-3 text-[0.7rem] font-medium tracking-[0.12em] text-on-navy-muted uppercase">
+                <span aria-hidden="true" className="h-px w-6 bg-gold" />
+                Campus de l&apos;ESP, Dakar
+              </figcaption>
+            </figure>
+          </div>
         </div>
+
+        {/* Sommaire : quatre rubriques, et ce qu'elles contiennent aujourd'hui */}
+        <nav aria-label="Sommaire du magazine" className="relative border-t border-white/20">
+          <ol className="wrap grid sm:grid-cols-2 lg:grid-cols-4">
+            {sommaire.map((r, i) => (
+              <li
+                key={r.href}
+                className="border-b border-white/15 last:border-b-0 sm:[&:nth-child(-n+2)]:border-b sm:odd:border-r lg:border-r lg:border-b-0 lg:[&:nth-child(-n+2)]:border-b-0 lg:last:border-r-0"
+              >
+                <Link
+                  href={r.href}
+                  className="row-sweep group flex items-start gap-4 py-6 sm:px-5 [--row-sweep-color:color-mix(in_srgb,white_7%,transparent)]"
+                >
+                  <span className="pt-1.5 text-[0.8125rem] font-semibold tabular-nums text-gold">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="row-shift min-w-0 flex-1">
+                    <span className="flex items-center gap-2 font-serif text-[1.45rem] leading-tight text-white group-hover:text-gold">
+                      {r.label}
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="size-4 text-gold transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      />
+                    </span>
+                    <span className="mt-1 block text-[0.8125rem] text-on-navy-muted">{r.state}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </nav>
       </header>
 
-      {/* À la une */}
-      <section aria-labelledby="une" className="wrap py-16 md:py-24">
-        <Kicker>À la une</Kicker>
-        <h2 id="une" className="sr-only">
-          À la une
-        </h2>
+      {/* À la une, ou la page blanche ------------------------------------ */}
+      <section id="ecrire" aria-labelledby="une" className="wrap scroll-mt-24 py-16 md:py-24">
         {lead ? (
-          <div className="mt-8">
-            <ArticleCard article={lead} lead headingLevel="h3" />
-            {others.length > 0 && (
-              <div className="mt-14 grid gap-10 border-t border-line pt-10 md:grid-cols-3">
-                {others.slice(0, 3).map((a) => (
-                  <ArticleCard key={a.id} article={a} />
-                ))}
+          <>
+            <Kicker>À la une</Kicker>
+            <h2 id="une" className="sr-only">
+              À la une
+            </h2>
+            <div className="mt-8">
+              <ArticleCard article={lead} lead headingLevel="h3" />
+              {others.length > 0 && (
+                <div className="mt-14 grid gap-10 border-t border-line pt-10 md:grid-cols-3">
+                  {others.slice(0, 3).map((a) => (
+                    <ArticleCard key={a.id} article={a} />
+                  ))}
+                </div>
+              )}
+              <div className="mt-10">
+                <TextLink href="/actualites">Toutes les actualités</TextLink>
               </div>
-            )}
-            <div className="mt-10">
-              <TextLink href="/actualites">Toutes les actualités</TextLink>
             </div>
-          </div>
+          </>
         ) : (
-          <div className="mt-8 grid gap-10 lg:grid-cols-12">
-            <p className="t-h2 lg:col-span-7">
-              Les premiers articles arrivent. <span className="italic">Écris le tien.</span>
-            </p>
+          <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <EmptyState title="Aucun article publié pour l'instant.">
-                La rédaction de Gestion 360 se met en place avec le BPG. Une idée de sujet, un événement à raconter, un
-                parcours à partager ? Propose-le, il sera relu avant publication.
-              </EmptyState>
-              <div className="mt-6 pl-6">
+              <Kicker>À la une</Kicker>
+              <h2 id="une" className="t-h1 mt-6 text-navy">
+                Cette page attend <span className="italic">ton premier article.</span>
+              </h2>
+              <p className="mt-6 max-w-[42ch] text-ink">
+                Rien n&apos;est encore publié : la rédaction se met en place avec le BPG. Chaque texte est relu avant
+                publication, et chaque personne citée ou photographiée donne son accord.
+              </p>
+              <div className="mt-8">
                 <TextLink href="/contact">Proposer un sujet</TextLink>
               </div>
+            </div>
+            {/* Le chemin de fer du magazine : les rubriques à remplir */}
+            <div className="lg:col-span-6 lg:col-start-7">
+              <p className="t-kicker text-ink-muted">Le chemin de fer · rubriques à écrire</p>
+              <ol className="mt-5">
+                {pitches.map((p, i) => (
+                  <li key={p.id} className="sr-rise grid grid-cols-[2.5rem_1fr] gap-4 border-t border-line py-5 last:border-b">
+                    <span className="pt-1.5 text-[0.8125rem] font-semibold tabular-nums text-navy">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span>
+                      <span className="block font-serif text-[1.45rem] leading-tight text-navy">{articleCategories[p.id]}</span>
+                      <span className="mt-1.5 block text-[0.9375rem] text-ink-muted">{p.text}</span>
+                      <span aria-hidden="true" className="pitch-rule mt-4 block h-px w-full" />
+                    </span>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         )}
       </section>
 
-      {/* À l'agenda */}
-      <section aria-labelledby="agenda" className="border-y border-line bg-mist">
-        <div className="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Kicker>À l&apos;agenda</Kicker>
-            <h2 id="agenda" className="t-h2 mt-5">
-              Les prochains rendez-vous
-            </h2>
-            <div className="mt-6">
-              <TextLink href="/evenements">Tout l&apos;agenda</TextLink>
+      {/* La saison, mois par mois ----------------------------------------- */}
+      {season.length > 0 && (
+        <section id="saison" aria-labelledby="saison-title" className="scroll-mt-24 border-y border-line bg-mist">
+          <div className="wrap py-16 md:py-24">
+            <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-7">
+                <Kicker>La saison</Kicker>
+                <h2 id="saison-title" className="t-h1 mt-6 text-navy">
+                  Six mois, <span className="italic">six univers.</span>
+                </h2>
+              </div>
+              <p className="max-w-[46ch] text-ink lg:col-span-5">
+                Le programme prévisionnel 2027 du BPG. Choisis un univers pour voir où tombent ses rendez-vous. Les dates
+                précises paraîtront dans l&apos;agenda dès qu&apos;elles seront confirmées.
+              </p>
+            </div>
+            <div className="mt-12">
+              <SeasonBoard activities={season} />
+            </div>
+            <div className="mt-10">
+              <TextLink href="/bpg#feuille-de-route">La feuille de route du BPG</TextLink>
             </div>
           </div>
-          <div className="lg:col-span-8">
-            {upcoming.length > 0 ? (
-              <div className="border-b border-line">
-                {upcoming.map((e) => (
-                  <EventCard key={e.id} event={e} />
-                ))}
-              </div>
-            ) : next ? (
-              <div className="bg-white p-7 md:p-10">
-                <p className="text-[0.875rem] text-ink-muted">
-                  Aucune date n&apos;est encore confirmée. Au programme prévisionnel du BPG pour{" "}
-                  <strong className="font-semibold text-navy">{formatMonth(next.month)}</strong> :
-                </p>
-                <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-                  {next.items.map((a) => (
-                    <li key={a.id} className="flex items-start gap-3">
-                      <UniverseIcon id={a.universe} className="mt-0.5 size-5 shrink-0 text-navy" />
-                      <span className="font-serif text-[1.2rem] leading-snug text-navy">{a.title}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : (
-              <EmptyState title="Aucun événement annoncé." />
-            )}
+        </section>
+      )}
+
+      {/* À l'agenda --------------------------------------------------------- */}
+      <section aria-labelledby="agenda" className="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <Kicker>À l&apos;agenda</Kicker>
+          <h2 id="agenda" className="t-h2 mt-5">
+            Les prochains rendez-vous
+          </h2>
+          <div className="mt-6">
+            <TextLink href="/evenements">Tout l&apos;agenda</TextLink>
           </div>
+        </div>
+        <div className="lg:col-span-8">
+          {upcoming.length > 0 ? (
+            <div className="border-b border-line">
+              {upcoming.map((e) => (
+                <EventCard key={e.id} event={e} />
+              ))}
+            </div>
+          ) : (
+            <EmptyState title="Aucune date confirmée pour l'instant.">
+              Les rendez-vous du programme 2027 apparaîtront ici avec leur date, leur lieu et leurs modalités, dès que le
+              BPG les aura confirmés.
+            </EmptyState>
+          )}
         </div>
       </section>
 
       {/* Ils entreprennent + En images : deux colonnes de largeurs différentes */}
-      <section aria-label="Projets et photos" className="wrap grid gap-16 py-16 md:py-24 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <Kicker>Ils entreprennent</Kicker>
-          <h2 className="t-h2 mt-5">Projets étudiants</h2>
-          <div className="mt-8">
-            {projects.length > 0 ? (
-              <div className="grid gap-10 sm:grid-cols-2">
-                {projects.slice(0, 2).map((p, i) => (
-                  <ProjectCard key={p.id} project={p} large={i === 0} />
-                ))}
-              </div>
-            ) : (
-              <EmptyState title="Aucun projet présenté pour le moment.">
-                Le projet entrepreneuriat du BPG est prévu pour février 2027. Les équipes qui le souhaitent pourront
-                présenter leur projet ici, avec leur accord.
-              </EmptyState>
-            )}
+      <section aria-label="Projets et photos" className="border-t border-line">
+        <div className="wrap grid gap-16 py-16 md:py-24 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <Kicker>Ils entreprennent</Kicker>
+            <h2 className="t-h2 mt-5">Projets étudiants</h2>
             <div className="mt-8">
-              <TextLink href="/projets">Voir les projets</TextLink>
+              {projects.length > 0 ? (
+                <div className="grid gap-10 sm:grid-cols-2">
+                  {projects.slice(0, 2).map((p, i) => (
+                    <ProjectCard key={p.id} project={p} large={i === 0} />
+                  ))}
+                </div>
+              ) : (
+                <EmptyState title="Aucun projet présenté pour le moment.">
+                  Le projet entrepreneuriat du BPG est prévu pour février 2027. Les équipes qui le souhaitent pourront
+                  présenter leur projet ici, avec leur accord.
+                </EmptyState>
+              )}
+              <div className="mt-8">
+                <TextLink href="/projets">Voir les projets</TextLink>
+              </div>
             </div>
           </div>
-        </div>
-        <div className="lg:col-span-4 lg:col-start-9">
-          <Kicker>En images</Kicker>
-          <h2 className="t-h2 mt-5">Albums</h2>
-          <div className="mt-8">
-            {albums.length > 0 ? (
-              <ul className="space-y-8">
-                {albums.slice(0, 2).map((a) => (
-                  <li key={a.id}>
-                    <Link href={`/galerie/${a.slug}`} className="group block">
-                      <Media media={a.cover} ratio="aspect-[4/3]" sizes="(min-width: 1024px) 30vw, 100vw" />
-                      <span className="mt-3 block font-serif text-[1.25rem] text-navy group-hover:underline">{a.title}</span>
-                      <span className="text-[0.8125rem] text-ink-muted">{formatDate(a.date)}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <EmptyState title="Pas encore d'album.">
-                Les photos seront publiées après chaque événement, uniquement avec l&apos;accord des personnes
-                photographiées.
-              </EmptyState>
-            )}
+          <div className="lg:col-span-4 lg:col-start-9">
+            <Kicker>En images</Kicker>
+            <h2 className="t-h2 mt-5">Albums</h2>
             <div className="mt-8">
-              <TextLink href="/galerie">Ouvrir la galerie</TextLink>
+              {albums.length > 0 ? (
+                <ul className="space-y-8">
+                  {albums.slice(0, 2).map((a) => (
+                    <li key={a.id}>
+                      <Link href={`/galerie/${a.slug}`} className="group block">
+                        <Media media={a.cover} ratio="aspect-[4/3]" sizes="(min-width: 1024px) 30vw, 100vw" />
+                        <span className="mt-3 block font-serif text-[1.25rem] text-navy group-hover:underline">{a.title}</span>
+                        <span className="text-[0.8125rem] text-ink-muted">{formatDate(a.date)}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <EmptyState title="Pas encore d'album.">
+                  Les photos seront publiées après chaque événement, uniquement avec l&apos;accord des personnes
+                  photographiées.
+                </EmptyState>
+              )}
+              <div className="mt-8">
+                <TextLink href="/galerie">Ouvrir la galerie</TextLink>
+              </div>
             </div>
           </div>
         </div>
       </section>
-
     </>
   );
 }

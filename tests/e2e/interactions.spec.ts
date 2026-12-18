@@ -180,3 +180,21 @@ test("formations : escalier des niveaux, parcours et fiche suivante", async ({ p
   await next.click();
   await expect(page).not.toHaveURL(/\/formations\/dsgc$/);
 });
+
+test("vie étudiante : couverture, saison par univers, page blanche", async ({ page }) => {
+  await page.goto("/vie-etudiante");
+  const sommaire = page.getByRole("navigation", { name: "Sommaire du magazine" });
+  await expect(sommaire.getByRole("link")).toHaveCount(4);
+  await page.getByRole("link", { name: /rendez-vous au programme 2027/ }).click();
+  await expect(page).toHaveURL(/#saison$/);
+  const saison = page.locator("#saison");
+  const competitions = saison.getByRole("button", { name: /Compétitions/ });
+  await competitions.click();
+  await expect(competitions).toHaveAttribute("aria-pressed", "true");
+  await expect(saison.getByText("Compétitions : 3 rendez-vous prévus, d'avril à juin.")).toBeVisible();
+  // Rien n'est retiré : les autres rendez-vous restent dans la page.
+  await expect(saison.getByText("Ateliers CV")).toBeAttached();
+  await competitions.click();
+  await expect(saison.getByRole("button", { name: /Toute la saison/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("heading", { name: /Cette page attend ton premier article/ })).toBeVisible();
+});
