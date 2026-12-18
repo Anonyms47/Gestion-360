@@ -759,3 +759,36 @@
   from { transform: translateY(0); }
   to { transform: translateY(5%) scale(1.1); }
 }
+
+/* Vie étudiante — couverture et saison.
+   La photo de couverture est entamée à gauche par le trait diagonal de la charte (grand écran).
+   Les filets pointillés du chemin de fer marquent les rubriques encore à écrire. */
+@media (min-width: 64rem) {
+  .cover-photo {
+    clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+.pitch-rule {
+  background: repeating-linear-gradient(90deg, var(--bpg-line-strong) 0 6px, transparent 6px 12px);
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @media (min-width: 64rem) {
+    .cover-photo {
+      animation: cover-cut 1100ms var(--ease-out) 120ms both;
+    }
+  }
+  /* Au changement d'univers, les mois se recomposent en cascade (contenu toujours visible). */
+  .season-month {
+    animation: vt-rise 280ms var(--ease-out) both;
+  }
+  .season-dot {
+    transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), scale 200ms var(--ease-out);
+  }
+  .season-dot.bg-gold {
+    scale: 1.3;
+  }
+}
+@keyframes cover-cut {
+  from { clip-path: polygon(34% 0, 100% 0, 100% 100%, 16% 100%); }
+  to { clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%); }
+}
