@@ -8,6 +8,8 @@ import { Diag } from "@/components/ui/Diag";
 import { Tag } from "@/components/ui/Tag";
 import { Curve } from "@/components/editorial/Curve";
 import { CurveEdge } from "@/components/editorial/CurveEdge";
+import { ChapterRail, type Chapter } from "@/components/editorial/ChapterRail";
+import { DomainPicker, type DomainEntry } from "@/features/formations/DomainPicker";
 import { UniverseIcon } from "@/components/editorial/UniverseIcon";
 import {
   getAlbums,
@@ -45,6 +47,25 @@ export default async function HomePage() {
   const featuredPortrait = portraits[0];
   const latestAlbum = albums[0];
   const latestProject = projects[0];
+  const domainEntries: DomainEntry[] = domainIds
+    .map((id) => ({
+      id,
+      label: domains[id].label,
+      text: domains[id].text,
+      programs: programs.filter((p) => p.domains.includes(id)).map((p) => ({ slug: p.slug, acronym: p.acronym })),
+    }))
+    .filter((d) => d.programs.length > 0);
+
+  const chapters: Chapter[] = [
+    { id: "en-ce-moment", label: "En ce moment" },
+    { id: "adn", label: "Notre ADN" },
+    { id: "trouve-ta-voie", label: "Trouve ta voie", dark: true },
+    { id: "au-dela-des-salles", label: "Au-delà des salles" },
+    ...(featuredPortrait ? [{ id: "visage", label: "Un visage" }] : []),
+    { id: "generations", label: "Les générations", dark: true },
+    { id: "bpg-en-action", label: "Le BPG en action" },
+    { id: "ton-espace", label: "Ton espace" },
+  ];
 
   return (
     <>
@@ -63,6 +84,8 @@ export default async function HomePage() {
           },
         }}
       />
+
+      <ChapterRail chapters={chapters} />
 
       {/* 1 — HERO ------------------------------------------------------- */}
       <section aria-labelledby="hero-title" className="relative overflow-hidden">
@@ -124,7 +147,7 @@ export default async function HomePage() {
       </section>
 
       {/* 2 — LE CAMPUS EN CE MOMENT ------------------------------------ */}
-      <section aria-labelledby="now-title" className="border-y border-line bg-mist">
+      <section id="en-ce-moment" aria-labelledby="now-title" className="border-y border-line bg-mist">
         <div className="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Kicker>Le campus en ce moment</Kicker>
@@ -213,7 +236,7 @@ export default async function HomePage() {
       </section>
 
       {/* 3 — NOTRE ADN -------------------------------------------------- */}
-      <section aria-labelledby="adn-title" className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12">
+      <section id="adn" aria-labelledby="adn-title" className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Kicker>Notre ADN</Kicker>
           <h2 id="adn-title" className="t-h1 mt-6">
@@ -246,59 +269,36 @@ export default async function HomePage() {
       </section>
 
       {/* 4 — TROUVE TA VOIE -------------------------------------------- */}
-      <section aria-labelledby="voie-title" className="on-navy relative overflow-hidden bg-navy text-white">
+      <section id="trouve-ta-voie" aria-labelledby="voie-title" className="on-navy relative overflow-hidden bg-navy text-white">
         <div className="pattern-diag absolute inset-0 opacity-25" aria-hidden="true" />
         <div className="wrap relative grid gap-12 py-20 md:py-28 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Kicker light>Trouve ta voie</Kicker>
-            <h2 id="voie-title" className="t-h1 mt-6 text-white">
-              Commence par ce qui <span className="italic text-gold">t&apos;attire.</span>
-            </h2>
-            <p className="mt-6 max-w-[36ch] text-on-navy-muted">
-              {programs.length} formations documentées, rangées par grands domaines. Choisis un domaine, on te montre
-              les cursus qui y mènent.
-            </p>
-            <div className="mt-8">
-              <ButtonLink href="/formations" variant="gold">
-                Voir toutes les formations
-              </ButtonLink>
-            </div>
-          </div>
-          <ul className="lg:col-span-8">
-            {domainIds.map((id, i) => {
-              const count = programs.filter((p) => p.domains.includes(id)).length;
-              if (count === 0) return null;
-              return (
-                <li key={id} className="sr-rise border-t border-white/15 last:border-b">
-                  <Link
-                    href={`/formations?domaine=${id}`}
-                    className="row-sweep group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 py-6 sm:grid-cols-[3rem_1fr_auto] md:py-7"
-                  >
-                    <span className="text-[0.8125rem] font-semibold tabular-nums text-gold">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="row-shift">
-                      <span className="block font-serif text-[1.6rem] leading-tight transition-colors duration-200 group-hover:text-gold sm:text-[2rem]">
-                        {domains[id].label}
-                      </span>
-                      <span className="mt-2 block max-w-[52ch] text-[0.9375rem] text-on-navy-muted">{domains[id].text}</span>
-                    </span>
-                    <span className="flex items-center gap-2 text-[0.8125rem] text-on-navy-muted">
-                      <span className="hidden sm:inline">
-                        {count} formation{count > 1 ? "s" : ""}
-                      </span>
-                      <ArrowUpRight aria-hidden="true" className="size-5 text-gold transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1" />
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          <DomainPicker
+            entries={domainEntries}
+            intro={
+              <>
+                <Kicker light>Trouve ta voie</Kicker>
+                <h2 id="voie-title" className="t-h1 mt-6 text-white">
+                  Commence par ce qui <span className="italic text-gold">t&apos;attire.</span>
+                </h2>
+                <p className="mt-6 max-w-[36ch] text-on-navy-muted">
+                  {programs.length} formations documentées, rangées par grands domaines. Choisis un domaine, on te
+                  montre les cursus qui y mènent.
+                </p>
+                <div className="mt-8">
+                  <ButtonLink href="/formations" variant="gold">
+                    Voir toutes les formations
+                  </ButtonLink>
+                </div>
+              </>
+            }
+          />
         </div>
       </section>
 
       <CurveEdge />
 
       {/* 5 — AU-DELÀ DES SALLES ---------------------------------------- */}
-      <section aria-labelledby="salles-title" className="wrap pt-12 pb-20 md:pt-16 md:pb-28">
+      <section id="au-dela-des-salles" aria-labelledby="salles-title" className="wrap pt-12 pb-20 md:pt-16 md:pb-28">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Kicker>Au-delà des salles</Kicker>
@@ -354,7 +354,7 @@ export default async function HomePage() {
 
       {/* 6 — LE VISAGE DU GESTIONNAIRE (uniquement avec un portrait autorisé) */}
       {featuredPortrait && (
-        <section aria-labelledby="visage-title" className="border-y border-line bg-mist">
+        <section id="visage" aria-labelledby="visage-title" className="border-y border-line bg-mist">
           <div className="wrap grid gap-10 py-20 md:py-24 lg:grid-cols-12 lg:items-center">
             {featuredPortrait.photo && (
               <div className="relative aspect-[4/5] overflow-hidden bg-navy lg:col-span-5">
@@ -387,7 +387,7 @@ export default async function HomePage() {
       )}
 
       {/* 7 — LES GÉNÉRATIONS QUI NOUS RELIENT ------------------------- */}
-      <section aria-labelledby="gen-title" className="on-navy relative overflow-hidden bg-navy text-white">
+      <section id="generations" aria-labelledby="gen-title" className="on-navy relative overflow-hidden bg-navy text-white">
         <Curve className="sr-curve absolute -right-40 -top-24 h-[26rem] w-[26rem] opacity-50" />
         <div className="wrap relative grid gap-10 py-20 md:py-28 lg:grid-cols-12">
           <div className="lg:col-span-8">
@@ -412,7 +412,7 @@ export default async function HomePage() {
       </section>
 
       {/* 8 — LE BPG EN ACTION ------------------------------------------ */}
-      <section aria-labelledby="bpg-title" className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12">
+      <section id="bpg-en-action" aria-labelledby="bpg-title" className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Kicker>Le BPG en action</Kicker>
           <h2 id="bpg-title" className="t-h1 mt-6">
@@ -449,7 +449,7 @@ export default async function HomePage() {
       </section>
 
       {/* 9 — UNE PORTE, TROIS UNIVERS ---------------------------------- */}
-      <section aria-labelledby="porte-title" className="border-t border-line bg-mist">
+      <section id="ton-espace" aria-labelledby="porte-title" className="border-t border-line bg-mist">
         <div className="wrap py-20 md:py-24">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>

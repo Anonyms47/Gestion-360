@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Menu, Search, X } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
 
 export function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -25,6 +26,21 @@ export function Header() {
     setLastPath(pathname);
     if (open) setOpen(false);
   }
+
+  // Raccourci « / » : ouvrir la recherche depuis n'importe quelle page.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName))) return;
+      e.preventDefault();
+      const field = document.querySelector<HTMLInputElement>('input[type="search"]');
+      if (field) field.focus();
+      else router.push("/recherche");
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [router]);
 
   useEffect(() => {
     if (!open) return;
@@ -91,10 +107,18 @@ export function Header() {
         <div className="flex items-center gap-1 sm:gap-2">
           <Link
             href="/recherche"
-            className="inline-flex size-11 items-center justify-center text-navy transition-colors hover:text-[#13305a]"
+            className="group inline-flex min-h-11 min-w-11 items-center justify-center gap-2 text-navy transition-colors hover:text-[#13305a] xl:px-2"
             aria-label="Rechercher"
+            aria-keyshortcuts="/"
           >
             <Search className="size-5" strokeWidth={1.75} aria-hidden="true" />
+            <kbd
+              aria-hidden="true"
+              title="Raccourci : /"
+              className="hidden min-w-5 border border-line-strong px-1 text-center font-sans text-[0.6875rem] leading-[1.15rem] text-ink-muted transition-colors group-hover:border-navy group-hover:text-navy xl:inline-block"
+            >
+              /
+            </kbd>
           </Link>
           <Link
             href="/connexion"
