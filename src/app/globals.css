@@ -515,8 +515,9 @@
     animation: vt-fade 220ms var(--ease-out) both, menu-slide 260ms var(--ease-out) both;
     animation-delay: calc(var(--i, 0) * 28ms);
   }
+  /* Le menu descend avec un bord en diagonale, comme le trait de la charte. */
   .menu-panel {
-    animation: menu-open 260ms var(--ease-out) both;
+    animation: menu-open 320ms var(--ease-out) both;
   }
 }
 @keyframes menu-slide {
@@ -524,7 +525,7 @@
   to { transform: none; }
 }
 @keyframes menu-open {
-  from { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
+  from { clip-path: polygon(0 0, 100% 0, 100% 0, 0 14%); }
   to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
 }
 
@@ -791,4 +792,49 @@
 @keyframes cover-cut {
   from { clip-path: polygon(34% 0, 100% 0, 100% 100%, 16% 100%); }
   to { clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%); }
+}
+
+/* Icône du menu : deux traits inégaux (le court est or). Au survol, le court
+   s'allonge ; ouverte, l'icône devient une croix. */
+.menu-glyph-bar {
+  transform-origin: center;
+  transition: width 200ms var(--ease-out);
+}
+button:hover > .menu-glyph[data-open="false"] .menu-glyph-bar:last-child {
+  width: 1.5rem;
+}
+.menu-glyph[data-open="true"] .menu-glyph-bar {
+  top: 7px;
+  bottom: auto;
+  width: 1.5rem;
+}
+.menu-glyph[data-open="true"] .menu-glyph-bar:first-child { transform: rotate(45deg); }
+.menu-glyph[data-open="true"] .menu-glyph-bar:last-child { transform: rotate(-45deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .menu-glyph[data-open="true"] .menu-glyph-bar:first-child { animation: glyph-a 280ms var(--ease-out) 80ms both; }
+  .menu-glyph[data-open="true"] .menu-glyph-bar:last-child { animation: glyph-b 280ms var(--ease-out) 80ms both; }
+}
+@keyframes glyph-a {
+  from { transform: translateY(-4px) rotate(0); }
+  to { transform: rotate(45deg); }
+}
+@keyframes glyph-b {
+  from { transform: translateY(4px) rotate(0) scaleX(0.66); }
+  to { transform: rotate(-45deg); }
+}
+
+/* Recherche instantanée : la fenêtre descend, le trait or s'étire, les résultats arrivent en cascade. */
+.search-mark {
+  box-shadow: inset 0 -0.18em 0 var(--bpg-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .search-veil { animation: vt-fade 200ms var(--ease-out) both; }
+  .search-panel { animation: search-drop 260ms var(--ease-out) both; }
+  .search-stroke { transform-origin: left; animation: unroll 420ms var(--ease-out) 120ms both; }
+  .search-option { animation: vt-fade 180ms var(--ease-out) both; }
+  .search-loading { animation: vt-fade 600ms ease-in-out infinite alternate; }
+}
+@keyframes search-drop {
+  from { transform: translateY(-1rem); opacity: 0; }
+  to { transform: none; opacity: 1; }
 }

@@ -110,3 +110,9 @@ Ces composants partagent `useActiveSection` (`src/lib/hooks`) : une seule Inters
 - **Sommaire** : les quatre rubriques numérotées, avec ce qu'elles contiennent aujourd'hui (« Premier article à écrire », « Dates à confirmer »…), calculé depuis les données.
 - **Page blanche** : sans article publié, « À la une » devient le chemin de fer du magazine : les rubriques à écrire, avec un filet pointillé, et le lien pour proposer un sujet.
 - **La saison** (`features/vie-etudiante/SeasonBoard.tsx`) : le programme prévisionnel 2027 en six colonnes de mois, lisible par univers. Choisir un univers allume ses rendez-vous et ses mois sur le fil (losanges or) ; les autres restent affichés, atténués. Légende annoncée aux lecteurs d'écran (`aria-live`).
+
+## Navigation et recherche (vague 6)
+
+- **Recherche instantanée** (`features/search/SearchDialog.tsx`) : la loupe, `/` ou Ctrl/⌘ K ouvrent une fenêtre qui descend du haut de l'écran (plein écran sur téléphone). Résultats à chaque frappe, groupés par nature, mots trouvés soulignés d'or ; ↑ ↓ pour choisir, Entrée pour ouvrir, Échap pour fermer (focus rendu à la loupe). Sans saisie : raccourcis et pistes. L'index (`/api/recherche`, pré-rendu au build, contenus publiés seulement) n'est chargé qu'à la première ouverture. Sans JavaScript, la loupe reste un lien vers `/recherche`.
+- **Icône du menu** : deux traits inégaux, le court en or (rappel des traits diagonaux) ; au survol il s'allonge, ouvert il devient une croix.
+- **Menu mobile** : descend avec un bord diagonal ; recherche en tête, rubriques numérotées avec leur promesse en une ligne (« Tu es ici » pour la page courante), les trois espaces marqués « en préparation », bouton Se connecter et signature. Rendu hors de l'en-tête (portail) pour que son flou d'arrière-plan ne piège pas la position fixe.

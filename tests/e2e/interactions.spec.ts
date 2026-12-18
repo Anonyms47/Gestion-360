@@ -114,12 +114,56 @@ test("BPG : filtrer la feuille de route par univers", async ({ page }) => {
   await expect(roadmap.getByText("Tournoi de football")).toBeVisible();
 });
 
-test("raccourci « / » : ouvre la recherche", async ({ page, isMobile }) => {
+test("recherche instantanée : raccourci, clavier, surlignage, Échap", async ({ page, isMobile }) => {
   test.skip(isMobile, "clavier");
   await page.goto("/bpg");
   await page.keyboard.press("/");
-  await expect(page).toHaveURL(/\/recherche$/);
-  await expect(page.getByRole("searchbox")).toBeFocused();
+  const dialog = page.getByRole("dialog", { name: "Rechercher sur Gestion 360" });
+  await expect(dialog).toBeVisible();
+  const field = dialog.getByRole("combobox");
+  await expect(field).toBeFocused();
+  await field.fill("d.s.e.c.g");
+  const first = dialog.getByRole("option").first();
+  await expect(first).toContainText("DSECG");
+  await expect(first).toHaveAttribute("aria-selected", "true");
+  await expect(dialog.locator("mark").first()).toBeVisible();
+  // Échap ferme et rend le focus à la loupe.
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(page.getByRole("link", { name: "Rechercher" })).toBeFocused();
+  // Ctrl+K rouvre ; Entrée ouvre la fiche choisie.
+  await page.keyboard.press("Control+k");
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("combobox").fill("dsecg");
+  await expect(dialog.getByRole("option").first()).toContainText("DSECG");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/formations\/dsecg$/);
+  await expect(dialog).toBeHidden();
+});
+
+test("recherche instantanée : aucun résultat, puis page complète", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Rechercher" }).click();
+  const dialog = page.getByRole("dialog", { name: "Rechercher sur Gestion 360" });
+  await dialog.getByRole("combobox").fill("zzzz");
+  await expect(dialog.getByText(/Rien pour « zzzz »/)).toBeVisible();
+  await dialog.getByRole("combobox").fill("finance");
+  await expect(dialog.getByRole("option").first()).toBeVisible();
+  await dialog.getByRole("button", { name: /résultats/ }).click();
+  await expect(page).toHaveURL(/\/recherche\?q=finance$/);
+});
+
+test("menu mobile : recherche depuis le menu, trois univers", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "menu mobile uniquement");
+  await page.goto("/formations");
+  await page.getByRole("button", { name: "Ouvrir le menu" }).click();
+  const menu = page.getByRole("dialog", { name: "Menu" });
+  await expect(menu.getByRole("link", { name: /Formations/ })).toHaveAttribute("aria-current", "page");
+  await expect(menu.getByText("Tu es ici")).toBeVisible();
+  await expect(menu.getByRole("link", { name: /Alumni.*espace en préparation/ })).toHaveAttribute("href", "/connexion/alumni");
+  await menu.getByRole("button", { name: /Rechercher/ }).click();
+  await expect(menu).toBeHidden();
+  await expect(page.getByRole("dialog", { name: "Rechercher sur Gestion 360" }).getByRole("combobox")).toBeFocused();
 });
 
 test("accueil : sommaire de page et aperçu des domaines", async ({ page, isMobile }) => {
