@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { domainIds, ambitionIds, levelIds, modalityIds, articleCategoryIds, eventStatusIds, roadmapStatusIds, universeIds } from "./ids";
+import { domainIds, ambitionIds, levelIds, modalityIds, articleCategoryIds, eventStatusIds, roadmapStatusIds, universeIds, catalogueStandingIds } from "./ids";
 
-export { domainIds, ambitionIds, levelIds, modalityIds, articleCategoryIds, eventStatusIds, roadmapStatusIds, universeIds };
+export { domainIds, ambitionIds, levelIds, modalityIds, articleCategoryIds, eventStatusIds, roadmapStatusIds, universeIds, catalogueStandingIds };
 
 /**
  * Schémas des contenus publics de Gestion 360.
@@ -100,6 +100,40 @@ export const programSchema = z.object({
   missing: z.array(z.string()).default([]),
 });
 export type Program = z.infer<typeof programSchema>;
+
+/* ------------------------------------------------ Registre des formations */
+
+export const catalogueStanding = z.enum(catalogueStandingIds);
+export type CatalogueStanding = z.infer<typeof catalogueStanding>;
+
+/**
+ * Une entrée d'un recensement documentaire extérieur, rapprochée des sources
+ * vérifiées. `recorded` garde ce que dit le document d'origine, sans le tenir
+ * pour vrai ; `standing` et `note` disent ce que Gestion 360 a pu établir.
+ */
+export const catalogueEntrySchema = z.object({
+  id: z.string().regex(/^rec-\d{2}$/),
+  number: z.number().int().positive(),
+  title: z.string().min(1),
+  kind: z.enum(["diplome", "certificat"]),
+  domain: domainId,
+  standing: catalogueStanding,
+  programSlug: slugSchema.optional(),
+  duplicateOf: z.string().optional(),
+  note: z.string().min(1),
+  recorded: z.object({
+    level: z.string().min(1),
+    entry: z.string().min(1),
+    domain: z.string().min(1),
+    listedAsCurrent: z.boolean(),
+    terms: z.string().min(1),
+    description: z.string().min(1),
+    skills: z.string().optional(),
+    careers: z.string().optional(),
+    next: z.string().optional(),
+  }),
+});
+export type CatalogueEntry = z.infer<typeof catalogueEntrySchema>;
 
 /* ------------------------------------------------------- Articles & actualités */
 

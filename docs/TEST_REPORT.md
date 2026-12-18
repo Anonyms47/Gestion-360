@@ -79,3 +79,13 @@ Corrigés pendant l'audit : Zod embarqué dans le navigateur (violation CSP `eva
 - Appareils physiques et Safari iOS : uniquement l'émulation Chromium.
 - Envoi réel du formulaire (aucun canal configuré) ; migration Supabase non appliquée.
 - Mesures terrain (Core Web Vitals réels) : aucun déploiement.
+
+## Grand livre des formations (18/12/2026)
+
+- `npm run lint`, `tsc --noEmit`, `npm run build` : OK.
+- Vitest : 34/34 (5 nouveaux dans `tests/unit/catalogue.test.ts` : 35 entrées sans trou, fusion DESCAF,
+  aucune entrée historique rattachée à une fiche, intitulés d'origine conservés, indexation de la recherche).
+- Playwright : 73 réussis, 5 ignorés (tests propres à un format d'écran). Nouveau test « grand livre » :
+  filtre Doublon, ouverture d'une ligne, renvoi vers la fiche DESCAF, lien direct `#rec-07`, état vide, réinitialisation.
+- Chromium, 1440 et 375 px : pas de débordement horizontal, aucune erreur console.
+- Lighthouse mobile (local, `next start`) sur `/formations/registre` : 100 / 100 / 100 / 100, LCP 0,9 s, TBT 70 ms, CLS 0.

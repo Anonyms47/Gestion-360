@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getPrograms } from "@/lib/content/repository";
+import { ArrowRight } from "lucide-react";
+import { getCatalogueEntries, getPrograms } from "@/lib/content/repository";
 import { FormationExplorer } from "@/features/formations/FormationExplorer";
 import { toCard } from "@/features/formations/card";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -18,6 +19,7 @@ export const metadata: Metadata = pageMetadata({
 export default async function FormationsPage() {
   const programs = (await getPrograms()).map(toCard);
   const active = programs.filter((p) => p.offer === "classes-actives").length;
+  const catalogueCount = (await getCatalogueEntries()).length;
 
   return (
     <>
@@ -59,6 +61,27 @@ export default async function FormationsPage() {
         <Suspense fallback={<StaticList programs={programs} />}>
           <FormationExplorer programs={programs} />
         </Suspense>
+      </section>
+
+      <section aria-labelledby="grand-livre" className="wrap pb-12 md:pb-16">
+        <Link
+          href="/formations/registre"
+          className="row-sweep group grid gap-6 border-y-2 border-navy py-8 md:grid-cols-12 md:items-center [--row-sweep-color:var(--bpg-background)]"
+        >
+          <span className="md:col-span-5">
+            <span className="t-kicker text-ink-muted">Registre documentaire</span>
+            <span id="grand-livre" className="mt-3 block font-serif text-[clamp(1.75rem,1.2rem+1.6vw,2.5rem)] leading-tight text-navy">
+              Le grand livre <span className="italic">des formations</span>
+            </span>
+          </span>
+          <span className="text-ink md:col-span-5">
+            {catalogueCount} intitulés recensés, d&apos;hier et d&apos;aujourd&apos;hui, rapprochés un à un des sources : ce qui a des
+            classes, ce qui a une fiche, ce qui n&apos;existe plus que dans d&apos;anciens catalogues.
+          </span>
+          <span className="flex items-center gap-2 font-semibold text-navy md:col-span-2 md:justify-self-end">
+            Consulter <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+          </span>
+        </Link>
       </section>
 
       <aside className="wrap pb-20">

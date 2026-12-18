@@ -136,3 +136,27 @@ test("accueil : sommaire de page et aperçu des domaines", async ({ page, isMobi
   await page.getByRole("link", { name: /Ressources humaines/ }).first().hover();
   await expect(page.locator("#trouve-ta-voie").getByText("GRH", { exact: true })).toBeVisible();
 });
+
+test("grand livre : filtres, rapprochement, lien direct, renvoi vers la fiche", async ({ page }) => {
+  await page.goto("/formations/registre");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("grand livre");
+  const rows = page.locator(".ledger-rows > li");
+  await expect(rows).toHaveCount(35);
+
+  await page.getByRole("button", { name: /^Doublon/ }).click();
+  await expect(rows).toHaveCount(1);
+  await page.locator("#rec-21 summary").click();
+  await expect(page.getByText("Doublon de l'entrée n° 3")).toBeVisible();
+  await page.getByRole("link", { name: "Lire la fiche DESCAF" }).click();
+  await expect(page).toHaveURL(/\/formations\/descaf$/);
+  await expect(page.getByText("Dans le grand livre")).toBeVisible();
+
+  await page.goto("/formations/registre#rec-07");
+  await expect(page.locator("#rec-07")).toHaveAttribute("open", "");
+  await expect(page.locator("#rec-07").getByText("Écart relevé")).toBeVisible();
+
+  await page.getByLabel("Intitulé, sigle ou numéro").fill("zzzz");
+  await expect(page.getByText("Aucune entrée ne correspond.")).toBeVisible();
+  await page.getByRole("button", { name: "Réinitialiser" }).click();
+  await expect(rows).toHaveCount(35);
+});
