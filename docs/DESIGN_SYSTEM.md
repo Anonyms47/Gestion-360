@@ -80,3 +80,19 @@ Rien n'est retardé avant d'être utilisable, aucune bibliothèque d'animation n
 - **Raccourci « / »** : ouvre la recherche (ou place le curseur dans le champ s'il existe déjà sur la page). Indiqué dans l'en-tête sur grand écran.
 
 Ces composants partagent `useActiveSection` (`src/lib/hooks`) : une seule IntersectionObserver, aucun calcul au défilement.
+
+## Formations (vague 3)
+
+- `LevelStair` (`components/editorial`) : trois marches Bac+2 / Bac+3 / Bac+5, pleines jusqu'au niveau, la
+  marche atteinte en or. Toujours décoratif : le niveau est écrit à côté.
+- `CursusStairs` (`features/formations`) : l'escalier des niveaux de `/formations`. Trois aplats bleu nuit
+  décalés (en diagonale sur mobile), nez de marche or qui se déroule au défilement. Survol ou focus d'un sigle :
+  les formations liées par `leadsTo` s'allument, une phrase annonce le lien (zone `aria-live`).
+- `leadsTo` (schéma `programs`) : poursuites vers une autre formation du département, **seulement** quand une
+  fiche officielle les cite. Contrôlé au chargement (cible publiée, niveau supérieur).
+- Fiche formation : bande « Sa place dans le cursus » (niveau + d'où l'on vient + où l'on va), sections
+  numérotées et mises en forme selon leur contenu (phrases numérotées, pavés de mots-clés, métiers en grand,
+  cas d'admission), sommaire collé à droite, « dossier de la fiche » en pied (à vérifier, formations proches,
+  grand livre, sources), navigation précédente / suivante.
+- Liste : résultats groupés par statut (classes en cours / ouverture à confirmer), ligne entière cliquable,
+  fond qui glisse en diagonale au survol.

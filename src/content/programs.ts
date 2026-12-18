@@ -229,6 +229,7 @@ export const programsData = [
     domains: ["comptabilite-audit", "finance-banque"],
     ambitions: ["comptabilite", "audit"],
     related: ["dsecg", "master-cca", "dst-cgo"],
+    leadsTo: ["master-cca"],
     offer: "classes-actives",
     sources: [src.bpgClasses, src.anaqLstcf, fiche("master-comptabilite-controle-audit-cca-en-ligne")],
     missing: ["Conditions d'admission 2026-2027 à confirmer (rapport de 2019)"],
@@ -340,6 +341,7 @@ export const programsData = [
     domains: ["comptabilite-audit"],
     ambitions: ["comptabilite", "audit"],
     related: ["master-cca", "dst-cgo", "dgc"],
+    leadsTo: ["master-cca"],
     offer: "fiche-officielle",
     officialUrl: "https://esp.sn/formations/licence-comptabilite-controle-audit-cca/",
     sources: [fiche("licence-comptabilite-controle-audit-cca")],
@@ -422,6 +424,7 @@ export const programsData = [
     domains: ["comptabilite-audit", "finance-banque"],
     ambitions: ["comptabilite", "audit", "finance"],
     related: ["descogef", "dsecg", "ltcf"],
+    leadsTo: ["descogef"],
     offer: "fiche-officielle",
     officialUrl:
       "https://esp.sn/formations/diplome-detudes-de-comptabilite-et-gestion-financiere-decogef/",
@@ -499,6 +502,7 @@ export const programsData = [
     domains: ["comptabilite-audit"],
     ambitions: ["comptabilite"],
     related: ["dgc", "ltcf", "licence-cca"],
+    leadsTo: ["dgc", "ltcf"],
     offer: "fiche-officielle",
     officialUrl:
       "https://esp.sn/formations/diplome-superieur-de-technologie-specialite-comptabilite-et-gestion-des-organisations-dst-cgo/",
@@ -545,6 +549,7 @@ export const programsData = [
     domains: ["comptabilite-audit"],
     ambitions: ["comptabilite", "audit"],
     related: ["dsgc", "dst-cgo", "master-cca"],
+    leadsTo: ["dsgc", "master-cca"],
     offer: "fiche-officielle",
     officialUrl: "https://esp.sn/formations/diplome-de-gestion-et-de-comptabilite-dgc-2/",
     sources: [
