@@ -20,7 +20,7 @@ export function Breadcrumb({ items, light = false, className }: { items: Crumb[]
                 {c.href && !last ? (
                   <Link
                     href={c.href}
-                    className={cn("underline-offset-4 hover:underline", light ? "text-on-navy-muted hover:text-white" : "text-ink-muted hover:text-navy")}
+                    className={cn("inline-flex min-h-6 items-center underline-offset-4 hover:underline", light ? "text-on-navy-muted hover:text-white" : "text-ink-muted hover:text-navy")}
                   >
                     {c.label}
                   </Link>

@@ -62,7 +62,7 @@ export function CursusStairs({ programs }: { programs: StairProgram[] }) {
                     {onStep.length} formation{onStep.length > 1 ? "s" : ""}
                   </span>
                 </p>
-                <p className="mt-2 text-[0.8125rem] text-on-navy-muted">{steps[level].hint}</p>
+                <p className="mt-2 text-[0.875rem] text-on-navy-muted">{steps[level].hint}</p>
                 <ul className="mt-6 flex flex-wrap gap-2">
                   {onStep.map((p) => (
                     <li key={p.slug}>
@@ -104,7 +104,7 @@ export function CursusStairs({ programs }: { programs: StairProgram[] }) {
         <p aria-live="polite" className="min-h-[1.5em] font-serif text-[1.125rem] text-navy">
           {caption}
         </p>
-        <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.8125rem] text-ink-muted">
+        <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.875rem] text-ink-muted">
           <span className="inline-flex items-center gap-2">
             <span aria-hidden="true" className="h-[0.9em] w-[2px] skew-x-[-22deg] bg-navy" /> classes en cours en 2026-2027
           </span>

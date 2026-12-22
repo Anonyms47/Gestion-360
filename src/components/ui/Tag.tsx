@@ -15,7 +15,7 @@ export function Tag({ children, tone = "neutral", className }: { children: React
   return (
     <span
       className={cn(
-        "inline-flex items-center border px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.12em]",
+        "inline-flex items-center border px-2 py-0.5 text-[0.75rem] font-semibold uppercase tracking-[0.12em]",
         tones[tone],
         className,
       )}

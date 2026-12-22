@@ -155,7 +155,7 @@ export function FormationExplorer({ programs }: { programs: ProgramCard[] }) {
         </fieldset>
       ) : (
         <div className="mt-8 grid gap-4 md:grid-cols-12">
-          <div className="md:col-span-12 lg:col-span-5">
+          <div className="md:col-span-12 lg:col-span-4">
             <label htmlFor="f-q" className="mb-2 block text-[0.8125rem] font-semibold text-navy">
               Nom ou sigle
             </label>
@@ -201,7 +201,7 @@ export function FormationExplorer({ programs }: { programs: ProgramCard[] }) {
               </select>
             </div>
           ))}
-          <div className="flex items-end md:col-span-12 lg:col-span-1">
+          <div className="flex items-end md:col-span-12 lg:col-span-2">
             <button
               type="button"
               onClick={() => update({ ...emptyFilters })}
@@ -209,7 +209,8 @@ export function FormationExplorer({ programs }: { programs: ProgramCard[] }) {
               className="inline-flex h-12 w-full items-center justify-center gap-2 text-[0.875rem] font-semibold text-navy underline-offset-4 hover:underline disabled:cursor-not-allowed disabled:text-ink-muted/60 disabled:no-underline lg:w-auto"
             >
               <RotateCcw aria-hidden="true" className="size-4" />
-              <span className="lg:sr-only">Réinitialiser les filtres</span>
+              <span className="lg:hidden">Réinitialiser les filtres</span>
+              <span className="hidden lg:inline">Réinitialiser</span>
             </button>
           </div>
         </div>
@@ -254,7 +255,7 @@ export function FormationExplorer({ programs }: { programs: ProgramCard[] }) {
                   {g.title}
                 </h2>
                 <span className="text-[0.875rem] text-ink-muted tabular-nums">{g.items.length}</span>
-                <p className="w-full text-[0.875rem] text-ink-muted md:ml-auto md:w-auto">{g.note}</p>
+                <p className="w-full text-[0.9375rem] text-ink-muted md:ml-auto md:w-auto">{g.note}</p>
               </div>
               <ul>
                 {g.items.map((p, index) => {
@@ -326,7 +327,7 @@ export function FormationExplorer({ programs }: { programs: ProgramCard[] }) {
                               type="checkbox"
                               checked={selected}
                               onChange={() => toggleCompare(p.slug)}
-                              className="size-4 accent-[#0B1F3B]"
+                              className="size-5 accent-[#0B1F3B]"
                             />
                             Comparer<span className="sr-only"> {p.acronym}</span>
                           </label>

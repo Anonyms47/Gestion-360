@@ -14,10 +14,10 @@
 
   /* Dérivés fonctionnels (opacités de la charte, pas de nouvelle teinte) */
   --bpg-primary-80: color-mix(in srgb, var(--bpg-primary) 80%, white);
-  --bpg-text-muted: color-mix(in srgb, var(--bpg-text) 78%, white);
+  --bpg-text-muted: color-mix(in srgb, var(--bpg-text) 88%, white);
   --bpg-line: color-mix(in srgb, var(--bpg-primary) 16%, white);
   --bpg-line-strong: color-mix(in srgb, var(--bpg-primary) 34%, white);
-  --bpg-on-primary-muted: color-mix(in srgb, white 74%, var(--bpg-primary));
+  --bpg-on-primary-muted: color-mix(in srgb, white 80%, var(--bpg-primary));
 
   /* Couleurs fonctionnelles, utilisées avec parcimonie (messages d'état) */
   --state-error: #9b2c24;

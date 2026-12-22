@@ -166,7 +166,7 @@ export function CatalogueLedger({ entries, programs }: Props) {
       </div>
 
       <div className="mt-8 flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-navy pb-3">
-        <p aria-live="polite" className="text-[0.875rem] text-ink-muted">
+        <p aria-live="polite" className="text-[0.9375rem] text-ink-muted">
           <span className="font-semibold text-navy tabular-nums">
             {results.length}
           </span>{" "}
@@ -188,7 +188,7 @@ export function CatalogueLedger({ entries, programs }: Props) {
       {/* En-têtes de colonnes du grand livre (décoratifs sur grand écran) */}
       <div
         aria-hidden="true"
-        className="hidden grid-cols-[3.5rem_1fr_7rem_13rem_2rem] gap-4 border-b border-line py-2 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-ink-muted lg:grid"
+        className="hidden grid-cols-[3.5rem_1fr_7rem_13rem_2rem] gap-4 border-b border-line py-2 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-ink-muted lg:grid"
       >
         <span>N°</span>
         <span>Intitulé recensé</span>
@@ -364,7 +364,7 @@ function LedgerRow({
               </p>
               <p className="mt-3 text-[0.9375rem] text-ink">{e.note}</p>
               {e.recorded.listedAsCurrent && e.standing === "historique" && (
-                <p className="mt-3 border-l-2 border-gold pl-3 text-[0.875rem] text-ink">
+                <p className="mt-3 border-l-2 border-gold pl-3 text-[0.9375rem] text-ink">
                   Écart relevé : le recensement la donnait comme présente sur le
                   site actuel de l&apos;ESP.
                 </p>

@@ -36,7 +36,7 @@ export function Footer() {
             <p className="mt-6 max-w-[34ch] text-[0.9375rem] leading-relaxed text-on-navy-muted">
               Gestion 360 est une initiative du BPG dédiée à la communauté du département Gestion de l&apos;ESP.
             </p>
-            <p className="mt-4 text-[0.8125rem] text-on-navy-muted">
+            <p className="mt-4 text-[0.875rem] text-on-navy-muted">
               Mandat 2026-2027 · <span className="text-gold">{siteSettingsData.mandateTheme}</span>
             </p>
           </div>
@@ -47,7 +47,7 @@ export function Footer() {
               <ul className="space-y-2.5 text-[0.9375rem]">
                 {mainNav.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="text-white/85 transition-colors hover:text-gold">{l.label}</Link>
+                    <Link href={l.href} className="inline-flex min-h-6 items-center text-white/85 transition-colors hover:text-gold">{l.label}</Link>
                   </li>
                 ))}
               </ul>
@@ -57,7 +57,7 @@ export function Footer() {
               <ul className="space-y-2.5 text-[0.9375rem]">
                 {more.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="text-white/85 transition-colors hover:text-gold">{l.label}</Link>
+                    <Link href={l.href} className="inline-flex min-h-6 items-center text-white/85 transition-colors hover:text-gold">{l.label}</Link>
                   </li>
                 ))}
               </ul>
@@ -69,7 +69,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-[0.9375rem]">
               {spaces.map((s) => (
                 <li key={s.id}>
-                  <Link href={s.href} className="text-white/85 transition-colors hover:text-gold">{s.name}</Link>
+                  <Link href={s.href} className="inline-flex min-h-6 items-center text-white/85 transition-colors hover:text-gold">{s.name}</Link>
                   <span className="ml-2 text-[0.75rem] text-on-navy-muted">en préparation</span>
                 </li>
               ))}
@@ -82,7 +82,7 @@ export function Footer() {
               <ul className="mt-6 flex gap-4 text-[0.875rem]">
                 {socials.filter((s) => s.verified).map((s) => (
                   <li key={s.url}>
-                    <a href={s.url} rel="noopener noreferrer" className="text-white/85 hover:text-gold">{s.network}</a>
+                    <a href={s.url} rel="noopener noreferrer" className="inline-flex min-h-6 items-center text-white/85 hover:text-gold">{s.network}</a>
                   </li>
                 ))}
               </ul>
@@ -95,7 +95,7 @@ export function Footer() {
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {legal.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="hover:text-white">{l.label}</Link>
+                <Link href={l.href} className="inline-flex min-h-6 items-center hover:text-white">{l.label}</Link>
               </li>
             ))}
           </ul>

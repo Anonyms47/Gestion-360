@@ -137,7 +137,7 @@ export default async function HomePage() {
               <span aria-hidden="true" className="hero-sweep pointer-events-none absolute inset-y-[-10%] left-0 w-[14%] bg-gold/85" />
               <Curve variant="frame" className="absolute -bottom-px left-0 h-[44%] w-[76%]" />
             </div>
-            <figcaption className="relative flex items-center gap-3 px-[clamp(1.125rem,0.6rem+2.6vw,3rem)] pt-4 text-[0.7rem] font-medium tracking-[0.12em] text-on-navy-muted uppercase lg:pl-10 lg:pr-0">
+            <figcaption className="relative flex items-center gap-3 px-[clamp(1.125rem,0.6rem+2.6vw,3rem)] pt-4 text-[0.75rem] font-medium tracking-[0.12em] text-on-navy-muted uppercase lg:pl-10 lg:pr-0">
               <span aria-hidden="true" className="h-px w-6 bg-gold" />
               Campus de l&apos;ESP, Dakar
             </figcaption>
@@ -357,7 +357,7 @@ export default async function HomePage() {
           })}
         </div>
         <div className="mt-12 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[0.875rem] text-ink-muted">
+          <p className="text-[0.9375rem] text-ink-muted">
             <Diag className="mr-2" /> Mois indicatifs : chaque date sera confirmée sur la page Événements.
           </p>
           <TextLink href="/vie-etudiante">Entrer dans la vie étudiante</TextLink>

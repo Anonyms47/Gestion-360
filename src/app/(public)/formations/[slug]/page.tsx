@@ -360,7 +360,7 @@ export default async function ProgramPage({ params }: PageProps<"/formations/[sl
                     <li key={m}>— {m}</li>
                   ))}
                 </ul>
-                <p className="mt-4 text-[0.8125rem] text-ink-muted">
+                <p className="mt-4 text-[0.875rem] text-ink-muted">
                   Tu as une information officielle ?{" "}
                   <Link href="/contact" className="text-navy underline decoration-gold underline-offset-2">
                     Écris-nous
@@ -389,7 +389,7 @@ export default async function ProgramPage({ params }: PageProps<"/formations/[sl
             {recorded.length > 0 && (
               <div>
                 <p className="font-semibold text-navy">Dans le grand livre</p>
-                <p className="mt-3 text-[0.875rem] text-ink">
+                <p className="mt-3 text-[0.9375rem] text-ink">
                   {recorded.length > 1
                     ? `Le recensement indépendant cite cette formation sous ${recorded.length} intitulés :`
                     : "Le recensement indépendant la cite sous cet intitulé :"}

@@ -226,7 +226,7 @@ export default async function BpgPage() {
                   <p className="mt-1 font-serif text-[1.35rem] italic text-white">
                     {mandate.endYear}–{mandate.endYear + 1} : le prochain bureau reprendra le flambeau.
                   </p>
-                  <p className="mt-1 text-[0.875rem] text-on-navy-muted">Gestion 360 est conçu pour lui être transmis.</p>
+                  <p className="mt-1 text-[0.9375rem] text-on-navy-muted">Gestion 360 est conçu pour lui être transmis.</p>
                 </li>
               )}
             </ol>

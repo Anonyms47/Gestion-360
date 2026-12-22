@@ -31,7 +31,7 @@ function Field({
         {label}
       </label>
       {hint && (
-        <p id={`${id}-hint`} className="mt-1 text-[0.8125rem] text-ink-muted">
+        <p id={`${id}-hint`} className="mt-1 text-[0.875rem] text-ink-muted">
           {hint}
         </p>
       )}
@@ -239,7 +239,7 @@ export function ContactForm({ configured }: { configured: boolean }) {
           {pending ? "Envoi…" : "Envoyer"}
         </Button>
         {!configured && (
-          <p id="contact-off" className="max-w-[42ch] text-[0.8125rem] text-ink-muted">
+          <p id="contact-off" className="max-w-[42ch] text-[0.875rem] text-ink-muted">
             Réception pas encore activée : le formulaire vérifie ton message mais ne peut pas encore le transmettre.
           </p>
         )}

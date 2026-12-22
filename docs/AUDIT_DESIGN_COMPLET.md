@@ -130,10 +130,10 @@ Gravité : **P0** bloquant · **P1** important · **P2** amélioration · **P3**
 - **Problème :** honnêtes, mais répétés, ils donnent l'impression d'un chantier. Sur `/actualites`, `/projets` et `/galerie`, le pied de page est plus haut que le contenu.
 - **À faire :** **regrouper** sur une page les vides voisins en un seul bloc (« Ce qui arrive bientôt » avec trois lignes courtes). Sur `/bpg`, fusionner membres et commissions en un seul encart. Donner aux pages vides de rubrique (`/actualites`, `/projets`, `/galerie`) une vraie mise en page d'attente : ce que la rubrique publiera, comment proposer un contenu, un lien vers ce qui existe déjà (formations, saison). Garder le ton, varier la forme.
 
-### P1-5 · Le texte courant est trop petit et trop gris
-- **Où :** paragraphes d'introduction et descriptions à 13 px en #5C5C5C sur fond blanc ou gris (accueil, BPG, alumni, liste des formations à 15 px mais résumés tronqués) ; étiquettes à 11 px (grand livre : en-têtes de colonnes, statuts ; accueil « Prévisionnel », « En préparation » ; légendes photo à 11,2 px).
-- **Problème :** confort de lecture insuffisant sur Android modeste, surtout en plein soleil ; contraste réel correct mais faible perception. La hiérarchie repose trop sur le contraste de taille entre titres très grands et textes très petits.
-- **À faire :** plancher à **15 px** pour tout paragraphe (16 px sur mobile), **12 px** pour les étiquettes en capitales espacées, 13 px minimum pour les métadonnées. Texte secondaire en anthracite à 80 % au lieu de #5C5C5C pour les paragraphes. Vérifier que rien ne descend sous 12 px.
+### P1-5 · Notes et étiquettes trop petites, gris secondaire trop clair · ✅ corrigé (lot 1)
+- **Correction du constat initial :** les paragraphes principaux étaient déjà à 16 px (taille du `body`). Les 12–13 px relevés venaient des métadonnées, des aides de formulaire et des notes ; les 11 px des étiquettes (`Tag`, en-têtes du grand livre, légendes photo, touches clavier).
+- **Fait :** plus aucun texte sous 12 px ; paragraphes descriptifs à 14 px passés à 15 px ; notes rédigées en phrases passées de 13 à 14 px ; gris secondaire plus foncé (`--bpg-text-muted` 78 % → 88 % d'anthracite, `--bpg-on-primary-muted` 74 % → 80 % de blanc).
+- **Reste :** les métadonnées courtes (dates, compteurs, libellés de champ) restent à 13 px, ce qui respecte le plancher fixé.
 
 ### P1-6 · Le mobile hérite de logiques desktop
 - **Où :** `/formations` affiche « Survole une formation pour voir où elle mène » sur écran tactile (`src/features/formations/CursusStairs.tsx:43`) ; l'escalier n'a pas d'équivalent tactile. Les trois listes déroulantes + recherche des filtres occupent un écran entier avant le premier résultat. L'accueil fait ≈ 14 écrans.
@@ -144,9 +144,10 @@ Gravité : **P0** bloquant · **P1** important · **P2** amélioration · **P3**
 - **Problème :** un élément de la charte devient une rayure grise. Il est interdit de recadrer le logo nous-mêmes.
 - **À faire :** **demander au BPG** une variante compacte officielle (sigle sans signature) pour les petites tailles. En attendant, monter le logo à 56 px en desktop si l'en-tête le permet, sans le déformer. Ne pas modifier le SVG.
 
-### P1-8 · Cibles tactiles sous 24 px
+### P1-8 · Cibles tactiles sous 24 px · ✅ corrigé (lot 1)
 - **Où :** cases « Comparer » (16 × 16), consentement du contact (20 × 20), bouton icône de réinitialisation des filtres (sans libellé visible), fil d'Ariane (21 px), liens des sources (16 px).
 - **À faire :** zone cliquable ≥ 44 × 44 sur mobile, ≥ 24 × 24 partout (WCAG 2.2 · 2.5.8) en agrandissant le `label` plutôt que la case. Ajouter le libellé « Réinitialiser » au bouton de filtres.
+- **Fait :** bouton de réinitialisation avec libellé visible (109 × 48 px) ; cases « Comparer » à 20 px dans un libellé cliquable de 44 px ; liens de navigation desktop, du fil d'Ariane et du pied de page à 24 px minimum. Restent sous 24 px uniquement des liens insérés dans une phrase (sources, « Écris-nous »), couverts par l'exception « en ligne » de la règle 2.5.8.
 
 ### P2-1 · Pages bleu nuit qui se fondent dans le pied de page
 - **Où :** `/connexion/[espace]`, page 404, bas de `/evenements` : la dernière section est bleu nuit, le pied de page aussi, et **deux courbes** se superposent (celle de la page et celle du pied de page).
@@ -268,7 +269,7 @@ Gravité : **P0** bloquant · **P1** important · **P2** amélioration · **P3**
 
 | Lot | Contenu | Constats | Fichiers principaux |
 |---|---|---|---|
-| **1 · Lisibilité** | Plancher de tailles, texte secondaire plus sombre, cibles ≥ 24/44 px, libellé du bouton de réinitialisation | P1-5, P1-8 | `globals.css`, `FormationExplorer.tsx`, `FormationFilters`, `contact/page.tsx`, `Breadcrumb` |
+| **1 · Lisibilité** ✅ | Plancher de tailles, texte secondaire plus sombre, cibles ≥ 24/44 px, libellé du bouton de réinitialisation | P1-5, P1-8 | `globals.css`, `FormationExplorer.tsx`, `FormationFilters`, `contact/page.tsx`, `Breadcrumb` |
 | **2 · Déduplication** | Programme 2027 : une référence, des extraits différents ; domaines au Département ; photo seulement à l'accueil | P1-1, P1-3, P2-6 | `page.tsx` (accueil), `vie-etudiante/page.tsx`, `evenements/page.tsx`, `departement/page.tsx` |
 | **3 · Compositions** | Varier les corps de section, supprimer deux grilles de trois, couverture typographique de vie étudiante, connexion en bandes | P1-2 | accueil, `alumni/page.tsx`, `connexion/page.tsx`, `vie-etudiante/page.tsx` |
 | **4 · États vides** | Regrouper, mettre en page les rubriques vides, compteur BPG | P1-4, BPG | `EmptyState`, `actualites`, `projets`, `galerie`, `bpg/page.tsx` |

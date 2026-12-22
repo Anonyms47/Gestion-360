@@ -24,7 +24,7 @@ export function LegalPage({
           <Kicker>Informations légales</Kicker>
           <h1 className="t-h2 mt-6">{title}</h1>
           <p className="mt-4 text-[0.875rem] text-ink-muted">Version de travail du {updated}</p>
-          <p role="note" className="mt-8 border-l-2 border-gold pl-4 text-[0.875rem]">
+          <p role="note" className="mt-8 border-l-2 border-gold pl-4 text-[0.9375rem]">
             Ce texte est un projet. Il doit être relu et validé par le BPG avant la mise en ligne publique du site. Les
             éléments entre crochets restent à compléter.
           </p>

@@ -79,7 +79,7 @@ export default async function VieEtudiantePage() {
         <div className="pattern-diag absolute inset-y-0 left-0 w-1/4 opacity-30" aria-hidden="true" />
         <div className="wrap relative pt-8">
           <Breadcrumb items={[{ label: "Vie étudiante" }]} light />
-          <div className="mt-8 flex items-center justify-between gap-4 border-y border-white/20 py-2.5 text-[0.7rem] font-semibold tracking-[0.14em] uppercase sm:text-[0.75rem]">
+          <div className="mt-8 flex items-center justify-between gap-4 border-y border-white/20 py-2.5 text-[0.75rem] font-semibold tracking-[0.14em] uppercase">
             <span className="text-gold">
               Le magazine<span className="hidden sm:inline"> des gestionnaires</span>
             </span>
@@ -146,7 +146,7 @@ export default async function VieEtudiantePage() {
               </div>
               <span aria-hidden="true" className="stroke-grow absolute -top-5 left-[14%] h-20 w-[3px] bg-gold" />
               <span aria-hidden="true" className="stroke-grow absolute -top-3 left-[calc(14%+1.1rem)] h-12 w-px bg-gold/60 [animation-delay:120ms]" />
-              <figcaption className="mt-3 flex items-center gap-3 text-[0.7rem] font-medium tracking-[0.12em] text-on-navy-muted uppercase">
+              <figcaption className="mt-3 flex items-center gap-3 text-[0.75rem] font-medium tracking-[0.12em] text-on-navy-muted uppercase">
                 <span aria-hidden="true" className="h-px w-6 bg-gold" />
                 Campus de l&apos;ESP, Dakar
               </figcaption>
