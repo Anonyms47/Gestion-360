@@ -1,8 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
-import campusPhoto from "@/assets/campus-esp.webp";
 import { getAlbums, getArticles, getCurrentMandate, getEvents, getProjects, isPastEvent } from "@/lib/content/repository";
 import { articleCategories } from "@/content/taxonomy";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -14,7 +12,7 @@ import { EventCard } from "@/components/editorial/EventCard";
 import { ProjectCard } from "@/components/editorial/ProjectCard";
 import { Media } from "@/components/editorial/Media";
 import { SeasonBoard } from "@/features/vie-etudiante/SeasonBoard";
-import { formatDate } from "@/lib/format";
+import { formatDate, monthName } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -48,6 +46,10 @@ export default async function VieEtudiantePage() {
   const season = mandate?.roadmap ?? [];
   const first = season[0];
   const last = season[season.length - 1];
+  const seasonMonths = [...new Set(season.map((a) => a.month))].sort();
+  const firstMonth = seasonMonths[0] ?? "";
+  const lastMonth = seasonMonths[seasonMonths.length - 1] ?? "";
+  const universeCount = new Set(season.map((a) => a.universe)).size;
 
   const sommaire = [
     {
@@ -132,25 +134,21 @@ export default async function VieEtudiantePage() {
               </ul>
             </div>
 
-            {/* La photo de couverture, entamée par le trait diagonal de la charte */}
-            <figure className="relative lg:col-span-5 lg:-mr-[max(clamp(1.125rem,0.6rem+2.6vw,3rem),calc((100vw-82rem)/2+clamp(1.125rem,0.6rem+2.6vw,3rem)))]">
-              <div className="cover-photo relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:h-full lg:min-h-[30rem]">
-                <Image
-                  src={campusPhoto}
-                  alt="Le campus de l'ESP, ses galeries blanches et ses jardins."
-                  fill
-                  placeholder="blur"
-                  sizes="(min-width: 1024px) 42vw, 100vw"
-                  className="object-cover object-[45%_50%]"
-                />
-              </div>
-              <span aria-hidden="true" className="stroke-grow absolute -top-5 left-[14%] h-20 w-[3px] bg-gold" />
-              <span aria-hidden="true" className="stroke-grow absolute -top-3 left-[calc(14%+1.1rem)] h-12 w-px bg-gold/60 [animation-delay:120ms]" />
-              <figcaption className="mt-3 flex items-center gap-3 text-[0.75rem] font-medium tracking-[0.12em] text-on-navy-muted uppercase">
-                <span aria-hidden="true" className="h-px w-6 bg-gold" />
-                Campus de l&apos;ESP, Dakar
-              </figcaption>
-            </figure>
+            {/* Couverture typographique : la saison en grand, entamée par le trait diagonal de la charte */}
+            <div className="cover-type relative flex flex-col justify-end overflow-hidden border-t border-white/20 pt-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
+              <span aria-hidden="true" className="stroke-grow absolute top-0 right-6 hidden h-40 w-[3px] -skew-x-[22deg] bg-gold lg:block" />
+              <span aria-hidden="true" className="stroke-grow absolute top-6 right-12 hidden h-28 w-px -skew-x-[22deg] bg-gold/50 [animation-delay:120ms] lg:block" />
+              <p className="t-kicker relative text-gold">La saison</p>
+              <p aria-hidden="true" className="outline-numeral relative mt-4 text-[clamp(6rem,3rem+12vw,11.5rem)] [--numeral-stroke:color-mix(in_srgb,white_55%,transparent)]">
+                2027
+              </p>
+              {universeCount > 0 && (
+                <p className="relative mt-10 max-w-[30ch] font-serif text-[1.35rem] leading-snug text-white">
+                  {universeCount} univers, de {monthName(firstMonth)} à {monthName(lastMonth)}.
+                </p>
+              )}
+              <p className="relative mt-3 text-[0.875rem] text-on-navy-muted">Programme prévisionnel du BPG, mandat 2026-2027.</p>
+            </div>
           </div>
         </div>
 

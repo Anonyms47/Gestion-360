@@ -110,20 +110,23 @@ npm run build, puis les tests Playwright (rebuild avant). Vérifie visuellement 
 
 Gravité : **P0** bloquant · **P1** important · **P2** amélioration · **P3** détail. Aucun P0 relevé.
 
-### P1-1 · Le programme 2027 est montré cinq fois
+### P1-1 · Le programme 2027 est montré cinq fois · ✅ corrigé (lot 2)
 - **Où :** accueil (« Le campus en ce moment » + « Au-delà des salles »), `/vie-etudiante` (« Six mois, six univers »), `/bpg` (« Programme annuel 2027 »), `/evenements` (« Le programme prévisionnel du BPG »).
 - **Problème :** la même liste de 20 activités, avec des compositions proches, sert de contenu principal à cinq endroits. Le visiteur a l'impression d'un site qui remplit avec ce qu'il a.
 - **À faire :** une seule **source de référence** (`/bpg#feuille-de-route`, la plus complète). Ailleurs, un **extrait ciblé et différent** : accueil = le prochain mois seulement (déjà le bloc « Janvier 2027 ») et supprimer la grille par univers d'« Au-delà des salles » ; vie étudiante = garder le filtre par univers (c'est l'angle « magazine ») ; événements = remplacer la grille complète par un lien vers le BPG et l'état « aucune date confirmée ». Chaque page garde une seule entrée vers la feuille de route.
+- **Fait :** le programme complet n'est plus détaillé qu'à deux endroits, avec deux angles : `/bpg` (référence, statuts) et `/vie-etudiante` (filtre par univers). L'accueil garde le prochain mois et remplace la grille par un **index des six univers** (nom, période, nombre de rendez-vous) qui mène à la vie étudiante. `/evenements` remplace la grille par **« En attente de date »** : le nombre de rendez-vous prévus par mois, sur fond clair, avec un lien vers le programme détaillé.
 
 ### P1-2 · Les compositions se répètent d'une page à l'autre
 - **Où :** presque toutes les sections ouvrent avec le même gabarit « `/ ÉTIQUETTE` en capitales + titre Playfair à gauche + court paragraphe gris à droite ». Grilles de **trois colonnes séparées par un filet** : accueil « Une porte, trois univers », `/connexion`, `/alumni` « Trois façons de rester », `/departement` « Nos univers » (3 × 2).
 - **Problème :** c'est exactement le « template » que le prompt maître demande d'éviter (§6.1, §37). Chaque page a une tête différente, mais le corps se ressemble.
 - **À faire :** réserver le gabarit étiquette + titre + paragraphe aux **ouvertures de page**. Dans le corps, varier : titre pleine largeur avec texte en dessous, titre vertical en marge, texte en colonne étroite décalée, citation géante, liste numérotée en grand. Supprimer au moins deux grilles de trois : à l'accueil, les trois espaces deviennent une **ligne compacte** (trois liens sur une bande) puisque `/connexion` les détaille ; à `/alumni`, les trois contributions deviennent une liste numérotée verticale avec grands chiffres en contour.
 
-### P1-3 · Une seule photographie, utilisée deux fois ; des pages sans image
+### P1-3 · Une seule photographie, utilisée deux fois ; des pages sans image · ✅ en partie (lot 2)
 - **Où :** la photo du campus est le hero de l'accueil **et** la couverture de `/vie-etudiante`. `/departement`, `/alumni`, `/bpg`, `/connexion`, `/contact` n'ont aucune image.
 - **Problème :** la répétition affaiblit l'effet de la photo. Le prompt veut une photographie narrative ; le blocage est réel (ressources non fournies), mais la mise en page doit le compenser.
 - **À faire :** garder la photo **uniquement à l'accueil**. Remplacer la couverture de vie étudiante par une **couverture typographique** (grand titre + numéro de saison + trait diagonal, comme une une de magazine sans photo). Sur `/departement`, une composition « archive » purement typographique pour les trois noms (déjà amorcée dans l'en-tête). Préparer des emplacements photo masqués quand vides (`src/content` → champ `cover` optionnel), pour que les vraies photos s'insèrent sans refonte. Ne **jamais** générer ou télécharger de photo de substitution.
+- **Fait :** la photo n'apparaît plus qu'à l'accueil. La couverture de `/vie-etudiante` devient typographique : « La saison », « 2027 » en contour, « 6 univers, de janvier à juin », traits diagonaux de la charte.
+- **Reste :** préparer des emplacements photo optionnels dans le contenu (lot 3) ; obtenir de vraies photos (ressource BPG).
 
 ### P1-4 · Les états vides s'empilent et se ressemblent tous
 - **Où :** même composant « trait or + titre Playfair + texte, bordure gauche » partout : bas de `/vie-etudiante` (agenda, projets, albums : trois à la suite), `/bpg` (membres, commissions, réalisations : trois), `/alumni` (portraits), `/actualites`, `/projets`, `/galerie`, `/evenements`.
@@ -170,9 +173,10 @@ Gravité : **P0** bloquant · **P1** important · **P2** amélioration · **P3**
 - **Où :** « 2026 » de l'en-tête BPG, « 2005 » du Département, « 404 », sigle en filigrane des fiches (chevauche le badge « Classes en cours »).
 - **À faire :** les contenir dans leur section (`overflow-hidden` + position calculée) et éviter qu'ils passent sous un élément interactif ou un badge.
 
-### P2-6 · Domaines présentés trois fois de la même manière
+### P2-6 · Domaines présentés trois fois de la même manière · ✅ corrigé (lot 2)
 - **Où :** accueil « Trouve ta voie », `/departement` « Nos univers », `/formations` (filtres et ambitions).
 - **À faire :** au Département, parler des **métiers et de la communauté** (le pourquoi), pas lister les six domaines avec flèche ; le lien vers les formations suffit.
+- **Fait :** au Département, la grille de six cartes devient une seule phrase en Playfair, « Ici, on apprend à tenir et vérifier les comptes, financer et mesurer les risques… », dont chaque métier est un lien vers les formations du domaine.
 
 ### P2-7 · Tokens dérivés non documentés
 - **Où :** #5C5C5C, #BFC5CC, #D8DBE0, #ACB3BC, opacités de blanc et d'or.
@@ -270,7 +274,7 @@ Gravité : **P0** bloquant · **P1** important · **P2** amélioration · **P3**
 | Lot | Contenu | Constats | Fichiers principaux |
 |---|---|---|---|
 | **1 · Lisibilité** ✅ | Plancher de tailles, texte secondaire plus sombre, cibles ≥ 24/44 px, libellé du bouton de réinitialisation | P1-5, P1-8 | `globals.css`, `FormationExplorer.tsx`, `FormationFilters`, `contact/page.tsx`, `Breadcrumb` |
-| **2 · Déduplication** | Programme 2027 : une référence, des extraits différents ; domaines au Département ; photo seulement à l'accueil | P1-1, P1-3, P2-6 | `page.tsx` (accueil), `vie-etudiante/page.tsx`, `evenements/page.tsx`, `departement/page.tsx` |
+| **2 · Déduplication** ✅ | Programme 2027 : une référence, des extraits différents ; domaines au Département ; photo seulement à l'accueil | P1-1, P1-3, P2-6 | `page.tsx` (accueil), `vie-etudiante/page.tsx`, `evenements/page.tsx`, `departement/page.tsx` |
 | **3 · Compositions** | Varier les corps de section, supprimer deux grilles de trois, couverture typographique de vie étudiante, connexion en bandes | P1-2 | accueil, `alumni/page.tsx`, `connexion/page.tsx`, `vie-etudiante/page.tsx` |
 | **4 · États vides** | Regrouper, mettre en page les rubriques vides, compteur BPG | P1-4, BPG | `EmptyState`, `actualites`, `projets`, `galerie`, `bpg/page.tsx` |
 | **5 · Mobile** | Escalier tactile, filtres repliables, photo d'accueil remontée, pied de page compact | P1-6, P2-2 | `CursusStairs.tsx`, `FormationExplorer.tsx`, `Footer.tsx` |

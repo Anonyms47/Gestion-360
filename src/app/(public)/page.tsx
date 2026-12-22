@@ -22,9 +22,9 @@ import {
   getProjects,
 } from "@/lib/content/repository";
 import { domains, universes } from "@/content/taxonomy";
-import { domainIds, type UniverseId } from "@/lib/content/schema";
+import { domainIds } from "@/lib/content/schema";
 import { groupByUniverse, upcomingMonth } from "@/features/bpg/roadmap";
-import { capitalize, formatDate, formatMonth } from "@/lib/format";
+import { capitalize, formatDate, formatMonth, monthName } from "@/lib/format";
 import { spaces } from "@/lib/navigation";
 import { JsonLd } from "@/lib/seo/JsonLd";
 import { SITE_URL } from "@/lib/seo/metadata";
@@ -43,6 +43,15 @@ export default async function HomePage() {
   const roadmap = mandate?.roadmap ?? [];
   const next = upcomingMonth(roadmap);
   const byUniverse = groupByUniverse(roadmap);
+  const universeIndex = [...byUniverse.entries()]
+    .map(([id, items]) => {
+      const months = [...new Set(items.map((a) => a.month))].sort();
+      const first = monthName(months[0]);
+      const last = monthName(months[months.length - 1]);
+      const span = months.length === 1 ? `En ${first}` : `${/^[aeiouy]/i.test(first) ? "D'" : "De "}${first} à ${last}`;
+      return { id, count: items.length, span };
+    })
+    .sort((x, y) => y.count - x.count);
   const leadArticle = articles[0];
   const nextEvent = events.find((e) => e.eventStatus !== "termine" && e.eventStatus !== "annule");
   const featuredPortrait = portraits[0];
@@ -319,46 +328,37 @@ export default async function HomePage() {
             </h2>
           </div>
           <p className="max-w-[44ch] text-ink-muted lg:col-span-4 lg:col-start-9">
-            Ateliers, tournois, concours, projets d&apos;entreprise : voici, par univers, ce que le BPG prévoit pour 2027.
+            Ateliers, tournois, concours, projets d&apos;entreprise : six univers rythment la saison 2027 du BPG. Le détail,
+            mois par mois, se trouve dans la vie étudiante.
           </p>
         </div>
 
-        <div className="sr-stagger mt-14 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-12">
-          {(["entrepreneuriat", "insertion", "competitions", "evenements", "bien-etre", "formation"] as UniverseId[]).map((u, i) => {
-            const items = byUniverse.get(u) ?? [];
-            if (items.length === 0) return null;
-            const wide = i === 0;
-            return (
-              <article
-                key={u}
-                className={
-                  wide
-                    ? "on-navy relative overflow-hidden bg-navy p-8 text-white md:col-span-2 lg:col-span-7 lg:row-span-2 lg:p-12"
-                    : "border-t-2 border-navy pt-6 lg:col-span-5 lg:[&:nth-child(n+4)]:col-span-4"
-                }
+        <ol className="mt-14 border-t-2 border-navy" aria-label="Les univers de la saison 2027">
+          {universeIndex.map(({ id, count, span }, i) => (
+            <li key={id}>
+              <Link
+                href="/vie-etudiante#saison"
+                className="row-sweep group/u relative grid grid-cols-[2.25rem_1fr] items-baseline gap-x-4 gap-y-1 border-b border-line py-5 [--row-sweep-color:var(--bpg-background)] sm:grid-cols-[3rem_1fr_10rem_9rem] md:py-6"
               >
-                {wide && <Curve variant="arc" className="sr-curve absolute -bottom-10 left-0 h-40 w-full opacity-70" />}
-                <div className="relative flex items-center gap-3">
-                  <UniverseIcon id={u} className={wide ? "size-7 text-gold" : "size-6 text-navy"} />
-                  <h3 className={wide ? "t-h2 text-white" : "t-h3"}>{universes[u]}</h3>
-                </div>
-                <ul className={wide ? "relative mt-8 space-y-4" : "mt-5 space-y-2.5"}>
-                  {items.map((a) => (
-                    <li key={a.id} className="flex items-baseline justify-between gap-4">
-                      <span className={wide ? "font-serif text-[1.3rem] leading-snug sm:text-[1.5rem]" : "font-medium"}>{a.title}</span>
-                      <span className={wide ? "shrink-0 text-[0.8125rem] text-gold" : "shrink-0 text-[0.8125rem] text-ink-muted"}>
-                        {formatMonth(a.month)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            );
-          })}
-        </div>
+                <span className="relative text-[0.8125rem] font-semibold tabular-nums text-ink-muted">{String(i + 1).padStart(2, "0")}</span>
+                <span className="relative flex items-center gap-3">
+                  <UniverseIcon id={id} className="size-5 shrink-0 text-navy transition-colors duration-200 group-hover/u:text-gold sm:size-6" />
+                  <span className="font-serif text-[1.5rem] leading-tight text-navy sm:text-[2rem] lg:text-[2.5rem]">{universes[id]}</span>
+                </span>
+                <span className="relative col-start-2 text-[0.9375rem] text-ink-muted sm:col-start-auto">
+                  {span}
+                  <span className="sm:hidden"> · {count} rendez-vous</span>
+                </span>
+                <span className="relative hidden whitespace-nowrap text-right text-[0.9375rem] font-semibold text-navy sm:block">
+                  {count} rendez-vous
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
         <div className="mt-12 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[0.9375rem] text-ink-muted">
-            <Diag className="mr-2" /> Mois indicatifs : chaque date sera confirmée sur la page Événements.
+            <Diag className="mr-2" /> Programme prévisionnel : chaque date sera confirmée sur la page Événements.
           </p>
           <TextLink href="/vie-etudiante">Entrer dans la vie étudiante</TextLink>
         </div>
