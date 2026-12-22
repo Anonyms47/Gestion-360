@@ -116,10 +116,15 @@ Gravité : **P0** bloquant · **P1** important · **P2** amélioration · **P3**
 - **À faire :** une seule **source de référence** (`/bpg#feuille-de-route`, la plus complète). Ailleurs, un **extrait ciblé et différent** : accueil = le prochain mois seulement (déjà le bloc « Janvier 2027 ») et supprimer la grille par univers d'« Au-delà des salles » ; vie étudiante = garder le filtre par univers (c'est l'angle « magazine ») ; événements = remplacer la grille complète par un lien vers le BPG et l'état « aucune date confirmée ». Chaque page garde une seule entrée vers la feuille de route.
 - **Fait :** le programme complet n'est plus détaillé qu'à deux endroits, avec deux angles : `/bpg` (référence, statuts) et `/vie-etudiante` (filtre par univers). L'accueil garde le prochain mois et remplace la grille par un **index des six univers** (nom, période, nombre de rendez-vous) qui mène à la vie étudiante. `/evenements` remplace la grille par **« En attente de date »** : le nombre de rendez-vous prévus par mois, sur fond clair, avec un lien vers le programme détaillé.
 
-### P1-2 · Les compositions se répètent d'une page à l'autre
+### P1-2 · Les compositions se répètent d'une page à l'autre · ✅ corrigé (lot 3)
 - **Où :** presque toutes les sections ouvrent avec le même gabarit « `/ ÉTIQUETTE` en capitales + titre Playfair à gauche + court paragraphe gris à droite ». Grilles de **trois colonnes séparées par un filet** : accueil « Une porte, trois univers », `/connexion`, `/alumni` « Trois façons de rester », `/departement` « Nos univers » (3 × 2).
 - **Problème :** c'est exactement le « template » que le prompt maître demande d'éviter (§6.1, §37). Chaque page a une tête différente, mais le corps se ressemble.
 - **À faire :** réserver le gabarit étiquette + titre + paragraphe aux **ouvertures de page**. Dans le corps, varier : titre pleine largeur avec texte en dessous, titre vertical en marge, texte en colonne étroite décalée, citation géante, liste numérotée en grand. Supprimer au moins deux grilles de trois : à l'accueil, les trois espaces deviennent une **ligne compacte** (trois liens sur une bande) puisque `/connexion` les détaille ; à `/alumni`, les trois contributions deviennent une liste numérotée verticale avec grands chiffres en contour.
+- **Fait :** il ne reste aucune grille de trois cartes.
+  - Accueil : « Ton espace » devient une **bande compacte** (titre court à gauche, trois liens à droite, une seule mention « en préparation ») ; « Le BPG en action » passe de quatre cartes à une **liste de verbes en italique**, chacun suivi de sa phrase.
+  - `/connexion` : trois **bandes pleine largeur**, le nom de l'espace en très grand, la promesse et le contenu prévu à droite ; une seule mention « En préparation » sous la liste.
+  - `/alumni` : « Trois façons de rester » devient une **liste verticale à grands chiffres en contour**, avec le titre en marge (collant sur grand écran) ; l'appel « Proposer mon portrait » devient le bouton principal de la page ; mentorat et rencontres passent en lignes, l'espace Alumni en bande fine.
+  - Vie étudiante (lot 2) : couverture typographique.
 
 ### P1-3 · Une seule photographie, utilisée deux fois ; des pages sans image · ✅ en partie (lot 2)
 - **Où :** la photo du campus est le hero de l'accueil **et** la couverture de `/vie-etudiante`. `/departement`, `/alumni`, `/bpg`, `/connexion`, `/contact` n'ont aucune image.
@@ -275,7 +280,7 @@ Gravité : **P0** bloquant · **P1** important · **P2** amélioration · **P3**
 |---|---|---|---|
 | **1 · Lisibilité** ✅ | Plancher de tailles, texte secondaire plus sombre, cibles ≥ 24/44 px, libellé du bouton de réinitialisation | P1-5, P1-8 | `globals.css`, `FormationExplorer.tsx`, `FormationFilters`, `contact/page.tsx`, `Breadcrumb` |
 | **2 · Déduplication** ✅ | Programme 2027 : une référence, des extraits différents ; domaines au Département ; photo seulement à l'accueil | P1-1, P1-3, P2-6 | `page.tsx` (accueil), `vie-etudiante/page.tsx`, `evenements/page.tsx`, `departement/page.tsx` |
-| **3 · Compositions** | Varier les corps de section, supprimer deux grilles de trois, couverture typographique de vie étudiante, connexion en bandes | P1-2 | accueil, `alumni/page.tsx`, `connexion/page.tsx`, `vie-etudiante/page.tsx` |
+| **3 · Compositions** ✅ | Varier les corps de section, supprimer deux grilles de trois, couverture typographique de vie étudiante, connexion en bandes | P1-2 | accueil, `alumni/page.tsx`, `connexion/page.tsx`, `vie-etudiante/page.tsx` |
 | **4 · États vides** | Regrouper, mettre en page les rubriques vides, compteur BPG | P1-4, BPG | `EmptyState`, `actualites`, `projets`, `galerie`, `bpg/page.tsx` |
 | **5 · Mobile** | Escalier tactile, filtres repliables, photo d'accueil remontée, pied de page compact | P1-6, P2-2 | `CursusStairs.tsx`, `FormationExplorer.tsx`, `Footer.tsx` |
 | **6 · Finitions** | Fin de page bleu nuit, animations longues, résumés `excerpt`, filigranes, cellule vide, titre du contact, « Cas 1 », carré « / » | P2-1, P2-3, P2-4, P2-5, P3 | `Footer.tsx`, `globals.css`, `programs.ts`, fiche `[slug]/page.tsx`, `Header.tsx` |

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Lock } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Lock } from "lucide-react";
 import { getPortraits } from "@/lib/content/repository";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Kicker } from "@/components/ui/Kicker";
@@ -108,10 +109,12 @@ export default async function AlumniPage() {
                 </EmptyState>
               </div>
               <div className="lg:col-span-5 lg:col-start-8">
-                <p className="font-serif text-[1.4rem] leading-snug text-navy">Tu es passé par le département ?</p>
-                <p className="mt-2 text-ink-muted">Ton parcours peut aider quelqu&apos;un à choisir le sien.</p>
-                <div className="mt-5">
-                  <TextLink href="/contact">Proposer mon portrait</TextLink>
+                <p className="font-serif text-[clamp(1.75rem,1.3rem+1.6vw,2.4rem)] leading-tight text-navy">
+                  Tu es passé par le département ?
+                </p>
+                <p className="mt-3 text-ink-muted">Ton parcours peut aider quelqu&apos;un à choisir le sien.</p>
+                <div className="mt-7">
+                  <ButtonLink href="/contact">Proposer mon portrait</ButtonLink>
                 </div>
               </div>
             </div>
@@ -119,64 +122,78 @@ export default async function AlumniPage() {
         </div>
       </section>
 
-      {/* Contribuer */}
+      {/* Contribuer : titre en marge, liste numérotée verticale */}
       <section aria-labelledby="contribuer" className="border-y border-line bg-mist">
-        <div className="wrap py-20 md:py-24">
-          <Kicker>Contribuer</Kicker>
-          <h2 id="contribuer" className="t-h2 mt-5 max-w-[22ch]">
-            Trois façons de rester dans l&apos;histoire.
-          </h2>
-          <ol className="sr-stagger mt-12 grid gap-px bg-line-strong md:grid-cols-3">
+        <div className="wrap grid gap-10 py-20 md:py-24 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-28">
+              <Kicker>Contribuer</Kicker>
+              <h2 id="contribuer" className="t-h2 mt-5 max-w-[14ch]">
+                Trois façons de rester dans l&apos;histoire.
+              </h2>
+              <div className="mt-8 hidden lg:block">
+                <TextLink href="/contact">Proposer une contribution</TextLink>
+              </div>
+            </div>
+          </div>
+          <ol className="sr-stagger lg:col-span-7 lg:col-start-6">
             {contributions.map(([t, d], i) => (
-              <li key={t} className="bg-mist p-7 md:p-8">
-                <span className="outline-numeral block text-[5rem] [--numeral-stroke:var(--bpg-primary)]" aria-hidden="true">
+              <li key={t} className="grid grid-cols-[4.5rem_1fr] items-start gap-6 border-t border-line-strong py-8 last:border-b sm:grid-cols-[7rem_1fr] sm:gap-10">
+                <span className="outline-numeral block text-[5rem] leading-[0.8] sm:text-[7.5rem] [--numeral-stroke:var(--bpg-primary)]" aria-hidden="true">
                   {i + 1}
                 </span>
-                <h3 className="t-h3 mt-4">{t}</h3>
-                <p className="mt-3 text-[0.9375rem] text-ink-muted">{d}</p>
+                <div className="pt-2">
+                  <h3 className="font-serif text-[1.6rem] leading-tight text-navy sm:text-[2rem]">{t}</h3>
+                  <p className="mt-3 max-w-[46ch] text-ink-muted">{d}</p>
+                </div>
               </li>
             ))}
           </ol>
-          <div className="mt-10">
-            <ButtonLink href="/contact">Proposer une contribution</ButtonLink>
+          <div className="lg:hidden">
+            <TextLink href="/contact">Proposer une contribution</TextLink>
           </div>
         </div>
       </section>
 
-      {/* Mentorat + rencontres + espace */}
-      <section aria-label="À venir pour les Alumni" className="wrap grid gap-12 py-20 md:py-24 lg:grid-cols-3">
-        <div>
-          <div className="flex items-center gap-3">
-            <h2 className="t-h3">Mentorat</h2>
-            <Tag tone="muted">Pas encore actif</Tag>
+      {/* À venir : deux pistes, puis l'accès à l'espace en bande */}
+      <section aria-labelledby="a-venir" className="wrap py-20 md:py-24">
+        <h2 id="a-venir" className="t-kicker text-ink-muted">À venir pour les Alumni</h2>
+        <dl className="mt-6 border-t border-navy">
+          <div className="grid gap-3 border-b border-line py-7 md:grid-cols-[19rem_1fr_auto] md:items-baseline md:gap-10">
+            <dt className="flex flex-wrap items-center gap-3">
+              <span className="font-serif text-[1.75rem] text-navy">Mentorat</span>
+              <Tag tone="muted" className="whitespace-nowrap">Pas encore actif</Tag>
+            </dt>
+            <dd className="max-w-[60ch] text-ink-muted">
+              Mettre en relation un étudiant et un ancien du même domaine. Le dispositif sera conçu avec les Alumni
+              volontaires ; il n&apos;est pas encore ouvert.
+            </dd>
           </div>
-          <p className="mt-4 text-ink-muted">
-            Mettre en relation un étudiant et un ancien du même domaine. Le dispositif sera conçu avec les Alumni
-            volontaires ; il n&apos;est pas encore ouvert.
-          </p>
-        </div>
-        <div>
-          <h2 className="t-h3">Rencontres</h2>
-          <p className="mt-4 text-ink-muted">
-            Conférences professionnelles, panels, Semaine des gestionnaires : les rendez-vous ouverts aux anciens
-            seront signalés dans l&apos;agenda.
-          </p>
-          <div className="mt-4">
-            <TextLink href="/evenements">Voir l&apos;agenda</TextLink>
+          <div className="grid gap-3 border-b border-line py-7 md:grid-cols-[19rem_1fr_auto] md:items-baseline md:gap-10">
+            <dt className="font-serif text-[1.75rem] text-navy">Rencontres</dt>
+            <dd className="max-w-[60ch] text-ink-muted">
+              Conférences professionnelles, panels, Semaine des gestionnaires : les rendez-vous ouverts aux anciens
+              seront signalés dans l&apos;agenda.
+            </dd>
+            <dd>
+              <TextLink href="/evenements">Voir l&apos;agenda</TextLink>
+            </dd>
           </div>
-        </div>
-        <div className="on-navy bg-navy p-7 text-white">
-          <p className="flex items-center gap-2 text-gold">
-            <Lock aria-hidden="true" className="size-4" /> <span className="t-kicker">Espace Alumni</span>
-          </p>
-          <p className="mt-4 font-serif text-[1.4rem] leading-snug">Mon réseau, mon parcours, mon héritage.</p>
-          <p className="mt-3 text-[0.9375rem] text-on-navy-muted">En préparation. Aucun compte n&apos;est encore ouvert.</p>
-          <div className="mt-6">
-            <TextLink href="/connexion/alumni" light>
-              En savoir plus
-            </TextLink>
-          </div>
-        </div>
+        </dl>
+        <Link
+          href="/connexion/alumni"
+          className="door group mt-12 flex flex-col gap-3 border border-navy px-6 py-6 sm:flex-row sm:items-center sm:justify-between md:px-8"
+        >
+          <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <Lock aria-hidden="true" className="door-title size-4 text-gold" />
+            <span className="door-title font-serif text-[1.35rem] text-navy">Espace Alumni</span>
+            <span className="door-text basis-full text-[0.9375rem] italic text-ink-muted sm:basis-auto">Mon réseau, mon parcours, mon héritage.</span>
+          </span>
+          <span className="door-text inline-flex items-center gap-2 text-[0.875rem] font-semibold text-navy">
+            En préparation · en savoir plus
+            <ArrowUpRight aria-hidden="true" className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </span>
+        </Link>
       </section>
     </>
   );

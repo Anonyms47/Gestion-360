@@ -30,30 +30,35 @@ export default function ConnexionPage() {
           </p>
         </div>
 
-        <ol className="mt-14 grid border-t-2 border-navy md:grid-cols-3">
+        <ol className="mt-14 border-t-2 border-navy">
           {spaces.map((s, i) => (
-            <li key={s.id} className="border-b border-line md:border-b-0 md:border-r md:last:border-r-0">
+            <li key={s.id} className="border-b border-line-strong">
               <Link
                 href={s.href}
-                className="door group flex h-full flex-col gap-6 bg-white p-7 md:min-h-[22rem] md:p-9 [&_*]:transition-colors [&_*]:duration-200"
+                className="row-sweep group grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-4 gap-y-3 py-8 [--row-sweep-color:#ffffff] md:grid-cols-[4rem_minmax(0,5fr)_minmax(0,6fr)_auto] md:gap-x-8 md:py-10"
               >
-                <span className="mb-6 flex items-center justify-between md:mb-10">
-                  <span aria-hidden="true" className="font-serif text-[2.5rem] leading-none text-navy group-hover:text-gold">0{i + 1}</span>
-                  <Tag tone="muted" className="group-hover:border-white/40 group-hover:text-on-navy-muted">En préparation</Tag>
+                <span aria-hidden="true" className="self-start pt-2 text-[0.875rem] font-semibold tabular-nums text-ink-muted md:self-center md:pt-0">
+                  0{i + 1}
                 </span>
-                <span>
-                  <span className="block font-serif text-[1.75rem] text-navy group-hover:text-white">{s.name}</span>
-                  <span className="mt-2 block font-serif italic text-ink-muted group-hover:text-gold">{s.tagline}</span>
-                  <span className="mt-4 block text-[0.9375rem] text-ink group-hover:text-on-navy-muted">{s.text}</span>
+                <span className="row-shift block">
+                  <span className="block font-serif text-[clamp(2.5rem,1.6rem+3.6vw,4.75rem)] leading-[0.95] text-navy">{s.short}</span>
+                  <span className="mt-2 block font-serif text-[1.15rem] italic text-navy md:hidden">{s.tagline}</span>
                 </span>
-                <span className="mt-auto flex items-center gap-2 text-[0.875rem] font-semibold text-navy group-hover:text-white">
-                  Voir l&apos;espace
-                  <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+                <span className="col-span-2 col-start-2 block md:col-span-1 md:col-start-auto">
+                  <span className="hidden font-serif text-[1.35rem] italic leading-snug text-navy md:block">{s.tagline}</span>
+                  <span className="block text-[0.9375rem] text-ink-muted md:mt-2">{s.text}</span>
                 </span>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="row-start-1 col-start-3 size-6 self-start text-navy transition-transform duration-200 group-hover:translate-x-1 md:row-start-auto md:col-start-auto md:self-center"
+                />
               </Link>
             </li>
           ))}
         </ol>
+        <p className="mt-6 flex flex-wrap items-center gap-3 text-[0.875rem] text-ink-muted">
+          <Tag tone="muted" className="whitespace-nowrap">En préparation</Tag> Les trois espaces, sans exception : aucun mot de passe n&apos;est demandé ici.
+        </p>
       </div>
     </div>
   );
