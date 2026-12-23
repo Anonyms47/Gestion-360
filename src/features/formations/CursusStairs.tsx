@@ -32,6 +32,9 @@ export function CursusStairs({ programs }: { programs: StairProgram[] }) {
   const [active, setActive] = useState<string | null>(null);
   // Type du dernier pointeur et état de la formation au moment du toucher.
   const touch = useRef<{ slug: string; wasActive: boolean } | null>(null);
+  // Formation allumée par un toucher : seule celle-là s'ouvre au toucher suivant
+  // (sur un appareil hybride, un survol à la souris ne compte pas comme premier toucher).
+  const touched = useRef<string | null>(null);
   const bySlug = new Map(programs.map((p) => [p.slug, p]));
   const current = active ? bySlug.get(active) : undefined;
   const targets = new Set(current?.leadsTo ?? []);
@@ -76,7 +79,7 @@ export function CursusStairs({ programs }: { programs: StairProgram[] }) {
                       <Link
                         href={`/formations/${p.slug}`}
                         onPointerDown={(e) => {
-                          touch.current = e.pointerType === "mouse" ? null : { slug: p.slug, wasActive: active === p.slug };
+                          touch.current = e.pointerType === "mouse" ? null : { slug: p.slug, wasActive: active === p.slug && touched.current === p.slug };
                         }}
                         onClick={(e) => {
                           const t = touch.current;
@@ -84,6 +87,7 @@ export function CursusStairs({ programs }: { programs: StairProgram[] }) {
                           // Premier toucher : on allume la formation au lieu d'ouvrir la fiche.
                           if (t && t.slug === p.slug && !t.wasActive) {
                             e.preventDefault();
+                            touched.current = p.slug;
                             setActive(p.slug);
                           }
                         }}

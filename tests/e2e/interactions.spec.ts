@@ -51,6 +51,13 @@ test("formations : filtres repliés sur téléphone", async ({ page, isMobile })
   await page.getByRole("button", { name: /Masquer les filtres/ }).click();
   await expect(domain).toBeHidden();
   await expect(page.getByRole("button", { name: /^Filtrer.*1/ })).toBeVisible();
+
+  // Un clic à la souris resté au-dessus de l'escalier ne doit pas transformer le premier toucher en ouverture.
+  await page.locator(".stairs").getByRole("link", { name: /^DGC/ }).hover();
+  await page.locator(".stairs").getByRole("link", { name: /^DGC/ }).tap();
+  await expect(page.getByRole("link", { name: /Ouvrir la fiche DGC/ })).toBeVisible();
+  await page.waitForTimeout(400);
+  await expect(page).toHaveURL(/\/formations(\?.*)?$/);
 });
 
 test("formations : comparer deux formations", async ({ page }) => {
