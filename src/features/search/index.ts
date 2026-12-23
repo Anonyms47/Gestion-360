@@ -41,8 +41,9 @@ export async function buildSearchIndex(): Promise<SearchDoc[]> {
       href: `/formations/${p.slug}`,
       title: p.name,
       code: p.acronym,
-      summary: p.summary,
+      summary: p.excerpt ?? p.summary,
       body: [
+        p.excerpt ? p.summary : undefined,
         p.levelLabel,
         ...p.domains.map((d) => domains[d].label),
         ...p.options,

@@ -48,7 +48,7 @@ export default async function BpgPage() {
         {mandate && (
           <span
             aria-hidden="true"
-            className="outline-numeral absolute -bottom-[0.1em] right-[4%] hidden text-[clamp(8rem,4rem+12vw,17rem)] [--numeral-stroke:color-mix(in_srgb,var(--bpg-accent)_34%,transparent)] lg:block"
+            className="outline-numeral absolute bottom-10 right-[4%] leading-[0.8] hidden text-[clamp(8rem,4rem+12vw,17rem)] [--numeral-stroke:color-mix(in_srgb,var(--bpg-accent)_34%,transparent)] lg:block"
           >
             {mandate.startYear}
           </span>

@@ -7,6 +7,7 @@ export function toCard(p: Program): ProgramCard {
     acronym: p.acronym,
     name: p.name,
     summary: p.summary,
+    excerpt: p.excerpt,
     level: p.level,
     levelLabel: p.levelLabel,
     duration: p.duration,

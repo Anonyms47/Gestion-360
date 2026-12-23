@@ -304,7 +304,7 @@ export function FormationExplorer({ programs }: { programs: ProgramCard[] }) {
                             {p.name}
                           </Link>
                         </h3>
-                        <p className="mt-2 line-clamp-3 text-[0.9375rem] text-ink-muted">{p.summary}</p>
+                        <p className="mt-2 line-clamp-3 text-[0.9375rem] text-ink-muted">{p.excerpt ?? p.summary}</p>
                         {p.leadsTo.length > 0 && (
                           <p className="mt-3 text-[0.8125rem] text-navy">
                             <span className="text-ink-muted">Mène vers</span>{" "}

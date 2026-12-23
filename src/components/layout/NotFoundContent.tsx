@@ -13,11 +13,11 @@ const routes = [
 /** Page introuvable : identité BPG, et des chemins pour repartir. */
 export function NotFoundContent() {
   return (
-    <section className="on-navy relative overflow-hidden border-b border-white/10 bg-navy text-white">
+    <section data-navy-end className="on-navy relative overflow-hidden bg-navy text-white">
       <Curve className="curve-draw absolute -bottom-48 -left-48 h-[26rem] w-[32rem] opacity-30" />
       <span
         aria-hidden="true"
-        className="outline-numeral absolute -right-[0.05em] top-1/2 hidden -translate-y-1/2 text-[clamp(12rem,8rem+14vw,26rem)] [--numeral-stroke:color-mix(in_srgb,var(--bpg-accent)_26%,transparent)] lg:block"
+        className="outline-numeral absolute right-[3%] top-1/2 hidden -translate-y-1/2 text-[clamp(12rem,8rem+14vw,26rem)] [--numeral-stroke:color-mix(in_srgb,var(--bpg-accent)_26%,transparent)] lg:block"
       >
         404
       </span>

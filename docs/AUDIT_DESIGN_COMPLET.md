@@ -166,28 +166,32 @@ Gravité : **P0** bloquant · **P1** important · **P2** amélioration · **P3**
 - **À faire :** zone cliquable ≥ 44 × 44 sur mobile, ≥ 24 × 24 partout (WCAG 2.2 · 2.5.8) en agrandissant le `label` plutôt que la case. Ajouter le libellé « Réinitialiser » au bouton de filtres.
 - **Fait :** bouton de réinitialisation avec libellé visible (109 × 48 px) ; cases « Comparer » à 20 px dans un libellé cliquable de 44 px ; liens de navigation desktop, du fil d'Ariane et du pied de page à 24 px minimum. Restent sous 24 px uniquement des liens insérés dans une phrase (sources, « Écris-nous »), couverts par l'exception « en ligne » de la règle 2.5.8.
 
-### P2-1 · Pages bleu nuit qui se fondent dans le pied de page
+### P2-1 · Pages bleu nuit qui se fondent dans le pied de page · ✅ corrigé (lot 6)
 - **Où :** `/connexion/[espace]`, page 404, bas de `/evenements` : la dernière section est bleu nuit, le pied de page aussi, et **deux courbes** se superposent (celle de la page et celle du pied de page).
 - **À faire :** soit terminer ces pages par une bande gris clair ou blanche, soit masquer la courbe du pied de page quand la section précédente est bleu nuit (prop `variant` sur `Footer`).
 
+- **Fait :** les pages qui finissent en bleu nuit (fiches formation, `/connexion/[espace]`, 404) portent `data-navy-end` ; le pied de page y prend un filet or à la jonction et masque sa propre courbe. `/evenements` ne finit plus en bleu nuit depuis le lot 2.
 ### P2-2 · Pied de page lourd et identique partout · ✅ corrigé (lot 5)
 - **Où :** toutes les pages ; bloc slogan géant + courbe + quatre colonnes ≈ 450 px desktop, ≈ 1 100 px mobile.
 - **À faire :** garder le slogan à l'accueil uniquement ou le réduire de moitié ailleurs ; sur mobile, colonnes en accordéon ou en deux colonnes compactes.
 - **Fait :** slogan réduit (≈ 2 rem au lieu de la taille des titres de section), espacements resserrés ; sur téléphone, la colonne « Explorer » (déjà dans le menu) est masquée, « Au quotidien » et « Espaces membres » sont côte à côte, une seule mention « en préparation ». Hauteur mesurée : 1 314 → 864 px sur téléphone, 762 → 645 px sur ordinateur.
 
-### P2-3 · Animations longues trop nombreuses
+### P2-3 · Animations longues trop nombreuses · ✅ corrigé (lot 6)
 - **Où :** hero accueil (`hero-settle` 1 400 ms, `hero-sweep` 1 100 ms), `cover-cut` (vie étudiante), `curve-draw`, `unroll`, déroulés de frises au défilement.
 - **Problème :** chaque animation est sobre, mais leur accumulation dépasse la règle « longues = exceptionnelles » (§26).
 - **À faire :** **une seule** animation longue par page (celle de l'en-tête). Ramener les autres à ≤ 280 ms ou les supprimer. Conserver le respect de `prefers-reduced-motion`.
 
-### P2-4 · Résumés coupés au milieu d'une phrase
+- **Fait :** une seule animation longue par page, celle de l'en-tête : photo d'accueil 1 400 → 900 ms (le trait or reste à 1 100 ms), tracé de la courbe 1 400 → 900 ms ; filet or sous les mots 900 → 280 ms, traits diagonaux 1 000 → 280 ms. Les animations liées au défilement suivent le geste et ne sont pas minutées.
+### P2-4 · Résumés coupés au milieu d'une phrase · ✅ corrigé (lot 6)
 - **Où :** liste des formations (`FormationExplorer.tsx:290`, `line-clamp-3`), recherche (`line-clamp-1/2`).
 - **À faire :** rédiger un champ `excerpt` court (≤ 160 caractères, phrase complète) par formation dans `src/content/programs.ts` et l'utiliser dans les listes ; garder la troncature seulement en filet de sécurité.
 
-### P2-5 · Filigranes et grands chiffres rognés
+- **Fait :** champ `excerpt` (≤ 160 caractères, vérifié par le schéma) rédigé pour les 15 formations publiées à partir de leur présentation, utilisé par la liste et la recherche ; la présentation complète reste cherchable.
+### P2-5 · Filigranes et grands chiffres rognés · ✅ corrigé (lot 6)
 - **Où :** « 2026 » de l'en-tête BPG, « 2005 » du Département, « 404 », sigle en filigrane des fiches (chevauche le badge « Classes en cours »).
 - **À faire :** les contenir dans leur section (`overflow-hidden` + position calculée) et éviter qu'ils passent sous un élément interactif ou un badge.
 
+- **Fait :** « 2026 » (BPG), « 2005 » (Département) et « 404 » tiennent désormais dans leur section ; le sigle en filigrane des fiches, qui doublait le grand sigle et passait sous le badge, est retiré.
 ### P2-6 · Domaines présentés trois fois de la même manière · ✅ corrigé (lot 2)
 - **Où :** accueil « Trouve ta voie », `/departement` « Nos univers », `/formations` (filtres et ambitions).
 - **À faire :** au Département, parler des **métiers et de la communauté** (le pourquoi), pas lister les six domaines avec flèche ; le lien vers les formations suffit.
@@ -197,11 +201,12 @@ Gravité : **P0** bloquant · **P1** important · **P2** amélioration · **P3**
 - **Où :** #5C5C5C, #BFC5CC, #D8DBE0, #ACB3BC, opacités de blanc et d'or.
 - **À faire :** les déclarer dans `docs/BRAND_GUIDELINES.md` comme neutres dérivés autorisés, et interdire toute nouvelle teinte hors de cette liste.
 
-### P3 · Détails
+### P3 · Détails · ✅ corrigé (lot 6)
 - Le carré « / » à côté de la loupe ressemble à une case vide pour qui ne connaît pas le raccourci : l'afficher seulement au survol ou au focus de la loupe.
 - « Cas 1 » affiché quand il n'existe qu'un seul cas d'admission (fiche DSECG) : retirer la numérotation quand il n'y a qu'un cas.
 - Les étiquettes « EN PRÉPARATION » en capitales encadrées se répètent sur l'accueil et `/connexion` : une seule mention par bloc suffit.
 
+- **Fait :** le carré « / » n'apparaît qu'au survol ou au focus de la loupe ; « Cas 1 » n'est plus affiché quand il n'y a qu'un cas ; les mentions « en préparation » sont uniques par bloc depuis le lot 3. Aussi corrigés : cellule grise vide de la grille des classes (bordures au lieu d'un fond), bande « Sa place dans le cursus » sans phrase négative (masquée si rien n'est documenté), titre du contact sur une colonne plus large, case de consentement agrandie, bouton « Envoyer » en style secondaire tant que la réception n'est pas activée.
 ---
 
 ## 5. Constats page par page
@@ -293,7 +298,7 @@ Gravité : **P0** bloquant · **P1** important · **P2** amélioration · **P3**
 | **3 · Compositions** ✅ | Varier les corps de section, supprimer deux grilles de trois, couverture typographique de vie étudiante, connexion en bandes | P1-2 | accueil, `alumni/page.tsx`, `connexion/page.tsx`, `vie-etudiante/page.tsx` |
 | **4 · États vides** ✅ | Regrouper, mettre en page les rubriques vides, compteur BPG | P1-4, BPG | `EmptyState`, `actualites`, `projets`, `galerie`, `bpg/page.tsx` |
 | **5 · Mobile** ✅ | Escalier tactile, filtres repliables, photo d'accueil remontée, pied de page compact | P1-6, P2-2 | `CursusStairs.tsx`, `FormationExplorer.tsx`, `Footer.tsx` |
-| **6 · Finitions** | Fin de page bleu nuit, animations longues, résumés `excerpt`, filigranes, cellule vide, titre du contact, « Cas 1 », carré « / » | P2-1, P2-3, P2-4, P2-5, P3 | `Footer.tsx`, `globals.css`, `programs.ts`, fiche `[slug]/page.tsx`, `Header.tsx` |
+| **6 · Finitions** ✅ | Fin de page bleu nuit, animations longues, résumés `excerpt`, filigranes, cellule vide, titre du contact, « Cas 1 », carré « / » | P2-1, P2-3, P2-4, P2-5, P3 | `Footer.tsx`, `globals.css`, `programs.ts`, fiche `[slug]/page.tsx`, `Header.tsx` |
 | **7 · Charte** | Documenter les neutres dérivés ; demander la variante compacte du logo au BPG | P1-7, P2-7 | `docs/BRAND_GUIDELINES.md`, `docs/ASSETS_REQUIRED.md` |
 
 Après chaque lot : lint, types, tests unitaires, build, Playwright (après rebuild), captures à 320 / 375 / 768 / 1024 / 1440 / 1920 px, Lighthouse mobile sur l'accueil et `/formations` (objectifs : performance ≥ 90, accessibilité, bonnes pratiques et SEO ≥ 95, LCP ≤ 2,5 s, CLS ≤ 0,1).

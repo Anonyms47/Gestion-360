@@ -21,9 +21,9 @@ const legal = [
 export function Footer() {
   const socials = siteSettingsData.socialLinks;
   return (
-    <footer className="on-navy relative overflow-hidden bg-navy text-white">
+    <footer className="site-footer on-navy relative overflow-hidden bg-navy text-white">
       {/* La courbe bleu nuit et or : continuité */}
-      <Curve className="sr-curve absolute -right-10 -top-6 h-[16rem] w-[22rem] opacity-90 [mask-image:linear-gradient(to_top,transparent,black_50%)]" />
+      <Curve className="footer-curve sr-curve absolute -right-10 -top-6 h-[16rem] w-[22rem] opacity-90 [mask-image:linear-gradient(to_top,transparent,black_50%)]" />
 
       <div className="wrap relative pt-12 pb-8 md:pt-16">
         <p className="sr-rise max-w-[24ch] font-serif text-[clamp(1.5rem,1.2rem+1.2vw,2.1rem)] leading-tight text-white">

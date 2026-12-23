@@ -169,7 +169,7 @@ export function Header() {
             <kbd
               aria-hidden="true"
               title="Raccourci : /"
-              className="hidden min-w-5 border border-line-strong px-1 text-center font-sans text-[0.75rem] leading-[1.15rem] text-ink-muted transition-colors group-hover:border-navy group-hover:text-navy xl:inline-block"
+              className="hidden min-w-5 border border-navy px-1 text-center font-sans text-[0.75rem] leading-[1.15rem] text-navy opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 xl:inline-block"
             >
               /
             </kbd>

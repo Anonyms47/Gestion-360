@@ -114,8 +114,8 @@ function Cases({ items }: { items: string[] }) {
     <ol className={cn("grid gap-px bg-line", items.length > 1 && "md:grid-cols-2")}>
       {items.map((t, i) => (
         <li key={t} className="bg-mist p-5">
-          <span className="t-kicker text-ink-muted">Cas {i + 1}</span>
-          <p className="mt-2 text-ink">{t}</p>
+          {items.length > 1 && <span className="t-kicker mb-2 block text-ink-muted">Cas {i + 1}</span>}
+          <p className="text-ink">{t}</p>
         </li>
       ))}
     </ol>
@@ -125,6 +125,8 @@ function Cases({ items }: { items: string[] }) {
 /** Où se place la formation, d'où l'on y arrive et où elle mène (sources : fiches officielles). */
 function Route({ p, from, to }: { p: Program; from: Program[]; to: Program[] }) {
   const reached = p.level ? levelIds.indexOf(p.level) : -1;
+  // Ni niveau ni passerelle documentés : la bande n'apporterait rien.
+  if (!p.level && from.length === 0 && to.length === 0) return null;
   return (
     <section aria-labelledby="parcours" className="border-b border-line bg-mist">
       <div className="wrap grid gap-10 py-10 md:py-12 lg:grid-cols-12 lg:items-center">
@@ -152,12 +154,7 @@ function Route({ p, from, to }: { p: Program; from: Program[]; to: Program[] }) 
             <p className="mt-4 text-[0.9375rem] text-ink-muted">Niveau non documenté par une source officielle.</p>
           )}
         </div>
-        {from.length === 0 && to.length === 0 ? (
-          <p className="max-w-[52ch] text-[0.9375rem] text-ink-muted lg:col-span-7 lg:col-start-6">
-            Aucune passerelle avec une autre formation du département n&apos;est documentée à ce jour. Les poursuites
-            d&apos;études connues figurent plus bas dans la fiche.
-          </p>
-        ) : (
+        {from.length === 0 && to.length === 0 ? null : (
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center lg:col-span-8">
             <RouteGroup label="On y arrive depuis" items={from} />
             <div className="flex items-center gap-3">
@@ -237,13 +234,6 @@ export default async function ProgramPage({ params }: PageProps<"/formations/[sl
     <article>
       <header className="relative overflow-hidden border-b border-line">
         <div className="pattern-diag-light absolute inset-y-0 right-0 hidden w-[38%] lg:block" aria-hidden="true" />
-        {/* Le sigle, en contour géant, comme un filigrane qui dépasse du cadre. */}
-        <p
-          aria-hidden="true"
-          className="outline-numeral sr-drift pointer-events-none absolute -right-[4vw] bottom-[-0.18em] hidden text-[clamp(8rem,4rem+14vw,18rem)] leading-none [--numeral-stroke:color-mix(in_srgb,var(--bpg-primary)_10%,transparent)] lg:block"
-        >
-          {p.acronym.split(" ")[0]}
-        </p>
         <div className="wrap relative pt-8 pb-12 md:pb-16">
           <Breadcrumb items={[{ label: "Formations", href: "/formations" }, { label: p.acronym }]} />
           <div className="mt-12 grid gap-10 lg:grid-cols-12">
@@ -303,9 +293,9 @@ export default async function ProgramPage({ params }: PageProps<"/formations/[sl
           {p.classes.length > 0 && (
             <Section id="classes" index={1} title="Les classes cette année">
               <p className="text-ink-muted">D&apos;après le BPG, ces classes existent en 2026-2027 :</p>
-              <ul className="mt-5 grid grid-cols-2 gap-px bg-line sm:grid-cols-3">
+              <ul className="mt-5 grid grid-cols-2 border-t border-l border-line sm:grid-cols-3">
                 {p.classes.map((c) => (
-                  <li key={c} className="bg-white px-4 py-4 font-serif text-[1.25rem] leading-tight text-navy">
+                  <li key={c} className="border-r border-b border-line bg-white px-4 py-4 font-serif text-[1.25rem] leading-tight text-navy">
                     {c}
                   </li>
                 ))}
@@ -416,7 +406,7 @@ export default async function ProgramPage({ params }: PageProps<"/formations/[sl
       </section>
 
       {/* D'une fiche à l'autre, sans repasser par la liste. */}
-      <nav aria-label="Autres formations" className="on-navy bg-navy text-white">
+      <nav aria-label="Autres formations" data-navy-end className="on-navy bg-navy text-white">
         <div className="wrap grid md:grid-cols-2">
           <Link
             href={`/formations/${prev.slug}`}

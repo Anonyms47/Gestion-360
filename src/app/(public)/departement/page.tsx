@@ -81,7 +81,7 @@ export default async function DepartementPage() {
         <Curve variant="arc" className="sr-curve absolute inset-x-0 bottom-0 h-48 w-full opacity-60" />
         <span
           aria-hidden="true"
-          className="sr-drift outline-numeral absolute -right-[0.06em] top-10 hidden text-[clamp(10rem,6rem+14vw,22rem)] [--numeral-stroke:color-mix(in_srgb,var(--bpg-accent)_20%,transparent)] md:block"
+          className="sr-drift outline-numeral absolute right-[2%] top-10 hidden text-[clamp(10rem,6rem+14vw,22rem)] [--numeral-stroke:color-mix(in_srgb,var(--bpg-accent)_20%,transparent)] md:block"
         >
           2005
         </span>

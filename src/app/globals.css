@@ -357,12 +357,12 @@
   /* Filet or sous un mot : se déroule une fois, au chargement (décoratif). */
   .ink-underline {
     transform-origin: left center;
-    animation: unroll 900ms var(--ease-out) 350ms both;
+    animation: unroll 280ms var(--ease-out) 200ms both;
   }
 
   /* 2. La courbe se trace de gauche à droite, comme elle monte. */
   .curve-draw {
-    animation: curve-draw 1400ms cubic-bezier(0.6, 0.05, 0.2, 1) 150ms both;
+    animation: curve-draw 900ms cubic-bezier(0.6, 0.05, 0.2, 1) 100ms both;
   }
 
   /* Accueil : le trait or traverse la photo une fois ; la photo, toujours visible, se pose. */
@@ -374,7 +374,7 @@
   /* Traits diagonaux qui poussent depuis le bas (décoratifs). */
   .stroke-grow {
     transform-origin: bottom center;
-    animation: stroke-grow 1000ms var(--ease-out) both;
+    animation: stroke-grow 280ms var(--ease-out) both;
   }
 
   /* Chiffre ou année en filigrane : contour seul, jamais porteur d'information. */
@@ -734,7 +734,7 @@
    glisse un peu moins vite que la page. Sans préférence de mouvement : image fixe. */
 @media screen and (prefers-reduced-motion: no-preference) {
   .hero-photo {
-    animation: hero-settle 1400ms var(--ease-out) both;
+    animation: hero-settle 900ms var(--ease-out) both;
   }
   .hero-sweep {
     animation: hero-sweep 1100ms cubic-bezier(0.6, 0.05, 0.25, 1) 250ms both;
@@ -822,4 +822,14 @@ button:hover > .menu-glyph[data-open="false"] .menu-glyph-bar:last-child {
 @keyframes search-drop {
   from { transform: translateY(-1rem); opacity: 0; }
   to { transform: none; opacity: 1; }
+}
+
+/* Une page qui se termine sur un aplat bleu nuit ne se fond pas dans le pied de page :
+   un filet or marque la jonction, et la courbe du pied de page s'efface
+   (la page porte déjà la sienne). */
+body:has([data-navy-end]) .site-footer {
+  border-top: 2px solid var(--bpg-accent);
+}
+body:has([data-navy-end]) .footer-curve {
+  display: none;
 }
