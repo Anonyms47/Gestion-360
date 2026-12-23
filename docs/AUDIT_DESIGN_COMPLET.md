@@ -156,11 +156,12 @@ Gravité : **P0** bloquant · **P1** important · **P2** amélioration · **P3**
   - Filtres : sur téléphone, seule la recherche est visible ; un bouton « Filtrer » (avec le nombre de filtres actifs) déplie domaine, niveau et régime.
   - Accueil : marges et espacements du haut réduits sur téléphone, sur-titre raccourci ; la photo commence à 696 px au lieu de 779 px sur un écran de 375 × 812, donc dans le premier écran.
 
-### P1-7 · La signature du logo est illisible dans l'en-tête
+### P1-7 · La signature du logo est illisible dans l'en-tête · ⏳ en partie (lot 7, attend le BPG)
 - **Où :** en-tête desktop et mobile ; logo affiché à 48 px de haut, la signature « L'innovation dans la continuité » fait ≈ 5 px.
 - **Problème :** un élément de la charte devient une rayure grise. Il est interdit de recadrer le logo nous-mêmes.
 - **À faire :** **demander au BPG** une variante compacte officielle (sigle sans signature) pour les petites tailles. En attendant, monter le logo à 56 px en desktop si l'en-tête le permet, sans le déformer. Ne pas modifier le SVG.
 
+- **Fait :** logo de l'en-tête porté à 56 px à partir de 768 px (44 px sur téléphone), sans modifier le SVG ; la variante compacte officielle est ajoutée aux ressources à demander (`docs/ASSETS_REQUIRED.md`, ligne 20), avec un message prêt à envoyer au BPG. Reste bloqué tant que le BPG ne l'a pas fournie.
 ### P1-8 · Cibles tactiles sous 24 px · ✅ corrigé (lot 1)
 - **Où :** cases « Comparer » (16 × 16), consentement du contact (20 × 20), bouton icône de réinitialisation des filtres (sans libellé visible), fil d'Ariane (21 px), liens des sources (16 px).
 - **À faire :** zone cliquable ≥ 44 × 44 sur mobile, ≥ 24 × 24 partout (WCAG 2.2 · 2.5.8) en agrandissant le `label` plutôt que la case. Ajouter le libellé « Réinitialiser » au bouton de filtres.
@@ -197,10 +198,11 @@ Gravité : **P0** bloquant · **P1** important · **P2** amélioration · **P3**
 - **À faire :** au Département, parler des **métiers et de la communauté** (le pourquoi), pas lister les six domaines avec flèche ; le lien vers les formations suffit.
 - **Fait :** au Département, la grille de six cartes devient une seule phrase en Playfair, « Ici, on apprend à tenir et vérifier les comptes, financer et mesurer les risques… », dont chaque métier est un lien vers les formations du domaine.
 
-### P2-7 · Tokens dérivés non documentés
+### P2-7 · Tokens dérivés non documentés · ✅ corrigé (lot 7)
 - **Où :** #5C5C5C, #BFC5CC, #D8DBE0, #ACB3BC, opacités de blanc et d'or.
 - **À faire :** les déclarer dans `docs/BRAND_GUIDELINES.md` comme neutres dérivés autorisés, et interdire toute nouvelle teinte hors de cette liste.
 
+- **Fait :** les cinq neutres dérivés (valeur, calcul, usage, contraste) et les opacités admises sont listés dans `docs/BRAND_GUIDELINES.md`, avec l'interdiction de toute autre teinte. La seule teinte hors liste trouvée dans le code (`#13305A`, deux survols) est remplacée par des opacités du bleu nuit.
 ### P3 · Détails · ✅ corrigé (lot 6)
 - Le carré « / » à côté de la loupe ressemble à une case vide pour qui ne connaît pas le raccourci : l'afficher seulement au survol ou au focus de la loupe.
 - « Cas 1 » affiché quand il n'existe qu'un seul cas d'admission (fiche DSECG) : retirer la numérotation quand il n'y a qu'un cas.
@@ -299,7 +301,7 @@ Gravité : **P0** bloquant · **P1** important · **P2** amélioration · **P3**
 | **4 · États vides** ✅ | Regrouper, mettre en page les rubriques vides, compteur BPG | P1-4, BPG | `EmptyState`, `actualites`, `projets`, `galerie`, `bpg/page.tsx` |
 | **5 · Mobile** ✅ | Escalier tactile, filtres repliables, photo d'accueil remontée, pied de page compact | P1-6, P2-2 | `CursusStairs.tsx`, `FormationExplorer.tsx`, `Footer.tsx` |
 | **6 · Finitions** ✅ | Fin de page bleu nuit, animations longues, résumés `excerpt`, filigranes, cellule vide, titre du contact, « Cas 1 », carré « / » | P2-1, P2-3, P2-4, P2-5, P3 | `Footer.tsx`, `globals.css`, `programs.ts`, fiche `[slug]/page.tsx`, `Header.tsx` |
-| **7 · Charte** | Documenter les neutres dérivés ; demander la variante compacte du logo au BPG | P1-7, P2-7 | `docs/BRAND_GUIDELINES.md`, `docs/ASSETS_REQUIRED.md` |
+| **7 · Charte** ✅ | Documenter les neutres dérivés ; demander la variante compacte du logo au BPG | P1-7, P2-7 | `docs/BRAND_GUIDELINES.md`, `docs/ASSETS_REQUIRED.md` |
 
 Après chaque lot : lint, types, tests unitaires, build, Playwright (après rebuild), captures à 320 / 375 / 768 / 1024 / 1440 / 1920 px, Lighthouse mobile sur l'accueil et `/formations` (objectifs : performance ≥ 90, accessibilité, bonnes pratiques et SEO ≥ 95, LCP ≤ 2,5 s, CLS ≤ 0,1).
 

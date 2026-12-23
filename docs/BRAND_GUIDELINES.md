@@ -14,6 +14,28 @@
 | Blanc | `#FFFFFF` | `--surface-white` | `white` | Surfaces |
 
 Fonctionnelles, avec parcimonie : erreur `#9B2C24`, confirmation `#2B5D3A`.
+
+### Neutres dérivés autorisés
+
+Ce ne sont pas de nouvelles couleurs : chacun est un mélange d'une couleur de la charte avec le blanc,
+déclaré une seule fois dans `src/app/globals.css`. **Aucune autre teinte n'est admise** : toute nouvelle
+nuance passe par un de ces tokens ou par une opacité des couleurs de la charte (liste ci-dessous).
+
+| Token | Calcul | Valeur | Usage | Contraste |
+|---|---|---|---|---|
+| `--bpg-text-muted` (`ink-muted`) | anthracite 88 % + blanc | `#474747` | Texte secondaire sur fond clair | 9,3:1 sur blanc, 8,5:1 sur gris clair |
+| `--bpg-primary-80` | bleu nuit 80 % + blanc | `#3C4C62` | Barres de niveau, états atténués | 8,7:1 sur blanc |
+| `--bpg-line` (`line`) | bleu nuit 16 % + blanc | `#D8DBE0` | Filets, bordures, séparateurs | décor, jamais du texte |
+| `--bpg-line-strong` (`line-strong`) | bleu nuit 34 % + blanc | `#ACB3BC` | Bordures de champs, filets marqués | décor, jamais du texte |
+| `--bpg-on-primary-muted` (`on-navy-muted`) | blanc 80 % + bleu nuit | `#CED2D8` | Texte secondaire sur bleu nuit | 10,9:1 sur bleu nuit |
+
+**Opacités admises** (classes Tailwind sur les couleurs de la charte) :
+- blanc sur bleu nuit : `/5` à `/30` pour les filets et voiles, `/45` à `/85` pour du texte ou des icônes secondaires ;
+- or : `/50` à `/85` pour des traits et décors, jamais pour du texte sur fond clair ;
+- bleu nuit : `/25` à `/85` pour les survols (ex. `hover:text-navy/80`, `hover:bg-navy/85`) et les états atténués.
+
+Le gris `#5C5C5C` relevé lors de l'audit (ancien texte secondaire) a été remplacé par `#474747` au lot 1 ;
+la teinte `#13305A`, utilisée pour deux survols, a été remplacée par `navy/80` et `navy/85` au lot 7.
 L'or sur blanc (contraste 2,4:1) n'est jamais utilisé pour du texte : seulement en trait ou en décor.
 
 ## Typographies
@@ -36,7 +58,13 @@ Le site utilise les versions transparentes, recadrées sur le tracé (seul le `v
 
 La variante bleu nuit transparente existe dans les originaux mais n'est pas utilisée : la planche autorise le noir
 sur fond clair. La signature « L'innovation dans la continuité » fait partie du logo et n'est jamais retirée ;
-elle devient très petite dans le header (logo de 44 à 48 px de haut), comme sur les applications de la planche.
+elle devient très petite dans le header : le logo y est affiché à 44 px de haut sur téléphone et 56 px à partir
+de 768 px (la hauteur maximale que permet l'en-tête de 72 px), sans déformation.
+
+**Petites tailles.** Même à 56 px, la signature ne mesure que 6 px environ et reste difficile à lire. Il est interdit
+de la retirer ou de recadrer le logo nous-mêmes : une **variante compacte officielle** (sigle et traits sans
+signature) a été demandée au BPG pour les tailles inférieures à 64 px (voir `docs/ASSETS_REQUIRED.md`, ligne 20).
+Tant qu'elle n'est pas fournie, le logo complet reste en place.
 
 « Gestion 360 » est écrit à côté, plus petit, en Playfair, séparé par un filet : il ne concurrence pas le logo.
 Aucun logo ESP, UCAD ou partenaire n'est utilisé ; la photo du bâtiment de l'ESP présente sur la planche n'est pas reprise.

@@ -161,7 +161,7 @@ export function Header() {
               openSearch();
             }}
             aria-haspopup="dialog"
-            className="group inline-flex min-h-11 min-w-11 items-center justify-center gap-2 text-navy transition-colors hover:text-[#13305a] xl:px-2"
+            className="group inline-flex min-h-11 min-w-11 items-center justify-center gap-2 text-navy transition-colors hover:text-navy/80 xl:px-2"
             aria-label="Rechercher"
             aria-keyshortcuts="/ Control+K Meta+K"
           >
