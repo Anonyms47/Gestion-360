@@ -221,21 +221,21 @@ export function Header() {
           </div>
 
           {/* La recherche, en tête du menu */}
-          <div className="wrap relative pt-6">
+          <div className="wrap relative pt-6 [@media(max-height:700px)]:pt-2">
             <button
               type="button"
               data-autofocus
               onClick={openSearch}
-              className="menu-item flex min-h-13 w-full items-center gap-3 border-b-2 border-white/30 py-3 text-left text-on-navy-muted transition-colors hover:border-gold focus-visible:border-gold"
+              className="menu-item flex min-h-13 w-full items-center gap-3 border-b-2 border-white/30 py-3 [@media(max-height:600px)]:min-h-11 [@media(max-height:600px)]:py-1.5 text-left text-on-navy-muted transition-colors hover:border-gold focus-visible:border-gold"
               style={{ "--i": 0 } as React.CSSProperties}
             >
               <Search className="size-5 shrink-0 text-gold" strokeWidth={1.75} aria-hidden="true" />
-              <span className="font-serif text-[1.2rem] italic">Un sigle, une formation, une page…</span>
+              <span className="font-serif text-[1.2rem] italic"><span className="[@media(max-height:600px)]:hidden">Un sigle, une formation, une page…</span><span className="hidden [@media(max-height:600px)]:inline">Un sigle, une page…</span></span>
               <span className="sr-only">Rechercher</span>
             </button>
           </div>
 
-          <nav aria-label="Navigation principale (mobile)" className="wrap relative flex-1 pt-4 pb-6">
+          <nav aria-label="Navigation principale (mobile)" className="wrap relative flex-1 pt-4 pb-6 [@media(max-height:700px)]:pt-1">
             <ul>
               {mainNav.map((item, i) => {
                 const active = isActive(pathname, item.href);
@@ -245,19 +245,19 @@ export function Header() {
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       onClick={() => close(false)}
-                      className="menu-link group relative grid grid-cols-[2rem_1fr_auto] items-center gap-x-3 py-3.5"
+                      className="menu-link group relative grid grid-cols-[2rem_1fr_auto] items-center gap-x-3 py-3.5 [@media(max-height:700px)]:py-2 [@media(max-height:600px)]:py-1.5"
                     >
                       <span className="text-[0.75rem] font-semibold tabular-nums text-gold">{String(i + 1).padStart(2, "0")}</span>
                       <span className="min-w-0">
                         <span
                           className={cn(
-                            "block font-serif text-[1.75rem] leading-tight transition-colors duration-150",
+                            "block font-serif text-[1.75rem] leading-tight transition-colors duration-150 [@media(max-height:700px)]:text-[1.375rem] [@media(max-height:600px)]:text-[1.25rem]",
                             active ? "italic text-gold" : "text-white group-hover:text-gold",
                           )}
                         >
                           {item.label}
                         </span>
-                        <span className="mt-0.5 block text-[0.8125rem] text-on-navy-muted">
+                        <span className="mt-0.5 block text-[0.8125rem] text-on-navy-muted [@media(max-height:700px)]:hidden">
                           {active ? "Tu es ici" : navHints[item.href]}
                         </span>
                       </span>
@@ -275,8 +275,8 @@ export function Header() {
             </ul>
 
             {/* Les trois portes, honnêtement présentées */}
-            <div className="menu-item mt-8" style={{ "--i": mainNav.length + 1 } as React.CSSProperties}>
-              <p className="t-kicker text-on-navy-muted">Une porte, trois univers · en préparation</p>
+            <div className="menu-item mt-8 [@media(max-height:700px)]:mt-4 [@media(max-height:600px)]:mt-3" style={{ "--i": mainNav.length + 1 } as React.CSSProperties}>
+              <p className="t-kicker text-on-navy-muted"><span className="[@media(max-height:600px)]:hidden">Une porte, trois univers · en préparation</span><span className="hidden [@media(max-height:600px)]:inline">Espaces en préparation</span></p>
               <ul className="mt-3 grid grid-cols-3 gap-px bg-white/15">
                 {spaces.map((s) => (
                   <li key={s.id} className="bg-navy">

@@ -339,18 +339,18 @@ export default async function ProgramPage({ params }: PageProps<"/formations/[sl
           <h2 id="dossier" className="t-kicker text-navy">
             Le dossier de la fiche
           </h2>
-          <div className="mt-8 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-x-14 gap-y-12 md:grid-cols-2">
             {p.missing.length > 0 && (
               <div className="border-l-2 border-gold pl-5">
                 <p className="flex items-center gap-2 font-semibold text-navy">
                   <Info aria-hidden="true" className="size-4" /> Encore à vérifier
                 </p>
-                <ul className="mt-3 space-y-1.5 text-[0.875rem] text-ink">
+                <ul className="mt-3 space-y-2 text-[0.9375rem] text-ink">
                   {p.missing.map((m) => (
                     <li key={m}>— {m}</li>
                   ))}
                 </ul>
-                <p className="mt-4 text-[0.875rem] text-ink-muted">
+                <p className="mt-4 text-[0.9375rem] text-ink-muted">
                   Tu as une information officielle ?{" "}
                   <Link href="/contact" className="text-navy underline decoration-gold underline-offset-2">
                     Écris-nous
@@ -368,7 +368,7 @@ export default async function ProgramPage({ params }: PageProps<"/formations/[sl
                     <li key={r.slug}>
                       <Link href={`/formations/${r.slug}`} className="group flex items-baseline gap-4 py-3">
                         <span className="w-24 shrink-0 font-serif text-[1.15rem] text-navy">{r.acronym}</span>
-                        <span className="text-[0.8125rem] text-ink group-hover:text-navy group-hover:underline">{r.name}</span>
+                        <span className="text-[0.9375rem] text-ink group-hover:text-navy group-hover:underline">{r.name}</span>
                       </Link>
                     </li>
                   ))}
@@ -389,7 +389,7 @@ export default async function ProgramPage({ params }: PageProps<"/formations/[sl
                     <li key={e.id}>
                       <Link href={`/formations/registre#${e.id}`} className="group flex items-baseline gap-4 py-3">
                         <span className="w-8 shrink-0 font-serif text-[1.05rem] text-navy tabular-nums">{String(e.number).padStart(2, "0")}</span>
-                        <span className="text-[0.8125rem] text-ink group-hover:text-navy group-hover:underline">
+                        <span className="text-[0.9375rem] text-ink group-hover:text-navy group-hover:underline">
                           {e.title}
                           {e.standing === "doublon" && <span className="text-ink-muted"> · doublon fusionné</span>}
                         </span>

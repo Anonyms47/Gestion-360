@@ -702,7 +702,7 @@
 @media (min-width: 48rem) {
   .stair-step {
     margin-left: 0;
-    margin-top: calc((2 - var(--step)) * 4.5rem);
+    margin-top: calc((var(--last, 2) - var(--step)) * 4rem);
   }
 }
 @media screen and (prefers-reduced-motion: no-preference) {

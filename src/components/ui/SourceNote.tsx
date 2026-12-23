@@ -4,7 +4,7 @@ import { formatDate } from "@/lib/format";
 /** Liste des sources d'un contenu, avec la date de vérification. */
 export function SourceNote({ sources, title = "Sources et vérification" }: { sources: Source[]; title?: string }) {
   return (
-    <div className="text-[0.8125rem] leading-relaxed text-ink-muted">
+    <div className="text-[0.875rem] leading-relaxed text-ink-muted">
       <p className="t-kicker mb-3 text-navy">{title}</p>
       <ul className="space-y-2">
         {sources.map((s) => (

@@ -271,6 +271,21 @@ Gravité : **P0** bloquant · **P1** important · **P2** amélioration · **P3**
 
 ---
 
+### Corrections complémentaires (après les 7 lots)
+
+Constats page par page restés ouverts, corrigés sans nouvelle ressource :
+
+- ✅ Formations : le DUT a sa marche « Premier cycle · niveau à confirmer » (palier en pointillé, aucune source ne donne son niveau) au lieu d'une note ; le mur de sigles défilant est masqué sur téléphone.
+- ✅ Vie étudiante : la saison passe en trois colonnes × deux lignes sous 1600 px (plus de césures forcées).
+- ✅ Département : « Les générations » et « La suite » fusionnées en une seule bande de sortie (trois liens en lignes).
+- ✅ Fiche formation : dossier en deux colonnes, textes à 15 px, sources à 14 px.
+- ✅ Recherche (page et dialogue) : le sigle en titre, l'intitulé complet en dessous.
+- ✅ Menu mobile : tout le menu, trois espaces compris, tient sans défilement sur 320 × 568.
+- ✅ Dépendances : mises à jour correctives (Tailwind 4.3.5, lucide-react 1.96, supabase-js 2.121) ; `npm audit` : 0 vulnérabilité.
+
+Restent bloqués par les ressources : photographies (Département, Alumni, couvertures), logo compact (P1-7), portraits.
+
+
 ## 6. Grille d'évaluation (§40 du prompt maître)
 
 | Critère | Points | Note | Justification |
