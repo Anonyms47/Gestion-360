@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState, useTransition, ViewTransition } from "react";
-import { ArrowUpRight, Columns2, RotateCcw, Search } from "lucide-react";
+import { ArrowUpRight, Columns2, RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import { emptyFilters, filterPrograms, hasActiveFilters, type ProgramCard, type ProgramFilters } from "./filter";
 import { FormationComparison } from "./FormationComparison";
 import { ambitions, domains, levels, modalities } from "@/content/taxonomy";
@@ -51,6 +51,9 @@ export function FormationExplorer({ programs }: { programs: ProgramCard[] }) {
   const [mode, setMode] = useState<Mode>(() => (searchParams.get("ambition") ? "ambition" : "formation"));
   const [compare, setCompare] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState(false);
+  // Sur téléphone, les listes déroulantes restent repliées : la recherche suffit au premier regard.
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const selectCount = (["domain", "level", "modality"] as const).filter((k) => filters[k]).length;
 
   const results = useMemo(() => filterPrograms(programs, filters), [programs, filters]);
   const groups = (
@@ -173,7 +176,19 @@ export function FormationExplorer({ programs }: { programs: ProgramCard[] }) {
                 className="h-12 w-full border border-line-strong bg-white pl-11 pr-4 text-[0.9375rem] placeholder:text-ink-muted/80 focus:border-navy"
               />
             </div>
+            <button
+              type="button"
+              aria-expanded={filtersOpen}
+              aria-controls="f-more"
+              onClick={() => setFiltersOpen((o) => !o)}
+              className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 border border-navy text-[0.9375rem] font-semibold text-navy md:hidden"
+            >
+              <SlidersHorizontal aria-hidden="true" className="size-4" />
+              {filtersOpen ? "Masquer les filtres" : "Filtrer"}
+              {selectCount > 0 && <span className="bg-navy px-1.5 text-[0.75rem] text-white tabular-nums">{selectCount}</span>}
+            </button>
           </div>
+          <div id="f-more" className={cn("contents", !filtersOpen && "max-md:hidden")}>
           {(
             [
               ["domain", "Domaine", domainIds, (id: string) => domains[id as keyof typeof domains].short],
@@ -212,6 +227,7 @@ export function FormationExplorer({ programs }: { programs: ProgramCard[] }) {
               <span className="lg:hidden">Réinitialiser les filtres</span>
               <span className="hidden lg:inline">Réinitialiser</span>
             </button>
+          </div>
           </div>
         </div>
       )}

@@ -100,9 +100,11 @@ export default async function HomePage() {
       {/* 1 — HERO ------------------------------------------------------- */}
       <section aria-labelledby="hero-title" className="relative overflow-hidden">
         <div className="wrap grid gap-0 lg:grid-cols-12">
-          <div className="relative z-10 pt-12 pb-12 sm:pt-16 lg:col-span-7 lg:pt-24 lg:pb-24 lg:pr-24">
-            <Kicker>Gestion 360 · Département Gestion de l&apos;ESP</Kicker>
-            <h1 id="hero-title" className="t-display mt-7 text-navy">
+          <div className="relative z-10 pt-8 pb-8 sm:pt-16 sm:pb-12 lg:col-span-7 lg:pt-24 lg:pb-24 lg:pr-24">
+            <Kicker>
+              <span className="hidden sm:inline">Gestion 360 · </span>Département Gestion de l&apos;ESP
+            </Kicker>
+            <h1 id="hero-title" className="t-display mt-5 text-navy sm:mt-7">
               On n&apos;apprend pas seulement la gestion.
               <span className="mt-2 block italic text-navy">
                 On apprend à construire{" "}
@@ -112,11 +114,11 @@ export default async function HomePage() {
                 </span>
               </span>
             </h1>
-            <p className="t-lead mt-8 max-w-[40ch] text-ink">
+            <p className="t-lead mt-5 max-w-[40ch] text-ink sm:mt-8">
               Découvre les formations, les étudiants, les projets et les générations qui font vivre la communauté des
               gestionnaires de l&apos;ESP.
             </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-col gap-3 sm:mt-10 sm:flex-row">
               <ButtonLink href="/formations">Découvrir les formations</ButtonLink>
               <ButtonLink href="/connexion" variant="outline">
                 Accéder à mon espace

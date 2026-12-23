@@ -148,9 +148,13 @@ Gravité : **P0** bloquant · **P1** important · **P2** amélioration · **P3**
 - **Fait :** plus aucun texte sous 12 px ; paragraphes descriptifs à 14 px passés à 15 px ; notes rédigées en phrases passées de 13 à 14 px ; gris secondaire plus foncé (`--bpg-text-muted` 78 % → 88 % d'anthracite, `--bpg-on-primary-muted` 74 % → 80 % de blanc).
 - **Reste :** les métadonnées courtes (dates, compteurs, libellés de champ) restent à 13 px, ce qui respecte le plancher fixé.
 
-### P1-6 · Le mobile hérite de logiques desktop
+### P1-6 · Le mobile hérite de logiques desktop · ✅ corrigé (lot 5)
 - **Où :** `/formations` affiche « Survole une formation pour voir où elle mène » sur écran tactile (`src/features/formations/CursusStairs.tsx:43`) ; l'escalier n'a pas d'équivalent tactile. Les trois listes déroulantes + recherche des filtres occupent un écran entier avant le premier résultat. L'accueil fait ≈ 14 écrans.
 - **À faire :** sur tactile (`@media (hover: none)`), texte « Touche une formation pour voir où elle mène » et premier toucher = surligner, second = ouvrir (ou bouton « Voir les suites »). Replier les filtres derrière un bouton « Filtrer (n) » sur mobile, la recherche restant visible. Raccourcir l'accueil mobile en supprimant les doublons du P1-1 et en compactant les espaces (P1-2).
+- **Fait :**
+  - Escalier : sur écran tactile, le texte devient « Touche une formation pour voir où elle mène » ; le premier toucher allume la formation et ses suites, le second ouvre la fiche, et un lien « Ouvrir la fiche … » (44 px) apparaît. Les événements souris émulés après un toucher sont ignorés.
+  - Filtres : sur téléphone, seule la recherche est visible ; un bouton « Filtrer » (avec le nombre de filtres actifs) déplie domaine, niveau et régime.
+  - Accueil : marges et espacements du haut réduits sur téléphone, sur-titre raccourci ; la photo commence à 696 px au lieu de 779 px sur un écran de 375 × 812, donc dans le premier écran.
 
 ### P1-7 · La signature du logo est illisible dans l'en-tête
 - **Où :** en-tête desktop et mobile ; logo affiché à 48 px de haut, la signature « L'innovation dans la continuité » fait ≈ 5 px.
@@ -166,9 +170,10 @@ Gravité : **P0** bloquant · **P1** important · **P2** amélioration · **P3**
 - **Où :** `/connexion/[espace]`, page 404, bas de `/evenements` : la dernière section est bleu nuit, le pied de page aussi, et **deux courbes** se superposent (celle de la page et celle du pied de page).
 - **À faire :** soit terminer ces pages par une bande gris clair ou blanche, soit masquer la courbe du pied de page quand la section précédente est bleu nuit (prop `variant` sur `Footer`).
 
-### P2-2 · Pied de page lourd et identique partout
+### P2-2 · Pied de page lourd et identique partout · ✅ corrigé (lot 5)
 - **Où :** toutes les pages ; bloc slogan géant + courbe + quatre colonnes ≈ 450 px desktop, ≈ 1 100 px mobile.
 - **À faire :** garder le slogan à l'accueil uniquement ou le réduire de moitié ailleurs ; sur mobile, colonnes en accordéon ou en deux colonnes compactes.
+- **Fait :** slogan réduit (≈ 2 rem au lieu de la taille des titres de section), espacements resserrés ; sur téléphone, la colonne « Explorer » (déjà dans le menu) est masquée, « Au quotidien » et « Espaces membres » sont côte à côte, une seule mention « en préparation ». Hauteur mesurée : 1 314 → 864 px sur téléphone, 762 → 645 px sur ordinateur.
 
 ### P2-3 · Animations longues trop nombreuses
 - **Où :** hero accueil (`hero-settle` 1 400 ms, `hero-sweep` 1 100 ms), `cover-cut` (vie étudiante), `curve-draw`, `unroll`, déroulés de frises au défilement.
@@ -287,7 +292,7 @@ Gravité : **P0** bloquant · **P1** important · **P2** amélioration · **P3**
 | **2 · Déduplication** ✅ | Programme 2027 : une référence, des extraits différents ; domaines au Département ; photo seulement à l'accueil | P1-1, P1-3, P2-6 | `page.tsx` (accueil), `vie-etudiante/page.tsx`, `evenements/page.tsx`, `departement/page.tsx` |
 | **3 · Compositions** ✅ | Varier les corps de section, supprimer deux grilles de trois, couverture typographique de vie étudiante, connexion en bandes | P1-2 | accueil, `alumni/page.tsx`, `connexion/page.tsx`, `vie-etudiante/page.tsx` |
 | **4 · États vides** ✅ | Regrouper, mettre en page les rubriques vides, compteur BPG | P1-4, BPG | `EmptyState`, `actualites`, `projets`, `galerie`, `bpg/page.tsx` |
-| **5 · Mobile** | Escalier tactile, filtres repliables, photo d'accueil remontée, pied de page compact | P1-6, P2-2 | `CursusStairs.tsx`, `FormationExplorer.tsx`, `Footer.tsx` |
+| **5 · Mobile** ✅ | Escalier tactile, filtres repliables, photo d'accueil remontée, pied de page compact | P1-6, P2-2 | `CursusStairs.tsx`, `FormationExplorer.tsx`, `Footer.tsx` |
 | **6 · Finitions** | Fin de page bleu nuit, animations longues, résumés `excerpt`, filigranes, cellule vide, titre du contact, « Cas 1 », carré « / » | P2-1, P2-3, P2-4, P2-5, P3 | `Footer.tsx`, `globals.css`, `programs.ts`, fiche `[slug]/page.tsx`, `Header.tsx` |
 | **7 · Charte** | Documenter les neutres dérivés ; demander la variante compacte du logo au BPG | P1-7, P2-7 | `docs/BRAND_GUIDELINES.md`, `docs/ASSETS_REQUIRED.md` |
 

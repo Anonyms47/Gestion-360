@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { LevelId } from "@/lib/content/schema";
 import { levelIds } from "@/lib/content/ids";
 import { cn } from "@/lib/cn";
@@ -25,9 +25,13 @@ const steps: Record<LevelId, { label: string; hint: string }> = {
  * L'escalier des niveaux : chaque marche porte les formations de son niveau.
  * Survoler ou atteindre une formation au clavier allume celles vers lesquelles
  * elle mène, quand une source le documente (champ `leadsTo`).
+ * Sur écran tactile, il n'y a pas de survol : le premier toucher allume la
+ * formation, le second ouvre sa fiche (un lien « Ouvrir la fiche » apparaît aussi).
  */
 export function CursusStairs({ programs }: { programs: StairProgram[] }) {
   const [active, setActive] = useState<string | null>(null);
+  // Type du dernier pointeur et état de la formation au moment du toucher.
+  const touch = useRef<{ slug: string; wasActive: boolean } | null>(null);
   const bySlug = new Map(programs.map((p) => [p.slug, p]));
   const current = active ? bySlug.get(active) : undefined;
   const targets = new Set(current?.leadsTo ?? []);
@@ -40,11 +44,14 @@ export function CursusStairs({ programs }: { programs: StairProgram[] }) {
       : sources.size > 0
         ? `On arrive en ${current.acronym} depuis ${list([...sources].map((s) => bySlug.get(s)?.acronym ?? s))}.`
         : `Aucune poursuite documentée pour ${current.acronym} à ce jour.`
-    : "Survole une formation pour voir où elle mène.";
+    : null;
 
   return (
     <div>
-      <ol className="stairs relative grid gap-3 md:grid-cols-3 md:gap-0" onMouseLeave={() => setActive(null)}>
+      <ol className="stairs relative grid gap-3 md:grid-cols-3 md:gap-0" onPointerLeave={(e) => {
+          // Les écrans tactiles émettent un « départ » juste après le toucher : on ne l'écoute qu'à la souris.
+          if (e.pointerType === "mouse") setActive(null);
+        }}>
         {levelIds.map((level, i) => {
           const onStep = programs.filter((p) => p.level === level);
           return (
@@ -68,9 +75,25 @@ export function CursusStairs({ programs }: { programs: StairProgram[] }) {
                     <li key={p.slug}>
                       <Link
                         href={`/formations/${p.slug}`}
-                        onMouseEnter={() => setActive(p.slug)}
+                        onPointerDown={(e) => {
+                          touch.current = e.pointerType === "mouse" ? null : { slug: p.slug, wasActive: active === p.slug };
+                        }}
+                        onClick={(e) => {
+                          const t = touch.current;
+                          touch.current = null;
+                          // Premier toucher : on allume la formation au lieu d'ouvrir la fiche.
+                          if (t && t.slug === p.slug && !t.wasActive) {
+                            e.preventDefault();
+                            setActive(p.slug);
+                          }
+                        }}
+                        onPointerEnter={(e) => {
+                          if (e.pointerType === "mouse") setActive(p.slug);
+                        }}
                         onFocus={() => setActive(p.slug)}
-                        onBlur={() => setActive(null)}
+                        onBlur={() => {
+                          if (!touch.current) setActive(null);
+                        }}
                         title={p.name}
                         className={cn(
                           "stair-sigle inline-flex min-h-11 items-center gap-2 border px-3 font-serif text-[1.125rem] transition-colors duration-200",
@@ -102,7 +125,20 @@ export function CursusStairs({ programs }: { programs: StairProgram[] }) {
 
       <div className="mt-5 flex flex-col gap-3 md:flex-row md:items-baseline md:justify-between">
         <p aria-live="polite" className="min-h-[1.5em] font-serif text-[1.125rem] text-navy">
-          {caption}
+          {caption ?? (
+            <>
+              <span className="[@media(hover:none)]:hidden">Survole une formation pour voir où elle mène.</span>
+              <span className="hidden [@media(hover:none)]:inline">Touche une formation pour voir où elle mène.</span>
+            </>
+          )}
+          {current && (
+            <Link
+              href={`/formations/${current.slug}`}
+              className="hidden min-h-11 items-center whitespace-nowrap font-sans text-[0.9375rem] font-semibold underline decoration-gold underline-offset-4 [@media(hover:none)]:flex"
+            >
+              Ouvrir la fiche {current.acronym} →
+            </Link>
+          )}
         </p>
         <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.875rem] text-ink-muted">
           <span className="inline-flex items-center gap-2">
