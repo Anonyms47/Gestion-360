@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { getProjects } from "@/lib/content/repository";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Kicker } from "@/components/ui/Kicker";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { TextLink } from "@/components/ui/TextLink";
+import { RubricWaiting } from "@/components/editorial/RubricWaiting";
 import { ProjectCard } from "@/components/editorial/ProjectCard";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -37,21 +36,22 @@ export default async function ProjetsPage() {
       </header>
       <section aria-label="Projets" className="wrap border-t border-line pt-12 pb-24">
         {projects.length === 0 ? (
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <EmptyState title="Le portfolio s'ouvre avec le projet entrepreneuriat 2027.">
-                Le BPG prévoit de lancer son projet entrepreneuriat en février 2027, avec un accompagnement jusqu&apos;à
-                la foire des gestionnaires et entrepreneurs en mai. Les équipes volontaires seront présentées ici.
-              </EmptyState>
-            </div>
-            <div className="lg:col-span-5 lg:col-start-8">
-              <p className="font-serif text-[1.35rem] leading-snug text-navy">Tu portes déjà un projet ?</p>
-              <p className="mt-2 text-ink-muted">Présente-le à la rédaction : nom, problème, solution, équipe, avancement.</p>
-              <div className="mt-5">
-                <TextLink href="/contact">Présenter mon projet</TextLink>
-              </div>
-            </div>
-          </div>
+          <RubricWaiting
+            statement={<>Le portfolio s&apos;ouvre avec le projet entrepreneuriat. <span className="italic">Lancement prévu en février 2027.</span></>}
+            promises={[
+              "Les projets accompagnés par le BPG, de l'idée jusqu'à la foire de mai.",
+              "Pour chacun : le problème, la solution, l'équipe et l'avancement.",
+              "Uniquement les équipes volontaires, sans information confidentielle.",
+            ]}
+            proposeTitle="Tu portes déjà un projet ?"
+            proposeText="Présente-le à la rédaction : nom, problème, solution, équipe, avancement."
+            proposeLabel="Présenter mon projet"
+            meanwhile={[
+              { label: "L'univers Entrepreneuriat de la saison", href: "/vie-etudiante#saison" },
+              { label: "La feuille de route du BPG", href: "/bpg#feuille-de-route" },
+              { label: "Les formations en management", href: "/formations?domaine=management" },
+            ]}
+          />
         ) : (
           <div className="sr-stagger grid gap-x-10 gap-y-16 md:grid-cols-12">
             {projects.map((p, i) => (

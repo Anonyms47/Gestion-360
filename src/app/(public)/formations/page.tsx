@@ -39,7 +39,7 @@ export default async function FormationsPage() {
                 Chaque fiche explique ce que l&apos;on apprend et où cela peut mener, à partir des sources officielles
                 disponibles. Quand une information manque, nous le disons.
               </p>
-              <p className="mt-4 text-[0.875rem] text-ink-muted">
+              <p className="mt-4 text-[0.9375rem] text-ink-muted">
                 {active} formations ont des classes en cours en 2026-2027. Pour les autres, une fiche officielle existe
                 mais l&apos;ouverture reste à confirmer.
               </p>

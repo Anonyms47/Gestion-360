@@ -92,7 +92,7 @@ export default async function EventPage({ params }: PageProps<"/evenements/[slug
                 href={e.registrationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center gap-2 bg-navy px-5 font-semibold text-white hover:bg-[#13305a]"
+                className="inline-flex min-h-12 items-center gap-2 bg-navy px-5 font-semibold text-white hover:bg-navy/85"
               >
                 S&apos;inscrire <ArrowUpRight aria-hidden="true" className="size-4" />
                 <span className="sr-only">(site externe, nouvelle fenêtre)</span>

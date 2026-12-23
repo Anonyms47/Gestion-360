@@ -7,6 +7,7 @@ export type ProgramCard = {
   acronym: string;
   name: string;
   summary: string;
+  excerpt?: string;
   level?: LevelId;
   levelLabel?: string;
   duration?: string;

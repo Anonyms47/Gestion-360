@@ -138,7 +138,7 @@ export function Header() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "link-underline py-2 text-[0.875rem] font-medium transition-colors",
+                      "link-underline inline-block py-2 text-[0.875rem] font-medium transition-colors",
                       active ? "text-navy" : "text-ink hover:text-navy",
                     )}
                   >
@@ -161,7 +161,7 @@ export function Header() {
               openSearch();
             }}
             aria-haspopup="dialog"
-            className="group inline-flex min-h-11 min-w-11 items-center justify-center gap-2 text-navy transition-colors hover:text-[#13305a] xl:px-2"
+            className="group inline-flex min-h-11 min-w-11 items-center justify-center gap-2 text-navy transition-colors hover:text-navy/80 xl:px-2"
             aria-label="Rechercher"
             aria-keyshortcuts="/ Control+K Meta+K"
           >
@@ -169,7 +169,7 @@ export function Header() {
             <kbd
               aria-hidden="true"
               title="Raccourci : /"
-              className="hidden min-w-5 border border-line-strong px-1 text-center font-sans text-[0.6875rem] leading-[1.15rem] text-ink-muted transition-colors group-hover:border-navy group-hover:text-navy xl:inline-block"
+              className="hidden min-w-5 border border-navy px-1 text-center font-sans text-[0.75rem] leading-[1.15rem] text-navy opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 xl:inline-block"
             >
               /
             </kbd>

@@ -1,20 +1,19 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
-import campusPhoto from "@/assets/campus-esp.webp";
 import { getAlbums, getArticles, getCurrentMandate, getEvents, getProjects, isPastEvent } from "@/lib/content/repository";
 import { articleCategories } from "@/content/taxonomy";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Kicker } from "@/components/ui/Kicker";
 import { TextLink } from "@/components/ui/TextLink";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { ComingSoon } from "@/components/editorial/ComingSoon";
 import { ArticleCard } from "@/components/editorial/ArticleCard";
 import { EventCard } from "@/components/editorial/EventCard";
 import { ProjectCard } from "@/components/editorial/ProjectCard";
 import { Media } from "@/components/editorial/Media";
 import { SeasonBoard } from "@/features/vie-etudiante/SeasonBoard";
-import { formatDate } from "@/lib/format";
+import { formatDate, monthName } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -48,6 +47,10 @@ export default async function VieEtudiantePage() {
   const season = mandate?.roadmap ?? [];
   const first = season[0];
   const last = season[season.length - 1];
+  const seasonMonths = [...new Set(season.map((a) => a.month))].sort();
+  const firstMonth = seasonMonths[0] ?? "";
+  const lastMonth = seasonMonths[seasonMonths.length - 1] ?? "";
+  const universeCount = new Set(season.map((a) => a.universe)).size;
 
   const sommaire = [
     {
@@ -79,7 +82,7 @@ export default async function VieEtudiantePage() {
         <div className="pattern-diag absolute inset-y-0 left-0 w-1/4 opacity-30" aria-hidden="true" />
         <div className="wrap relative pt-8">
           <Breadcrumb items={[{ label: "Vie étudiante" }]} light />
-          <div className="mt-8 flex items-center justify-between gap-4 border-y border-white/20 py-2.5 text-[0.7rem] font-semibold tracking-[0.14em] uppercase sm:text-[0.75rem]">
+          <div className="mt-8 flex items-center justify-between gap-4 border-y border-white/20 py-2.5 text-[0.75rem] font-semibold tracking-[0.14em] uppercase">
             <span className="text-gold">
               Le magazine<span className="hidden sm:inline"> des gestionnaires</span>
             </span>
@@ -132,25 +135,21 @@ export default async function VieEtudiantePage() {
               </ul>
             </div>
 
-            {/* La photo de couverture, entamée par le trait diagonal de la charte */}
-            <figure className="relative lg:col-span-5 lg:-mr-[max(clamp(1.125rem,0.6rem+2.6vw,3rem),calc((100vw-82rem)/2+clamp(1.125rem,0.6rem+2.6vw,3rem)))]">
-              <div className="cover-photo relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:h-full lg:min-h-[30rem]">
-                <Image
-                  src={campusPhoto}
-                  alt="Le campus de l'ESP, ses galeries blanches et ses jardins."
-                  fill
-                  placeholder="blur"
-                  sizes="(min-width: 1024px) 42vw, 100vw"
-                  className="object-cover object-[45%_50%]"
-                />
-              </div>
-              <span aria-hidden="true" className="stroke-grow absolute -top-5 left-[14%] h-20 w-[3px] bg-gold" />
-              <span aria-hidden="true" className="stroke-grow absolute -top-3 left-[calc(14%+1.1rem)] h-12 w-px bg-gold/60 [animation-delay:120ms]" />
-              <figcaption className="mt-3 flex items-center gap-3 text-[0.7rem] font-medium tracking-[0.12em] text-on-navy-muted uppercase">
-                <span aria-hidden="true" className="h-px w-6 bg-gold" />
-                Campus de l&apos;ESP, Dakar
-              </figcaption>
-            </figure>
+            {/* Couverture typographique : la saison en grand, entamée par le trait diagonal de la charte */}
+            <div className="cover-type relative flex flex-col justify-end overflow-hidden border-t border-white/20 pt-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
+              <span aria-hidden="true" className="stroke-grow absolute top-0 right-6 hidden h-40 w-[3px] -skew-x-[22deg] bg-gold lg:block" />
+              <span aria-hidden="true" className="stroke-grow absolute top-6 right-12 hidden h-28 w-px -skew-x-[22deg] bg-gold/50 [animation-delay:120ms] lg:block" />
+              <p className="t-kicker relative text-gold">La saison</p>
+              <p aria-hidden="true" className="outline-numeral relative mt-4 text-[clamp(6rem,3rem+12vw,11.5rem)] [--numeral-stroke:color-mix(in_srgb,white_55%,transparent)]">
+                2027
+              </p>
+              {universeCount > 0 && (
+                <p className="relative mt-10 max-w-[30ch] font-serif text-[1.35rem] leading-snug text-white">
+                  {universeCount} univers, de {monthName(firstMonth)} à {monthName(lastMonth)}.
+                </p>
+              )}
+              <p className="relative mt-3 text-[0.875rem] text-on-navy-muted">Programme prévisionnel du BPG, mandat 2026-2027.</p>
+            </div>
           </div>
         </div>
 
@@ -271,86 +270,127 @@ export default async function VieEtudiantePage() {
         </section>
       )}
 
-      {/* À l'agenda --------------------------------------------------------- */}
-      <section aria-labelledby="agenda" className="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <Kicker>À l&apos;agenda</Kicker>
-          <h2 id="agenda" className="t-h2 mt-5">
-            Les prochains rendez-vous
-          </h2>
-          <div className="mt-6">
-            <TextLink href="/evenements">Tout l&apos;agenda</TextLink>
+      {upcoming.length === 0 && projects.length === 0 && albums.length === 0 ? (
+        /* Trois rubriques encore vides : un seul bloc, pas trois états vides à la suite. */
+        <section aria-labelledby="bientot" className="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 id="bientot" className="font-serif text-[clamp(1.9rem,1.4rem+1.8vw,2.6rem)] leading-tight text-navy">
+              Ce qui arrive <span className="italic">bientôt.</span>
+            </h2>
+            <p className="mt-4 max-w-[34ch] text-[0.9375rem] text-ink-muted">
+              Rien n&apos;est publié avant d&apos;être confirmé, réalisé ou autorisé. Ces rubriques se rempliront au fil
+              de la saison.
+            </p>
           </div>
-        </div>
-        <div className="lg:col-span-8">
-          {upcoming.length > 0 ? (
-            <div className="border-b border-line">
-              {upcoming.map((e) => (
-                <EventCard key={e.id} event={e} />
-              ))}
+          <div className="lg:col-span-8">
+            <ComingSoon
+              items={[
+                {
+                  label: "L'agenda",
+                  text: "Les rendez-vous du programme 2027, avec leur date, leur lieu et leurs modalités, dès leur confirmation.",
+                  href: "/evenements",
+                  linkLabel: "Agenda",
+                },
+                {
+                  label: "Les projets",
+                  text: "Les équipes du projet entrepreneuriat, prévu en février 2027, présentées avec leur accord.",
+                  href: "/projets",
+                  linkLabel: "Projets",
+                },
+                {
+                  label: "Les albums",
+                  text: "Les photos de chaque activité, publiées avec l'accord des personnes photographiées.",
+                  href: "/galerie",
+                  linkLabel: "Galerie",
+                },
+              ]}
+            />
+          </div>
+        </section>
+      ) : (
+        <>
+        {/* À l'agenda --------------------------------------------------------- */}
+        <section aria-labelledby="agenda" className="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <Kicker>À l&apos;agenda</Kicker>
+            <h2 id="agenda" className="t-h2 mt-5">
+              Les prochains rendez-vous
+            </h2>
+            <div className="mt-6">
+              <TextLink href="/evenements">Tout l&apos;agenda</TextLink>
             </div>
-          ) : (
-            <EmptyState title="Aucune date confirmée pour l'instant.">
-              Les rendez-vous du programme 2027 apparaîtront ici avec leur date, leur lieu et leurs modalités, dès que le
-              BPG les aura confirmés.
-            </EmptyState>
-          )}
-        </div>
-      </section>
+          </div>
+          <div className="lg:col-span-8">
+            {upcoming.length > 0 ? (
+              <div className="border-b border-line">
+                {upcoming.map((e) => (
+                  <EventCard key={e.id} event={e} />
+                ))}
+              </div>
+            ) : (
+              <EmptyState title="Aucune date confirmée pour l'instant.">
+                Les rendez-vous du programme 2027 apparaîtront ici avec leur date, leur lieu et leurs modalités, dès que le
+                BPG les aura confirmés.
+              </EmptyState>
+            )}
+          </div>
+        </section>
 
-      {/* Ils entreprennent + En images : deux colonnes de largeurs différentes */}
-      <section aria-label="Projets et photos" className="border-t border-line">
-        <div className="wrap grid gap-16 py-16 md:py-24 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <Kicker>Ils entreprennent</Kicker>
-            <h2 className="t-h2 mt-5">Projets étudiants</h2>
-            <div className="mt-8">
-              {projects.length > 0 ? (
-                <div className="grid gap-10 sm:grid-cols-2">
-                  {projects.slice(0, 2).map((p, i) => (
-                    <ProjectCard key={p.id} project={p} large={i === 0} />
-                  ))}
+        {/* Ils entreprennent + En images : deux colonnes de largeurs différentes */}
+        <section aria-label="Projets et photos" className="border-t border-line">
+          <div className="wrap grid gap-16 py-16 md:py-24 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <Kicker>Ils entreprennent</Kicker>
+              <h2 className="t-h2 mt-5">Projets étudiants</h2>
+              <div className="mt-8">
+                {projects.length > 0 ? (
+                  <div className="grid gap-10 sm:grid-cols-2">
+                    {projects.slice(0, 2).map((p, i) => (
+                      <ProjectCard key={p.id} project={p} large={i === 0} />
+                    ))}
+                  </div>
+                ) : (
+                  <EmptyState title="Aucun projet présenté pour le moment.">
+                    Le projet entrepreneuriat du BPG est prévu pour février 2027. Les équipes qui le souhaitent pourront
+                    présenter leur projet ici, avec leur accord.
+                  </EmptyState>
+                )}
+                <div className="mt-8">
+                  <TextLink href="/projets">Voir les projets</TextLink>
                 </div>
-              ) : (
-                <EmptyState title="Aucun projet présenté pour le moment.">
-                  Le projet entrepreneuriat du BPG est prévu pour février 2027. Les équipes qui le souhaitent pourront
-                  présenter leur projet ici, avec leur accord.
-                </EmptyState>
-              )}
+              </div>
+            </div>
+            <div className="lg:col-span-4 lg:col-start-9">
+              <Kicker>En images</Kicker>
+              <h2 className="t-h2 mt-5">Albums</h2>
               <div className="mt-8">
-                <TextLink href="/projets">Voir les projets</TextLink>
+                {albums.length > 0 ? (
+                  <ul className="space-y-8">
+                    {albums.slice(0, 2).map((a) => (
+                      <li key={a.id}>
+                        <Link href={`/galerie/${a.slug}`} className="group block">
+                          <Media media={a.cover} ratio="aspect-[4/3]" sizes="(min-width: 1024px) 30vw, 100vw" />
+                          <span className="mt-3 block font-serif text-[1.25rem] text-navy group-hover:underline">{a.title}</span>
+                          <span className="text-[0.8125rem] text-ink-muted">{formatDate(a.date)}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <EmptyState title="Pas encore d'album.">
+                    Les photos seront publiées après chaque événement, uniquement avec l&apos;accord des personnes
+                    photographiées.
+                  </EmptyState>
+                )}
+                <div className="mt-8">
+                  <TextLink href="/galerie">Ouvrir la galerie</TextLink>
+                </div>
               </div>
             </div>
           </div>
-          <div className="lg:col-span-4 lg:col-start-9">
-            <Kicker>En images</Kicker>
-            <h2 className="t-h2 mt-5">Albums</h2>
-            <div className="mt-8">
-              {albums.length > 0 ? (
-                <ul className="space-y-8">
-                  {albums.slice(0, 2).map((a) => (
-                    <li key={a.id}>
-                      <Link href={`/galerie/${a.slug}`} className="group block">
-                        <Media media={a.cover} ratio="aspect-[4/3]" sizes="(min-width: 1024px) 30vw, 100vw" />
-                        <span className="mt-3 block font-serif text-[1.25rem] text-navy group-hover:underline">{a.title}</span>
-                        <span className="text-[0.8125rem] text-ink-muted">{formatDate(a.date)}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <EmptyState title="Pas encore d'album.">
-                  Les photos seront publiées après chaque événement, uniquement avec l&apos;accord des personnes
-                  photographiées.
-                </EmptyState>
-              )}
-              <div className="mt-8">
-                <TextLink href="/galerie">Ouvrir la galerie</TextLink>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
+        </>
+      )}
     </>
   );
 }

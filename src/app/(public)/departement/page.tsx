@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
 import { getMilestones, getPrograms } from "@/lib/content/repository";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Kicker } from "@/components/ui/Kicker";
@@ -9,7 +8,7 @@ import { TextLink } from "@/components/ui/TextLink";
 import { SourceNote } from "@/components/ui/SourceNote";
 import { Curve } from "@/components/editorial/Curve";
 import { domains } from "@/content/taxonomy";
-import { domainIds } from "@/lib/content/schema";
+import type { DomainId } from "@/lib/content/schema";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -25,6 +24,16 @@ const values = [
   ["La professionnalisation", "Stages, ateliers CV, visites d'entreprise : le monde du travail entre tôt dans la formation."],
   ["La transmission", "Ce qu'une promotion apprend, la suivante en profite. C'est le sens même de Gestion 360."],
 ] as const;
+
+/** Un verbe par domaine, tiré de sa description : la phrase remplace une grille de cartes. */
+const metiers: [DomainId, string][] = [
+  ["comptabilite-audit", "tenir et vérifier les comptes"],
+  ["finance-banque", "financer et mesurer les risques"],
+  ["ressources-humaines", "recruter et accompagner les équipes"],
+  ["marketing-commerce", "vendre et faire grandir une offre"],
+  ["management", "diriger et décider"],
+  ["recherche", "étudier les organisations en profondeur"],
+];
 
 export default async function DepartementPage() {
   const [milestones, programs] = await Promise.all([getMilestones(), getPrograms()]);
@@ -72,7 +81,7 @@ export default async function DepartementPage() {
         <Curve variant="arc" className="sr-curve absolute inset-x-0 bottom-0 h-48 w-full opacity-60" />
         <span
           aria-hidden="true"
-          className="sr-drift outline-numeral absolute -right-[0.06em] top-10 hidden text-[clamp(10rem,6rem+14vw,22rem)] [--numeral-stroke:color-mix(in_srgb,var(--bpg-accent)_20%,transparent)] md:block"
+          className="sr-drift outline-numeral absolute right-[2%] top-10 hidden text-[clamp(10rem,6rem+14vw,22rem)] [--numeral-stroke:color-mix(in_srgb,var(--bpg-accent)_20%,transparent)] md:block"
         >
           2005
         </span>
@@ -140,22 +149,25 @@ export default async function DepartementPage() {
           <h2 id="univers" className="t-h2 mt-6 max-w-[20ch]">
             La gestion, ce sont plusieurs métiers.
           </h2>
-          <ul className="sr-stagger mt-12 grid gap-px bg-line-strong sm:grid-cols-2 lg:grid-cols-3">
-            {domainIds.map((id) => (
-              <li key={id} className="bg-mist">
+          <p className="mt-12 max-w-[34ch] font-serif text-[clamp(1.6rem,1.1rem+2.2vw,2.75rem)] leading-[1.3] text-navy">
+            Ici, on apprend à{" "}
+            {metiers.map(([id, verb], i) => (
+              <span key={id}>
                 <Link
                   href={`/formations?domaine=${id}`}
-                  className="row-sweep group flex h-full flex-col gap-3 overflow-hidden p-7 [--row-sweep-color:#ffffff]"
+                  className="italic underline decoration-gold decoration-2 underline-offset-[0.18em] transition-colors hover:text-gold"
+                  title={domains[id].label}
                 >
-                  <span className="flex items-start justify-between gap-4">
-                    <span className="row-shift font-serif text-[1.4rem] leading-snug text-navy">{domains[id].label}</span>
-                    <ArrowUpRight aria-hidden="true" className="mt-1 size-5 shrink-0 text-navy transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </span>
-                  <span className="text-[0.9375rem] text-ink-muted">{domains[id].text}</span>
+                  {verb}
                 </Link>
-              </li>
+                {i < metiers.length - 2 ? ", " : i === metiers.length - 2 ? " et à " : "."}
+              </span>
             ))}
-          </ul>
+          </p>
+          <p className="mt-8 max-w-[56ch] text-ink-muted">
+            Six domaines, une même base : comprendre comment une organisation vit, décide et rend des comptes. Chaque mot
+            ci-dessus ouvre les formations qui y mènent.
+          </p>
         </div>
       </section>
 

@@ -67,7 +67,7 @@ export function FormationComparison({ open, onClose, programs }: { open: boolean
             ))}
           </tbody>
         </table>
-        <p className="mt-6 text-[0.8125rem] text-ink-muted">
+        <p className="mt-6 text-[0.875rem] text-ink-muted">
           Ce comparateur ne classe pas les formations. Les cases « non documenté » attendent une source officielle.
         </p>
       </div>

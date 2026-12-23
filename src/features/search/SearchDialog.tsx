@@ -258,7 +258,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                     </li>
                   ))}
                 </ul>
-                <p className="mt-6 text-[0.8125rem] text-ink-muted">
+                <p className="mt-6 text-[0.875rem] text-ink-muted">
                   Accents, majuscules et points n&apos;ont pas d&apos;importance : « dsecg » trouve DSECG.
                 </p>
               </div>
@@ -351,5 +351,5 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
 }
 
 function Kbd({ children }: { children: ReactNode }) {
-  return <kbd className="inline-block min-w-5 border border-line-strong bg-white px-1 text-center font-sans text-[0.6875rem] leading-[1.15rem] text-navy">{children}</kbd>;
+  return <kbd className="inline-block min-w-5 border border-line-strong bg-white px-1 text-center font-sans text-[0.75rem] leading-[1.15rem] text-navy">{children}</kbd>;
 }

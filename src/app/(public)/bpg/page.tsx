@@ -6,6 +6,7 @@ import { Kicker } from "@/components/ui/Kicker";
 import { TextLink } from "@/components/ui/TextLink";
 import { ButtonLink } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { ComingSoon } from "@/components/editorial/ComingSoon";
 import { Diag } from "@/components/ui/Diag";
 import { AnnualRoadmap } from "@/components/editorial/AnnualRoadmap";
 import { Curve } from "@/components/editorial/Curve";
@@ -21,6 +22,18 @@ export const metadata: Metadata = pageMetadata({
   path: "/bpg",
 });
 
+/** Une phrase plutôt qu'un tableau de zéros : « 20 activités au programme, aucune encore confirmée. » */
+function roadmapSummary(counts: readonly (readonly [string, number])[]) {
+  const get = (id: string) => counts.find(([s]) => s === id)?.[1] ?? 0;
+  const total = counts.reduce((t, [, n]) => t + n, 0);
+  const done = get("realisee");
+  const confirmed = get("confirmee") + done;
+  const plural = (n: number, w: string) => `${n} ${w}${n > 1 ? "s" : ""}`;
+  if (confirmed === 0) return `${plural(total, "activité")} au programme, aucune encore confirmée.`;
+  if (done === 0) return `${plural(total, "activité")} au programme, dont ${confirmed} confirmée${confirmed > 1 ? "s" : ""}.`;
+  return `${plural(total, "activité")} au programme, dont ${done} réalisée${done > 1 ? "s" : ""}.`;
+}
+
 export default async function BpgPage() {
   const [mandate, mandates] = await Promise.all([getCurrentMandate(), getMandates()]);
   const previous = mandates.filter((m) => !m.current);
@@ -35,7 +48,7 @@ export default async function BpgPage() {
         {mandate && (
           <span
             aria-hidden="true"
-            className="outline-numeral absolute -bottom-[0.1em] right-[4%] hidden text-[clamp(8rem,4rem+12vw,17rem)] [--numeral-stroke:color-mix(in_srgb,var(--bpg-accent)_34%,transparent)] lg:block"
+            className="outline-numeral absolute bottom-10 right-[4%] leading-[0.8] hidden text-[clamp(8rem,4rem+12vw,17rem)] [--numeral-stroke:color-mix(in_srgb,var(--bpg-accent)_34%,transparent)] lg:block"
           >
             {mandate.startYear}
           </span>
@@ -88,53 +101,77 @@ export default async function BpgPage() {
         </div>
       </section>
 
-      {/* Ceux qui s'engagent + nos équipes */}
-      <section aria-label="L'équipe du mandat" className="border-y border-line bg-mist">
-        <div className="wrap grid gap-14 py-20 md:py-24 lg:grid-cols-2">
-          <div>
-            <Kicker>Ceux qui s&apos;engagent</Kicker>
-            <h2 className="t-h3 mt-5">Les membres du bureau</h2>
-            <div className="mt-8">
-              {members.length > 0 ? (
-                <ul className="grid gap-6 sm:grid-cols-2">
-                  {members.map((m) => (
-                    <li key={m.id}>
-                      {m.photo && <Media media={m.photo} ratio="aspect-square" sizes="25vw" className="mb-3" />}
-                      <p className="font-semibold text-navy">{m.name}</p>
-                      <p className="text-[0.875rem] text-ink-muted">{m.role}</p>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <EmptyState title="Présentation de l'équipe à venir.">
-                  Les noms, fonctions et photos des membres seront publiés une fois transmis par le BPG, avec
-                  l&apos;accord de chacun.
-                </EmptyState>
-              )}
+      {/* Ceux qui s'engagent + nos équipes : un seul encart tant que rien n'est publié */}
+      {members.length === 0 && (!mandate || mandate.commissions.length === 0) ? (
+        <section aria-labelledby="equipe" className="border-y border-line bg-mist">
+          <div className="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <Kicker>Ceux qui s&apos;engagent</Kicker>
+              <h2 id="equipe" className="t-h3 mt-5">
+                L&apos;équipe du mandat
+              </h2>
+              <p className="mt-4 max-w-[34ch] text-[0.9375rem] text-ink-muted">
+                Rien n&apos;est inventé : l&apos;équipe sera présentée telle que le bureau la transmettra.
+              </p>
+            </div>
+            <div className="lg:col-span-8">
+              <ComingSoon
+                items={[
+                  { label: "Les membres", text: "Noms, fonctions et photos, publiés avec l'accord de chacun." },
+                  { label: "Les commissions", text: "Leurs missions, présentées dès leur confirmation par le bureau." },
+                ]}
+              />
             </div>
           </div>
-          <div>
-            <Kicker>Nos équipes</Kicker>
-            <h2 className="t-h3 mt-5">Les commissions</h2>
-            <div className="mt-8">
-              {mandate && mandate.commissions.length > 0 ? (
-                <dl className="divide-y divide-line border-y border-line">
-                  {mandate.commissions.map((c) => (
-                    <div key={c.id} className="py-4">
-                      <dt className="font-semibold text-navy">{c.name}</dt>
-                      <dd className="mt-1 text-[0.9375rem] text-ink-muted">{c.mission}</dd>
-                    </div>
-                  ))}
-                </dl>
-              ) : (
-                <EmptyState title="Organisation en cours de documentation.">
-                  Les commissions du mandat et leurs missions seront présentées dès leur confirmation.
-                </EmptyState>
-              )}
+        </section>
+      ) : (
+        <section aria-label="L'équipe du mandat" className="border-y border-line bg-mist">
+          <div className="wrap grid gap-14 py-20 md:py-24 lg:grid-cols-2">
+            <div>
+              <Kicker>Ceux qui s&apos;engagent</Kicker>
+              <h2 className="t-h3 mt-5">Les membres du bureau</h2>
+              <div className="mt-8">
+                {members.length > 0 ? (
+                  <ul className="grid gap-6 sm:grid-cols-2">
+                    {members.map((m) => (
+                      <li key={m.id}>
+                        {m.photo && <Media media={m.photo} ratio="aspect-square" sizes="25vw" className="mb-3" />}
+                        <p className="font-semibold text-navy">{m.name}</p>
+                        <p className="text-[0.875rem] text-ink-muted">{m.role}</p>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <EmptyState title="Présentation de l'équipe à venir.">
+                    Les noms, fonctions et photos des membres seront publiés une fois transmis par le BPG, avec
+                    l&apos;accord de chacun.
+                  </EmptyState>
+                )}
+              </div>
+            </div>
+            <div>
+              <Kicker>Nos équipes</Kicker>
+              <h2 className="t-h3 mt-5">Les commissions</h2>
+              <div className="mt-8">
+                {mandate && mandate.commissions.length > 0 ? (
+                  <dl className="divide-y divide-line border-y border-line">
+                    {mandate.commissions.map((c) => (
+                      <div key={c.id} className="py-4">
+                        <dt className="font-semibold text-navy">{c.name}</dt>
+                        <dd className="mt-1 text-[0.9375rem] text-ink-muted">{c.mission}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : (
+                  <EmptyState title="Organisation en cours de documentation.">
+                    Les commissions du mandat et leurs missions seront présentées dès leur confirmation.
+                  </EmptyState>
+                )}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Nos ambitions : feuille de route vivante */}
       {mandate && mandate.roadmap.length > 0 && (
@@ -149,14 +186,19 @@ export default async function BpgPage() {
               </div>
               <div className="lg:col-span-4 lg:col-start-9">
                 {mandate.roadmapNote && <p className="text-ink-muted">{mandate.roadmapNote}</p>}
-                <dl className="mt-6 border-t-2 border-navy">
-                  {counts.map(([s, n]) => (
+                <p className="mt-6 border-t-2 border-navy pt-4 font-serif text-[1.35rem] leading-snug text-navy">
+                  {roadmapSummary(counts)}
+                </p>
+                {counts.filter(([, n]) => n > 0).length > 1 && (
+                <dl className="mt-3">
+                  {counts.filter(([, n]) => n > 0).map(([s, n]) => (
                     <div key={s} className="flex items-baseline justify-between border-b border-line py-2">
                       <dt className="text-[0.8125rem] text-ink-muted">{roadmapStatuses[s]}</dt>
                       <dd className="font-serif text-[1.25rem] leading-none text-navy">{n}</dd>
                     </div>
                   ))}
                 </dl>
+                )}
               </div>
             </div>
             <div className="mt-14">
@@ -226,7 +268,7 @@ export default async function BpgPage() {
                   <p className="mt-1 font-serif text-[1.35rem] italic text-white">
                     {mandate.endYear}–{mandate.endYear + 1} : le prochain bureau reprendra le flambeau.
                   </p>
-                  <p className="mt-1 text-[0.875rem] text-on-navy-muted">Gestion 360 est conçu pour lui être transmis.</p>
+                  <p className="mt-1 text-[0.9375rem] text-on-navy-muted">Gestion 360 est conçu pour lui être transmis.</p>
                 </li>
               )}
             </ol>

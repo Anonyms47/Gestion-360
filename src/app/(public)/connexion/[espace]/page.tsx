@@ -36,7 +36,7 @@ export default async function EspacePage({ params }: PageProps<"/connexion/[espa
   if (!s) notFound();
 
   return (
-    <div className="on-navy relative overflow-hidden bg-navy text-white">
+    <div data-navy-end className="on-navy relative overflow-hidden bg-navy text-white">
       <Curve className="absolute -right-32 -bottom-24 h-[30rem] w-[36rem] opacity-50" />
       <div className="wrap relative pt-8 pb-24">
         <Breadcrumb light items={[{ label: "Se connecter", href: "/connexion" }, { label: s.name }]} />

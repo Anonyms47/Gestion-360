@@ -14,10 +14,10 @@
 
   /* Dérivés fonctionnels (opacités de la charte, pas de nouvelle teinte) */
   --bpg-primary-80: color-mix(in srgb, var(--bpg-primary) 80%, white);
-  --bpg-text-muted: color-mix(in srgb, var(--bpg-text) 78%, white);
+  --bpg-text-muted: color-mix(in srgb, var(--bpg-text) 88%, white);
   --bpg-line: color-mix(in srgb, var(--bpg-primary) 16%, white);
   --bpg-line-strong: color-mix(in srgb, var(--bpg-primary) 34%, white);
-  --bpg-on-primary-muted: color-mix(in srgb, white 74%, var(--bpg-primary));
+  --bpg-on-primary-muted: color-mix(in srgb, white 80%, var(--bpg-primary));
 
   /* Couleurs fonctionnelles, utilisées avec parcimonie (messages d'état) */
   --state-error: #9b2c24;
@@ -357,12 +357,12 @@
   /* Filet or sous un mot : se déroule une fois, au chargement (décoratif). */
   .ink-underline {
     transform-origin: left center;
-    animation: unroll 900ms var(--ease-out) 350ms both;
+    animation: unroll 280ms var(--ease-out) 200ms both;
   }
 
   /* 2. La courbe se trace de gauche à droite, comme elle monte. */
   .curve-draw {
-    animation: curve-draw 1400ms cubic-bezier(0.6, 0.05, 0.2, 1) 150ms both;
+    animation: curve-draw 900ms cubic-bezier(0.6, 0.05, 0.2, 1) 100ms both;
   }
 
   /* Accueil : le trait or traverse la photo une fois ; la photo, toujours visible, se pose. */
@@ -374,7 +374,7 @@
   /* Traits diagonaux qui poussent depuis le bas (décoratifs). */
   .stroke-grow {
     transform-origin: bottom center;
-    animation: stroke-grow 1000ms var(--ease-out) both;
+    animation: stroke-grow 280ms var(--ease-out) both;
   }
 
   /* Chiffre ou année en filigrane : contour seul, jamais porteur d'information. */
@@ -734,7 +734,7 @@
    glisse un peu moins vite que la page. Sans préférence de mouvement : image fixe. */
 @media screen and (prefers-reduced-motion: no-preference) {
   .hero-photo {
-    animation: hero-settle 1400ms var(--ease-out) both;
+    animation: hero-settle 900ms var(--ease-out) both;
   }
   .hero-sweep {
     animation: hero-sweep 1100ms cubic-bezier(0.6, 0.05, 0.25, 1) 250ms both;
@@ -762,22 +762,11 @@
 }
 
 /* Vie étudiante — couverture et saison.
-   La photo de couverture est entamée à gauche par le trait diagonal de la charte (grand écran).
    Les filets pointillés du chemin de fer marquent les rubriques encore à écrire. */
-@media (min-width: 64rem) {
-  .cover-photo {
-    clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
-  }
-}
 .pitch-rule {
   background: repeating-linear-gradient(90deg, var(--bpg-line-strong) 0 6px, transparent 6px 12px);
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  @media (min-width: 64rem) {
-    .cover-photo {
-      animation: cover-cut 1100ms var(--ease-out) 120ms both;
-    }
-  }
   /* Au changement d'univers, les mois se recomposent en cascade (contenu toujours visible). */
   .season-month {
     animation: vt-rise 280ms var(--ease-out) both;
@@ -788,10 +777,6 @@
   .season-dot.bg-gold {
     scale: 1.3;
   }
-}
-@keyframes cover-cut {
-  from { clip-path: polygon(34% 0, 100% 0, 100% 100%, 16% 100%); }
-  to { clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%); }
 }
 
 /* Icône du menu : deux traits inégaux (le court est or). Au survol, le court
@@ -837,4 +822,14 @@ button:hover > .menu-glyph[data-open="false"] .menu-glyph-bar:last-child {
 @keyframes search-drop {
   from { transform: translateY(-1rem); opacity: 0; }
   to { transform: none; opacity: 1; }
+}
+
+/* Une page qui se termine sur un aplat bleu nuit ne se fond pas dans le pied de page :
+   un filet or marque la jonction, et la courbe du pied de page s'efface
+   (la page porte déjà la sienne). */
+body:has([data-navy-end]) .site-footer {
+  border-top: 2px solid var(--bpg-accent);
+}
+body:has([data-navy-end]) .footer-curve {
+  display: none;
 }

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState, useTransition, ViewTransition } from "react";
-import { ArrowUpRight, Columns2, RotateCcw, Search } from "lucide-react";
+import { ArrowUpRight, Columns2, RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import { emptyFilters, filterPrograms, hasActiveFilters, type ProgramCard, type ProgramFilters } from "./filter";
 import { FormationComparison } from "./FormationComparison";
 import { ambitions, domains, levels, modalities } from "@/content/taxonomy";
@@ -51,6 +51,9 @@ export function FormationExplorer({ programs }: { programs: ProgramCard[] }) {
   const [mode, setMode] = useState<Mode>(() => (searchParams.get("ambition") ? "ambition" : "formation"));
   const [compare, setCompare] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState(false);
+  // Sur téléphone, les listes déroulantes restent repliées : la recherche suffit au premier regard.
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const selectCount = (["domain", "level", "modality"] as const).filter((k) => filters[k]).length;
 
   const results = useMemo(() => filterPrograms(programs, filters), [programs, filters]);
   const groups = (
@@ -155,7 +158,7 @@ export function FormationExplorer({ programs }: { programs: ProgramCard[] }) {
         </fieldset>
       ) : (
         <div className="mt-8 grid gap-4 md:grid-cols-12">
-          <div className="md:col-span-12 lg:col-span-5">
+          <div className="md:col-span-12 lg:col-span-4">
             <label htmlFor="f-q" className="mb-2 block text-[0.8125rem] font-semibold text-navy">
               Nom ou sigle
             </label>
@@ -173,7 +176,19 @@ export function FormationExplorer({ programs }: { programs: ProgramCard[] }) {
                 className="h-12 w-full border border-line-strong bg-white pl-11 pr-4 text-[0.9375rem] placeholder:text-ink-muted/80 focus:border-navy"
               />
             </div>
+            <button
+              type="button"
+              aria-expanded={filtersOpen}
+              aria-controls="f-more"
+              onClick={() => setFiltersOpen((o) => !o)}
+              className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 border border-navy text-[0.9375rem] font-semibold text-navy md:hidden"
+            >
+              <SlidersHorizontal aria-hidden="true" className="size-4" />
+              {filtersOpen ? "Masquer les filtres" : "Filtrer"}
+              {selectCount > 0 && <span className="bg-navy px-1.5 text-[0.75rem] text-white tabular-nums">{selectCount}</span>}
+            </button>
           </div>
+          <div id="f-more" className={cn("contents", !filtersOpen && "max-md:hidden")}>
           {(
             [
               ["domain", "Domaine", domainIds, (id: string) => domains[id as keyof typeof domains].short],
@@ -201,7 +216,7 @@ export function FormationExplorer({ programs }: { programs: ProgramCard[] }) {
               </select>
             </div>
           ))}
-          <div className="flex items-end md:col-span-12 lg:col-span-1">
+          <div className="flex items-end md:col-span-12 lg:col-span-2">
             <button
               type="button"
               onClick={() => update({ ...emptyFilters })}
@@ -209,8 +224,10 @@ export function FormationExplorer({ programs }: { programs: ProgramCard[] }) {
               className="inline-flex h-12 w-full items-center justify-center gap-2 text-[0.875rem] font-semibold text-navy underline-offset-4 hover:underline disabled:cursor-not-allowed disabled:text-ink-muted/60 disabled:no-underline lg:w-auto"
             >
               <RotateCcw aria-hidden="true" className="size-4" />
-              <span className="lg:sr-only">Réinitialiser les filtres</span>
+              <span className="lg:hidden">Réinitialiser les filtres</span>
+              <span className="hidden lg:inline">Réinitialiser</span>
             </button>
+          </div>
           </div>
         </div>
       )}
@@ -254,7 +271,7 @@ export function FormationExplorer({ programs }: { programs: ProgramCard[] }) {
                   {g.title}
                 </h2>
                 <span className="text-[0.875rem] text-ink-muted tabular-nums">{g.items.length}</span>
-                <p className="w-full text-[0.875rem] text-ink-muted md:ml-auto md:w-auto">{g.note}</p>
+                <p className="w-full text-[0.9375rem] text-ink-muted md:ml-auto md:w-auto">{g.note}</p>
               </div>
               <ul>
                 {g.items.map((p, index) => {
@@ -287,7 +304,7 @@ export function FormationExplorer({ programs }: { programs: ProgramCard[] }) {
                             {p.name}
                           </Link>
                         </h3>
-                        <p className="mt-2 line-clamp-3 text-[0.9375rem] text-ink-muted">{p.summary}</p>
+                        <p className="mt-2 line-clamp-3 text-[0.9375rem] text-ink-muted">{p.excerpt ?? p.summary}</p>
                         {p.leadsTo.length > 0 && (
                           <p className="mt-3 text-[0.8125rem] text-navy">
                             <span className="text-ink-muted">Mène vers</span>{" "}
@@ -326,7 +343,7 @@ export function FormationExplorer({ programs }: { programs: ProgramCard[] }) {
                               type="checkbox"
                               checked={selected}
                               onChange={() => toggleCompare(p.slug)}
-                              className="size-4 accent-[#0B1F3B]"
+                              className="size-5 accent-[#0B1F3B]"
                             />
                             Comparer<span className="sr-only"> {p.acronym}</span>
                           </label>

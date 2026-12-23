@@ -75,6 +75,8 @@ export const programSchema = z.object({
   name: z.string().min(1),
   /** Présentation originale, rédigée à partir des sources. */
   summary: z.string().min(1),
+  /** Résumé court pour les listes : une ou deux phrases complètes, 160 caractères au plus. */
+  excerpt: z.string().max(160).optional(),
   level: levelId.optional(),
   levelLabel: z.string().optional(),
   duration: z.string().optional(),

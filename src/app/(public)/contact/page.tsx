@@ -23,7 +23,7 @@ export default async function ContactPage() {
     <div className="wrap pt-8 pb-24">
       <Breadcrumb items={[{ label: "Contact" }]} />
       <div className="mt-14 grid gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-5">
           <Kicker>Nous écrire</Kicker>
           <h1 className="t-h1 mt-7">Un mot pour le BPG&nbsp;?</h1>
           <p className="t-lead mt-6 max-w-[34ch]">

@@ -31,7 +31,7 @@ function Field({
         {label}
       </label>
       {hint && (
-        <p id={`${id}-hint`} className="mt-1 text-[0.8125rem] text-ink-muted">
+        <p id={`${id}-hint`} className="mt-1 text-[0.875rem] text-ink-muted">
           {hint}
         </p>
       )}
@@ -218,7 +218,7 @@ export function ContactForm({ configured }: { configured: boolean }) {
             required
             aria-invalid={!!errors.consent}
             aria-describedby={errors.consent ? "consent-error" : undefined}
-            className="mt-1 size-5 shrink-0 accent-[#0B1F3B]"
+            className="mt-0.5 size-6 shrink-0 accent-[#0B1F3B]"
           />
           <span>
             J&apos;accepte que le BPG utilise mon nom et mon e-mail uniquement pour répondre à ce message.{" "}
@@ -235,11 +235,11 @@ export function ContactForm({ configured }: { configured: boolean }) {
       </div>
 
       <div className="flex flex-wrap items-center gap-5 border-t border-line pt-7">
-        <Button type="submit" disabled={pending} arrow>
+        <Button type="submit" disabled={pending} variant={configured ? "primary" : "outline"} arrow>
           {pending ? "Envoi…" : "Envoyer"}
         </Button>
         {!configured && (
-          <p id="contact-off" className="max-w-[42ch] text-[0.8125rem] text-ink-muted">
+          <p id="contact-off" className="max-w-[42ch] text-[0.875rem] text-ink-muted">
             Réception pas encore activée : le formulaire vérifie ton message mais ne peut pas encore le transmettre.
           </p>
         )}

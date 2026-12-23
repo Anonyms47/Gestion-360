@@ -45,7 +45,7 @@ export default async function RegistrePage() {
                 département, d&apos;hier et d&apos;aujourd&apos;hui. Comme en comptabilité, nous avons fait le rapprochement : chaque ligne
                 est confrontée à ce que nous pouvons vérifier.
               </p>
-              <p className="mt-4 text-[0.875rem] text-ink-muted">
+              <p className="mt-4 text-[0.9375rem] text-ink-muted">
                 Une fiche, même officielle, ne prouve pas qu&apos;une formation ouvre cette année. Dernier rapprochement le{" "}
                 {formatDate(CATALOGUE_CHECKED)}.
               </p>
@@ -65,7 +65,7 @@ export default async function RegistrePage() {
               <div key={id} className="sr-rise border-t border-white/25 pt-4">
                 <dt className="text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-on-navy-muted">{catalogueStandings[id].short}</dt>
                 <dd className="mt-3 font-serif text-[clamp(2.5rem,1.5rem+3vw,4rem)] leading-none tabular-nums">{count(id)}</dd>
-                <dd className="mt-3 text-[0.875rem] leading-relaxed text-on-navy-muted">{catalogueStandings[id].text}</dd>
+                <dd className="mt-3 text-[0.9375rem] leading-relaxed text-on-navy-muted">{catalogueStandings[id].text}</dd>
               </div>
             ))}
             <div className="col-span-2 border-t-2 border-gold pt-4 md:col-span-1">
@@ -73,7 +73,7 @@ export default async function RegistrePage() {
               <dd className="mt-3 font-serif text-[clamp(2.5rem,1.5rem+3vw,4rem)] leading-none tabular-nums">
                 <span className="ledger-total border-gold">{entries.length}</span>
               </dd>
-              <dd className="mt-4 text-[0.875rem] leading-relaxed text-on-navy-muted">
+              <dd className="mt-4 text-[0.9375rem] leading-relaxed text-on-navy-muted">
                 {linked.length} entrées renvoient à {linkedPrograms} fiches du guide.
               </dd>
             </div>

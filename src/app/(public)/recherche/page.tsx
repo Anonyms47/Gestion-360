@@ -47,7 +47,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/recherche
               <Search className="size-6" aria-hidden="true" />
             </button>
           </div>
-          <p className="mt-3 text-[0.8125rem] text-ink-muted">
+          <p className="mt-3 text-[0.875rem] text-ink-muted">
             Les accents et majuscules n&apos;ont pas d&apos;importance&nbsp;: «&nbsp;dsecg&nbsp;», «&nbsp;D.S.E.C.G&nbsp;» et «&nbsp;DSECG&nbsp;» donnent le même
             résultat.
           </p>

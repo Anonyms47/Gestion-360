@@ -37,6 +37,22 @@ test("formations : recherche, filtres, réinitialisation, état vide", async ({ 
   await expect(search).toHaveValue("");
 });
 
+test("formations : filtres repliés sur téléphone", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Repli propre au téléphone");
+  await page.goto("/formations");
+  const domain = page.getByLabel("Domaine");
+  await expect(page.getByLabel("Nom ou sigle")).toBeVisible();
+  await expect(domain).toBeHidden();
+  const toggle = page.locator('button[aria-controls="f-more"]');
+  await expect(toggle).toHaveAccessibleName(/^Filtrer/);
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await domain.selectOption({ index: 1 });
+  await page.getByRole("button", { name: /Masquer les filtres/ }).click();
+  await expect(domain).toBeHidden();
+  await expect(page.getByRole("button", { name: /^Filtrer.*1/ })).toBeVisible();
+});
+
 test("formations : comparer deux formations", async ({ page }) => {
   await page.goto("/formations");
   const boxes = page.getByRole("checkbox", { name: /^Comparer/ });
@@ -210,9 +226,17 @@ test("formations : escalier des niveaux, parcours et fiche suivante", async ({ p
   const stairs = page.locator(".stairs");
   await expect(stairs.getByText("Bac+5")).toBeVisible();
   const dgc = stairs.getByRole("link", { name: /^DGC/ });
-  if (isMobile) await dgc.focus();
-  else await dgc.hover();
-  await expect(page.getByText("DGC mène vers DSGC et Master CCA.")).toBeVisible();
+  if (isMobile) {
+    // Tactile : le premier toucher allume la formation sans quitter la page.
+    await expect(page.getByText("Touche une formation pour voir où elle mène.")).toBeVisible();
+    await dgc.tap();
+    await expect(page.getByText("DGC mène vers DSGC et Master CCA.")).toBeVisible();
+    await expect(page).toHaveURL(/\/formations$/);
+    await expect(page.getByRole("link", { name: /Ouvrir la fiche DGC/ })).toBeVisible();
+  } else {
+    await dgc.hover();
+    await expect(page.getByText("DGC mène vers DSGC et Master CCA.")).toBeVisible();
+  }
   await expect(page.getByRole("heading", { name: "Avec des classes cette année" })).toBeVisible();
 
   await page.goto("/formations/dgc");

@@ -75,6 +75,7 @@ export const programsData = [
     updatedAt: CHECKED,
     acronym: "DUT",
     name: "Diplôme Universitaire de Technologie",
+    excerpt: "Le premier cycle technologique du département, avec deux options : Finance-Comptabilité ou Techniques de commercialisation.",
     summary:
       "Le premier cycle technologique du département. Deux options y coexistent : Finance-Comptabilité, pour celles et ceux qui veulent lire et tenir les comptes d'une organisation, et Techniques de commercialisation, pour celles et ceux qui préfèrent le terrain, les clients et la vente.",
     levelLabel: "Diplôme de technicien supérieur",
@@ -98,6 +99,7 @@ export const programsData = [
     updatedAt: CHECKED,
     acronym: "DESCAF",
     name: "Diplôme d'Études Supérieures en Commerce, Administration et Finance",
+    excerpt: "Une formation généraliste en sciences de gestion, héritière du DESCAE, qui ouvre vers la finance, le marketing, les RH ou le management.",
     summary:
       "Une formation généraliste en sciences de gestion, héritière de l'ancien DESCAE et réorganisée avec le passage au système LMD. Elle forme des profils polyvalents qui peuvent ensuite s'orienter vers la finance, le marketing, les ressources humaines ou le management.",
     level: "bac-5",
@@ -129,6 +131,7 @@ export const programsData = [
     updatedAt: CHECKED,
     acronym: "DSECG",
     name: "Diplôme Supérieur d'Études Comptables et de Gestion",
+    excerpt: "Trois ans pour devenir opérationnel en comptabilité et en finance, et préparer la voie de l'expertise comptable.",
     summary:
       "Un cursus de trois ans pour devenir opérationnel dans les métiers de la comptabilité et de la finance. Le DSECG prépare aussi la suite : les examens qui mènent à l'expertise comptable.",
     level: "bac-3",
@@ -164,6 +167,7 @@ export const programsData = [
     updatedAt: CHECKED,
     acronym: "GRH",
     name: "Licence en Gestion des Ressources Humaines",
+    excerpt: "Une licence pour recruter, former et accompagner les équipes, et faire vivre les règles qui encadrent l'emploi.",
     summary:
       "Une licence pour celles et ceux que l'organisation du travail intéresse autant que les chiffres : recruter, former, accompagner les équipes et faire vivre les règles qui encadrent l'emploi.",
     level: "bac-3",
@@ -185,6 +189,7 @@ export const programsData = [
     updatedAt: CHECKED,
     acronym: "BFA",
     name: "Licence en Banque – Assurance – Finance",
+    excerpt: "La licence du département tournée vers la banque, l'assurance et la finance. Programme détaillé à documenter.",
     summary:
       "La licence du département tournée vers les métiers de la banque, de l'assurance et de la finance. Sa fiche détaillée reste à documenter : nous publierons le programme dès qu'une source officielle à jour sera disponible.",
     level: "bac-3",
@@ -205,6 +210,7 @@ export const programsData = [
     updatedAt: CHECKED,
     acronym: "LTCF",
     name: "Licence en Sciences et Techniques Comptables et Financières",
+    excerpt: "Une licence en comptabilité et finance, proposée depuis 2007-2008 en collaboration avec l'INTEC de Paris.",
     summary:
       "Une licence pour devenir opérationnel en comptabilité et en finance, tout en gardant les méthodes qui permettent de poursuivre ses études. Le département la propose depuis 2007-2008, en collaboration avec l'INTEC de Paris.",
     level: "bac-3",
@@ -244,6 +250,7 @@ export const programsData = [
     updatedAt: CHECKED,
     acronym: "Master GRH",
     name: "Master en Sciences et Techniques de Gestion, spécialité Gestion des Ressources Humaines",
+    excerpt: "Un master professionnalisant pour viser des postes de responsabilité, puis de direction, dans la fonction RH.",
     summary:
       "Un master professionnalisant pour viser des postes de responsabilité, puis de direction, dans la fonction RH. Enseigné au département depuis l'année universitaire 2003-2004.",
     level: "bac-5",
@@ -290,6 +297,7 @@ export const programsData = [
     updatedAt: CHECKED,
     acronym: "GDO",
     name: "Master 2 Recherche, option Gestion et Dynamique des Organisations",
+    excerpt: "Une année de master orientée recherche, vers l'enseignement et la recherche, ou le conseil et le management.",
     summary:
       "Une année de master orientée recherche, pour celles et ceux qui veulent comprendre les organisations en profondeur. Elle ouvre deux chemins : l'enseignement et la recherche, ou le conseil et le management en entreprise.",
     level: "bac-5",
@@ -327,6 +335,7 @@ export const programsData = [
     updatedAt: CHECKED,
     acronym: "Licence CCA",
     name: "Licence Comptabilité Contrôle Audit",
+    excerpt: "Une année de licence en cours du soir, après un Bac+2, sur le programme du DCG : comptabilité, finance, contrôle, audit.",
     summary:
       "Une année de licence, en cours du soir, pour consolider une base solide en comptabilité, finance, contrôle de gestion et audit après un Bac+2. Son contenu suit le programme du DCG.",
     level: "bac-3",
@@ -355,6 +364,7 @@ export const programsData = [
     updatedAt: CHECKED,
     acronym: "Master CCA",
     name: "Master Comptabilité Contrôle Audit",
+    excerpt: "Un master en comptabilité et audit, en cours du soir ou en ligne, qui ouvre des dispenses vers l'expertise comptable.",
     summary:
       "Un master pour la comptabilité et l'audit, porté à la fois par des universitaires et des professionnels. Il se suit en cours du soir ou en ligne, avec des regroupements le samedi, et ouvre des dispenses dans le cursus de l'expertise comptable français.",
     level: "bac-5",
@@ -392,6 +402,7 @@ export const programsData = [
     updatedAt: CHECKED,
     acronym: "DECOGEF",
     name: "Diplôme d'Études de Comptabilité et de Gestion Financière",
+    excerpt: "La première étape du cursus d'expertise comptable de l'UEMOA : trois années pour produire une information financière fiable.",
     summary:
       "La première étape du cursus d'expertise comptable de l'espace UEMOA. Trois années pour apprendre à produire une information financière fiable, du droit des entreprises à l'audit.",
     level: "bac-3",
@@ -439,6 +450,7 @@ export const programsData = [
     updatedAt: CHECKED,
     acronym: "DESCOGEF",
     name: "Diplôme d'Études Supérieures de Comptabilité et de Gestion Financière",
+    excerpt: "La suite du DECOGEF, en cours du soir : deux années de niveau master avant le stage d'expertise comptable de l'UEMOA.",
     summary:
       "La suite du DECOGEF, en cours du soir. Deux années de niveau master qui permettent ensuite de s'inscrire au stage d'expertise comptable menant au DECOFI, le diplôme d'expert-comptable de l'UEMOA.",
     level: "bac-5",
@@ -479,6 +491,7 @@ export const programsData = [
     updatedAt: CHECKED,
     acronym: "DST CGO",
     name: "Diplôme Supérieur de Technologie, spécialité Comptabilité et Gestion des Organisations",
+    excerpt: "Un Bac+2 de l'ESP, en cours du jour, pour préparer en parallèle le DGC, entre référentiels comptables français et UEMOA.",
     summary:
       "Un Bac+2 délivré par l'ESP, en cours du jour, pensé pour les étudiants qui préparent en parallèle le DGC. On y apprend à travailler aussi bien avec le référentiel comptable français qu'avec celui de l'UEMOA.",
     level: "bac-2",
@@ -520,6 +533,7 @@ export const programsData = [
     updatedAt: CHECKED,
     acronym: "DGC",
     name: "Diplôme de Gestion et de Comptabilité",
+    excerpt: "Un Bac+3 de l'INTEC, première marche du cursus français de l'expertise comptable, en cours du jour ou en ligne.",
     summary:
       "Un Bac+3 délivré par l'INTEC, première marche du cursus français de l'expertise comptable. À l'ESP, il se prépare en cours du jour au Centre de Formation à l'Expertise Comptable, ou en ligne.",
     level: "bac-3",
@@ -566,6 +580,7 @@ export const programsData = [
     updatedAt: CHECKED,
     acronym: "DSGC",
     name: "Diplôme Supérieur de Gestion et de Comptabilité",
+    excerpt: "Le Bac+5 du cursus français de l'expertise comptable, en sept unités, vers l'encadrement de la fonction financière.",
     summary:
       "Le niveau Bac+5 du cursus français de l'expertise comptable, organisé en sept unités d'enseignement que l'on choisit selon sa progression. Il prépare aux postes d'encadrement de la fonction financière.",
     level: "bac-5",

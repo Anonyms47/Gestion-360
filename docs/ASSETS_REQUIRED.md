@@ -24,3 +24,12 @@ en attendant. Chaque image de personne nécessite l'accord écrit de la personne
 | 17 | Portraits étudiants / Alumni | Texte + portrait | 1200 × 1500 px | Accueil « visage », Alumni | P2 | Aucun | Chaque personne, par écrit |
 | 18 | Archives des mandats précédents | Texte | — | BPG → « Notre héritage » | P3 | Aucune | Anciens bureaux |
 | 19 | Confirmation des formations ouvertes en 2026-2027 et des infos manquantes | Texte | — | Formations | P1 | Partielle (voir CONTENT_INVENTORY) | Département / BPG |
+| 20 | Logo BPG, **variante compacte officielle** (sigle et traits diagonaux, sans la signature « L'innovation dans la continuité »), en noir et en blanc | SVG | vectoriel | En-tête du site, icône d'onglet, petites tailles (< 64 px de haut) | P1 | **À demander au BPG** : dans l'en-tête, la signature ne mesure que 6 px et n'est pas lisible ; nous n'avons pas le droit de la retirer nous-mêmes | Bureau (titulaire du logo) |
+
+## Message à transmettre au BPG pour la variante compacte du logo
+
+> Bonjour, pour le site Gestion 360, le logo du BPG s'affiche dans l'en-tête à environ 56 px de haut. À cette taille,
+> la signature « L'innovation dans la continuité » ne fait que 6 px et devient illisible. Pourriez-vous nous fournir
+> une variante compacte officielle du logo (le sigle BPG et ses traits diagonaux, sans la signature), en noir et en blanc,
+> au format SVG ? Elle servirait uniquement aux petites tailles (en-tête, icône d'onglet) ; le logo complet resterait
+> utilisé partout ailleurs. Nous ne modifierons pas le logo nous-mêmes. Merci !

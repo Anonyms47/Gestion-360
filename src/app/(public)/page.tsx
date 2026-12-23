@@ -22,9 +22,9 @@ import {
   getProjects,
 } from "@/lib/content/repository";
 import { domains, universes } from "@/content/taxonomy";
-import { domainIds, type UniverseId } from "@/lib/content/schema";
+import { domainIds } from "@/lib/content/schema";
 import { groupByUniverse, upcomingMonth } from "@/features/bpg/roadmap";
-import { capitalize, formatDate, formatMonth } from "@/lib/format";
+import { capitalize, formatDate, formatMonth, monthName } from "@/lib/format";
 import { spaces } from "@/lib/navigation";
 import { JsonLd } from "@/lib/seo/JsonLd";
 import { SITE_URL } from "@/lib/seo/metadata";
@@ -43,6 +43,15 @@ export default async function HomePage() {
   const roadmap = mandate?.roadmap ?? [];
   const next = upcomingMonth(roadmap);
   const byUniverse = groupByUniverse(roadmap);
+  const universeIndex = [...byUniverse.entries()]
+    .map(([id, items]) => {
+      const months = [...new Set(items.map((a) => a.month))].sort();
+      const first = monthName(months[0]);
+      const last = monthName(months[months.length - 1]);
+      const span = months.length === 1 ? `En ${first}` : `${/^[aeiouy]/i.test(first) ? "D'" : "De "}${first} à ${last}`;
+      return { id, count: items.length, span };
+    })
+    .sort((x, y) => y.count - x.count);
   const leadArticle = articles[0];
   const nextEvent = events.find((e) => e.eventStatus !== "termine" && e.eventStatus !== "annule");
   const featuredPortrait = portraits[0];
@@ -91,9 +100,11 @@ export default async function HomePage() {
       {/* 1 — HERO ------------------------------------------------------- */}
       <section aria-labelledby="hero-title" className="relative overflow-hidden">
         <div className="wrap grid gap-0 lg:grid-cols-12">
-          <div className="relative z-10 pt-12 pb-12 sm:pt-16 lg:col-span-7 lg:pt-24 lg:pb-24 lg:pr-24">
-            <Kicker>Gestion 360 · Département Gestion de l&apos;ESP</Kicker>
-            <h1 id="hero-title" className="t-display mt-7 text-navy">
+          <div className="relative z-10 pt-8 pb-8 sm:pt-16 sm:pb-12 lg:col-span-7 lg:pt-24 lg:pb-24 lg:pr-24">
+            <Kicker>
+              <span className="hidden sm:inline">Gestion 360 · </span>Département Gestion de l&apos;ESP
+            </Kicker>
+            <h1 id="hero-title" className="t-display mt-5 text-navy sm:mt-7">
               On n&apos;apprend pas seulement la gestion.
               <span className="mt-2 block italic text-navy">
                 On apprend à construire{" "}
@@ -103,11 +114,11 @@ export default async function HomePage() {
                 </span>
               </span>
             </h1>
-            <p className="t-lead mt-8 max-w-[40ch] text-ink">
+            <p className="t-lead mt-5 max-w-[40ch] text-ink sm:mt-8">
               Découvre les formations, les étudiants, les projets et les générations qui font vivre la communauté des
               gestionnaires de l&apos;ESP.
             </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-col gap-3 sm:mt-10 sm:flex-row">
               <ButtonLink href="/formations">Découvrir les formations</ButtonLink>
               <ButtonLink href="/connexion" variant="outline">
                 Accéder à mon espace
@@ -137,7 +148,7 @@ export default async function HomePage() {
               <span aria-hidden="true" className="hero-sweep pointer-events-none absolute inset-y-[-10%] left-0 w-[14%] bg-gold/85" />
               <Curve variant="frame" className="absolute -bottom-px left-0 h-[44%] w-[76%]" />
             </div>
-            <figcaption className="relative flex items-center gap-3 px-[clamp(1.125rem,0.6rem+2.6vw,3rem)] pt-4 text-[0.7rem] font-medium tracking-[0.12em] text-on-navy-muted uppercase lg:pl-10 lg:pr-0">
+            <figcaption className="relative flex items-center gap-3 px-[clamp(1.125rem,0.6rem+2.6vw,3rem)] pt-4 text-[0.75rem] font-medium tracking-[0.12em] text-on-navy-muted uppercase lg:pl-10 lg:pr-0">
               <span aria-hidden="true" className="h-px w-6 bg-gold" />
               Campus de l&apos;ESP, Dakar
             </figcaption>
@@ -319,46 +330,37 @@ export default async function HomePage() {
             </h2>
           </div>
           <p className="max-w-[44ch] text-ink-muted lg:col-span-4 lg:col-start-9">
-            Ateliers, tournois, concours, projets d&apos;entreprise : voici, par univers, ce que le BPG prévoit pour 2027.
+            Ateliers, tournois, concours, projets d&apos;entreprise : six univers rythment la saison 2027 du BPG. Le détail,
+            mois par mois, se trouve dans la vie étudiante.
           </p>
         </div>
 
-        <div className="sr-stagger mt-14 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-12">
-          {(["entrepreneuriat", "insertion", "competitions", "evenements", "bien-etre", "formation"] as UniverseId[]).map((u, i) => {
-            const items = byUniverse.get(u) ?? [];
-            if (items.length === 0) return null;
-            const wide = i === 0;
-            return (
-              <article
-                key={u}
-                className={
-                  wide
-                    ? "on-navy relative overflow-hidden bg-navy p-8 text-white md:col-span-2 lg:col-span-7 lg:row-span-2 lg:p-12"
-                    : "border-t-2 border-navy pt-6 lg:col-span-5 lg:[&:nth-child(n+4)]:col-span-4"
-                }
+        <ol className="mt-14 border-t-2 border-navy" aria-label="Les univers de la saison 2027">
+          {universeIndex.map(({ id, count, span }, i) => (
+            <li key={id}>
+              <Link
+                href="/vie-etudiante#saison"
+                className="row-sweep group/u relative grid grid-cols-[2.25rem_1fr] items-baseline gap-x-4 gap-y-1 border-b border-line py-5 [--row-sweep-color:var(--bpg-background)] sm:grid-cols-[3rem_1fr_10rem_9rem] md:py-6"
               >
-                {wide && <Curve variant="arc" className="sr-curve absolute -bottom-10 left-0 h-40 w-full opacity-70" />}
-                <div className="relative flex items-center gap-3">
-                  <UniverseIcon id={u} className={wide ? "size-7 text-gold" : "size-6 text-navy"} />
-                  <h3 className={wide ? "t-h2 text-white" : "t-h3"}>{universes[u]}</h3>
-                </div>
-                <ul className={wide ? "relative mt-8 space-y-4" : "mt-5 space-y-2.5"}>
-                  {items.map((a) => (
-                    <li key={a.id} className="flex items-baseline justify-between gap-4">
-                      <span className={wide ? "font-serif text-[1.3rem] leading-snug sm:text-[1.5rem]" : "font-medium"}>{a.title}</span>
-                      <span className={wide ? "shrink-0 text-[0.8125rem] text-gold" : "shrink-0 text-[0.8125rem] text-ink-muted"}>
-                        {formatMonth(a.month)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            );
-          })}
-        </div>
+                <span className="relative text-[0.8125rem] font-semibold tabular-nums text-ink-muted">{String(i + 1).padStart(2, "0")}</span>
+                <span className="relative flex items-center gap-3">
+                  <UniverseIcon id={id} className="size-5 shrink-0 text-navy transition-colors duration-200 group-hover/u:text-gold sm:size-6" />
+                  <span className="font-serif text-[1.5rem] leading-tight text-navy sm:text-[2rem] lg:text-[2.5rem]">{universes[id]}</span>
+                </span>
+                <span className="relative col-start-2 text-[0.9375rem] text-ink-muted sm:col-start-auto">
+                  {span}
+                  <span className="sm:hidden"> · {count} rendez-vous</span>
+                </span>
+                <span className="relative hidden whitespace-nowrap text-right text-[0.9375rem] font-semibold text-navy sm:block">
+                  {count} rendez-vous
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
         <div className="mt-12 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[0.875rem] text-ink-muted">
-            <Diag className="mr-2" /> Mois indicatifs : chaque date sera confirmée sur la page Événements.
+          <p className="text-[0.9375rem] text-ink-muted">
+            <Diag className="mr-2" /> Programme prévisionnel : chaque date sera confirmée sur la page Événements.
           </p>
           <TextLink href="/vie-etudiante">Entrer dans la vie étudiante</TextLink>
         </div>
@@ -439,18 +441,16 @@ export default async function HomePage() {
           <p className="font-serif text-[2.25rem] italic leading-tight text-navy sm:text-[2.75rem]">
             « {mandate?.theme ?? "L'innovation dans la continuité."} »
           </p>
-          <dl className="sr-stagger mt-10 grid gap-px bg-line sm:grid-cols-2">
+          <dl className="sr-stagger mt-10 border-t border-navy">
             {[
               ["Accompagner", "Ateliers CV, photos professionnelles, visites d'entreprise, conférences."],
               ["Entreprendre", "Un projet entrepreneuriat lancé en février, accompagné jusqu'à la foire de mai."],
               ["Rassembler", "Tournois, Picnic Day, Ndogou gestionnaire, Semaine des gestionnaires."],
               ["Transmettre", "Gestion 360 : un outil que les prochains bureaux pourront reprendre."],
             ].map(([t, d]) => (
-              <div key={t} className="bg-white p-6">
-                <dt className="flex items-center gap-2 font-semibold text-navy">
-                  <Diag /> {t}
-                </dt>
-                <dd className="mt-2 text-[0.9375rem] text-ink-muted">{d}</dd>
+              <div key={t} className="grid gap-1 border-b border-line py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                <dt className="font-serif text-[1.5rem] italic leading-tight text-navy">{t}</dt>
+                <dd className="text-[0.9375rem] text-ink-muted sm:pt-1.5">{d}</dd>
               </div>
             ))}
           </dl>
@@ -460,34 +460,24 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 9 — UNE PORTE, TROIS UNIVERS ---------------------------------- */}
+      {/* 9 — UNE PORTE, TROIS UNIVERS : une bande compacte, /connexion détaille */}
       <section id="ton-espace" aria-labelledby="porte-title" className="border-t border-line bg-mist">
-        <div className="wrap py-20 md:py-24">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <Kicker>Une porte, trois univers</Kicker>
-              <h2 id="porte-title" className="t-h2 mt-5">
-                Bientôt, ton espace à toi.
-              </h2>
-            </div>
-            <p className="max-w-[40ch] text-[0.9375rem] text-ink-muted">
-              Les espaces membres sont en préparation. Aucun compte n&apos;est encore ouvert : on te préviendra ici.
-            </p>
+        <div className="wrap grid gap-8 py-14 md:py-16 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-4">
+            <h2 id="porte-title" className="font-serif text-[1.75rem] leading-tight text-navy md:text-[2rem]">
+              Bientôt, ton espace à toi.
+            </h2>
+            <p className="mt-2 text-[0.9375rem] text-ink-muted">Trois espaces membres, en préparation. Aucun compte n&apos;est encore ouvert.</p>
           </div>
-          <ul className="mt-12 grid md:grid-cols-3">
-            {spaces.map((s, i) => (
-              <li key={s.id} className={i > 0 ? "border-t border-line-strong md:border-t-0 md:border-l" : ""}>
-                <Link href={s.href} className="door group flex h-full flex-col gap-4 px-5 py-8 md:px-8">
-                  <span className="flex items-center justify-between">
-                    <span className="door-text t-kicker text-ink-muted">{String(i + 1).padStart(2, "0")} · Espace</span>
-                    <Tag className="door-tag">En préparation</Tag>
+          <ul className="grid border-t border-line-strong sm:grid-cols-3 sm:border-t-0 lg:col-span-8">
+            {spaces.map((s) => (
+              <li key={s.id} className="border-b border-line-strong sm:border-b-0 sm:border-l">
+                <Link href={s.href} className="door group flex h-full items-center justify-between gap-4 px-5 py-5 md:px-7">
+                  <span>
+                    <span className="door-title block font-serif text-[1.6rem] leading-none text-navy">{s.short}</span>
+                    <span className="door-text mt-1.5 block text-[0.875rem] text-ink-muted">{s.tagline}</span>
                   </span>
-                  <span className="door-title font-serif text-[2.25rem] leading-none text-navy">{s.short}</span>
-                  <span className="door-text font-serif text-[1.2rem] italic text-navy">{s.tagline}</span>
-                  <span className="door-text mt-auto inline-flex items-center gap-2 pt-4 text-[0.9375rem] font-semibold text-navy">
-                    <span className="link-underline">En savoir plus</span>
-                    <ArrowUpRight aria-hidden="true" className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </span>
+                  <ArrowUpRight aria-hidden="true" className="door-title size-5 shrink-0 text-navy transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </Link>
               </li>
             ))}
