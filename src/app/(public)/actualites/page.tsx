@@ -4,6 +4,7 @@ import { getArticles } from "@/lib/content/repository";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Kicker } from "@/components/ui/Kicker";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { RubricWaiting } from "@/components/editorial/RubricWaiting";
 import { TextLink } from "@/components/ui/TextLink";
 import { ArticleCard } from "@/components/editorial/ArticleCard";
 import { articleCategories } from "@/content/taxonomy";
@@ -62,15 +63,33 @@ export default async function ActualitesPage({ searchParams }: PageProps<"/actua
 
       <section aria-label="Articles" className="wrap pb-24">
         {articles.length === 0 ? (
-          <div className="max-w-2xl py-8">
-            <EmptyState title={active ? "Aucun article dans cette catégorie." : "Aucun article publié pour l'instant."}>
-              Les articles de Gestion 360 sont rédigés par des étudiants et relus par le BPG avant publication. Les
-              premiers arrivent bientôt.
-            </EmptyState>
-            <div className="mt-6 pl-6">
-              <TextLink href="/contact">Proposer un sujet</TextLink>
+          active ? (
+            <div className="max-w-2xl py-8">
+              <EmptyState title="Aucun article dans cette catégorie.">
+                Les autres catégories ont peut-être déjà de quoi lire.
+              </EmptyState>
+              <div className="mt-6 pl-6">
+                <TextLink href="/actualites">Voir toutes les actualités</TextLink>
+              </div>
             </div>
-          </div>
+          ) : (
+            <RubricWaiting
+              statement={<>Le premier article n&apos;est pas encore écrit. <span className="italic">Il pourrait être le tien.</span></>}
+              promises={[
+                "Les comptes rendus des activités du BPG, écrits par ceux qui y étaient.",
+                "Des portraits d'étudiants et d'anciens, publiés avec leur accord.",
+                "Les coulisses du département : projets, concours, initiatives.",
+              ]}
+              proposeTitle="Tu as un sujet en tête ?"
+              proposeText="Chaque article est rédigé par des étudiants et relu par le BPG avant publication."
+              proposeLabel="Proposer un sujet"
+              meanwhile={[
+                { label: "La saison 2027, mois par mois", href: "/vie-etudiante#saison" },
+                { label: "Trouver sa formation", href: "/formations" },
+                { label: "Le mandat du BPG", href: "/bpg" },
+              ]}
+            />
+          )
         ) : (
           <>
             <ArticleCard article={articles[0]} lead headingLevel="h2" />

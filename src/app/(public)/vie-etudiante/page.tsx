@@ -7,6 +7,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Kicker } from "@/components/ui/Kicker";
 import { TextLink } from "@/components/ui/TextLink";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { ComingSoon } from "@/components/editorial/ComingSoon";
 import { ArticleCard } from "@/components/editorial/ArticleCard";
 import { EventCard } from "@/components/editorial/EventCard";
 import { ProjectCard } from "@/components/editorial/ProjectCard";
@@ -269,86 +270,127 @@ export default async function VieEtudiantePage() {
         </section>
       )}
 
-      {/* À l'agenda --------------------------------------------------------- */}
-      <section aria-labelledby="agenda" className="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <Kicker>À l&apos;agenda</Kicker>
-          <h2 id="agenda" className="t-h2 mt-5">
-            Les prochains rendez-vous
-          </h2>
-          <div className="mt-6">
-            <TextLink href="/evenements">Tout l&apos;agenda</TextLink>
+      {upcoming.length === 0 && projects.length === 0 && albums.length === 0 ? (
+        /* Trois rubriques encore vides : un seul bloc, pas trois états vides à la suite. */
+        <section aria-labelledby="bientot" className="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 id="bientot" className="font-serif text-[clamp(1.9rem,1.4rem+1.8vw,2.6rem)] leading-tight text-navy">
+              Ce qui arrive <span className="italic">bientôt.</span>
+            </h2>
+            <p className="mt-4 max-w-[34ch] text-[0.9375rem] text-ink-muted">
+              Rien n&apos;est publié avant d&apos;être confirmé, réalisé ou autorisé. Ces rubriques se rempliront au fil
+              de la saison.
+            </p>
           </div>
-        </div>
-        <div className="lg:col-span-8">
-          {upcoming.length > 0 ? (
-            <div className="border-b border-line">
-              {upcoming.map((e) => (
-                <EventCard key={e.id} event={e} />
-              ))}
+          <div className="lg:col-span-8">
+            <ComingSoon
+              items={[
+                {
+                  label: "L'agenda",
+                  text: "Les rendez-vous du programme 2027, avec leur date, leur lieu et leurs modalités, dès leur confirmation.",
+                  href: "/evenements",
+                  linkLabel: "Agenda",
+                },
+                {
+                  label: "Les projets",
+                  text: "Les équipes du projet entrepreneuriat, prévu en février 2027, présentées avec leur accord.",
+                  href: "/projets",
+                  linkLabel: "Projets",
+                },
+                {
+                  label: "Les albums",
+                  text: "Les photos de chaque activité, publiées avec l'accord des personnes photographiées.",
+                  href: "/galerie",
+                  linkLabel: "Galerie",
+                },
+              ]}
+            />
+          </div>
+        </section>
+      ) : (
+        <>
+        {/* À l'agenda --------------------------------------------------------- */}
+        <section aria-labelledby="agenda" className="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <Kicker>À l&apos;agenda</Kicker>
+            <h2 id="agenda" className="t-h2 mt-5">
+              Les prochains rendez-vous
+            </h2>
+            <div className="mt-6">
+              <TextLink href="/evenements">Tout l&apos;agenda</TextLink>
             </div>
-          ) : (
-            <EmptyState title="Aucune date confirmée pour l'instant.">
-              Les rendez-vous du programme 2027 apparaîtront ici avec leur date, leur lieu et leurs modalités, dès que le
-              BPG les aura confirmés.
-            </EmptyState>
-          )}
-        </div>
-      </section>
+          </div>
+          <div className="lg:col-span-8">
+            {upcoming.length > 0 ? (
+              <div className="border-b border-line">
+                {upcoming.map((e) => (
+                  <EventCard key={e.id} event={e} />
+                ))}
+              </div>
+            ) : (
+              <EmptyState title="Aucune date confirmée pour l'instant.">
+                Les rendez-vous du programme 2027 apparaîtront ici avec leur date, leur lieu et leurs modalités, dès que le
+                BPG les aura confirmés.
+              </EmptyState>
+            )}
+          </div>
+        </section>
 
-      {/* Ils entreprennent + En images : deux colonnes de largeurs différentes */}
-      <section aria-label="Projets et photos" className="border-t border-line">
-        <div className="wrap grid gap-16 py-16 md:py-24 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <Kicker>Ils entreprennent</Kicker>
-            <h2 className="t-h2 mt-5">Projets étudiants</h2>
-            <div className="mt-8">
-              {projects.length > 0 ? (
-                <div className="grid gap-10 sm:grid-cols-2">
-                  {projects.slice(0, 2).map((p, i) => (
-                    <ProjectCard key={p.id} project={p} large={i === 0} />
-                  ))}
+        {/* Ils entreprennent + En images : deux colonnes de largeurs différentes */}
+        <section aria-label="Projets et photos" className="border-t border-line">
+          <div className="wrap grid gap-16 py-16 md:py-24 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <Kicker>Ils entreprennent</Kicker>
+              <h2 className="t-h2 mt-5">Projets étudiants</h2>
+              <div className="mt-8">
+                {projects.length > 0 ? (
+                  <div className="grid gap-10 sm:grid-cols-2">
+                    {projects.slice(0, 2).map((p, i) => (
+                      <ProjectCard key={p.id} project={p} large={i === 0} />
+                    ))}
+                  </div>
+                ) : (
+                  <EmptyState title="Aucun projet présenté pour le moment.">
+                    Le projet entrepreneuriat du BPG est prévu pour février 2027. Les équipes qui le souhaitent pourront
+                    présenter leur projet ici, avec leur accord.
+                  </EmptyState>
+                )}
+                <div className="mt-8">
+                  <TextLink href="/projets">Voir les projets</TextLink>
                 </div>
-              ) : (
-                <EmptyState title="Aucun projet présenté pour le moment.">
-                  Le projet entrepreneuriat du BPG est prévu pour février 2027. Les équipes qui le souhaitent pourront
-                  présenter leur projet ici, avec leur accord.
-                </EmptyState>
-              )}
+              </div>
+            </div>
+            <div className="lg:col-span-4 lg:col-start-9">
+              <Kicker>En images</Kicker>
+              <h2 className="t-h2 mt-5">Albums</h2>
               <div className="mt-8">
-                <TextLink href="/projets">Voir les projets</TextLink>
+                {albums.length > 0 ? (
+                  <ul className="space-y-8">
+                    {albums.slice(0, 2).map((a) => (
+                      <li key={a.id}>
+                        <Link href={`/galerie/${a.slug}`} className="group block">
+                          <Media media={a.cover} ratio="aspect-[4/3]" sizes="(min-width: 1024px) 30vw, 100vw" />
+                          <span className="mt-3 block font-serif text-[1.25rem] text-navy group-hover:underline">{a.title}</span>
+                          <span className="text-[0.8125rem] text-ink-muted">{formatDate(a.date)}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <EmptyState title="Pas encore d'album.">
+                    Les photos seront publiées après chaque événement, uniquement avec l&apos;accord des personnes
+                    photographiées.
+                  </EmptyState>
+                )}
+                <div className="mt-8">
+                  <TextLink href="/galerie">Ouvrir la galerie</TextLink>
+                </div>
               </div>
             </div>
           </div>
-          <div className="lg:col-span-4 lg:col-start-9">
-            <Kicker>En images</Kicker>
-            <h2 className="t-h2 mt-5">Albums</h2>
-            <div className="mt-8">
-              {albums.length > 0 ? (
-                <ul className="space-y-8">
-                  {albums.slice(0, 2).map((a) => (
-                    <li key={a.id}>
-                      <Link href={`/galerie/${a.slug}`} className="group block">
-                        <Media media={a.cover} ratio="aspect-[4/3]" sizes="(min-width: 1024px) 30vw, 100vw" />
-                        <span className="mt-3 block font-serif text-[1.25rem] text-navy group-hover:underline">{a.title}</span>
-                        <span className="text-[0.8125rem] text-ink-muted">{formatDate(a.date)}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <EmptyState title="Pas encore d'album.">
-                  Les photos seront publiées après chaque événement, uniquement avec l&apos;accord des personnes
-                  photographiées.
-                </EmptyState>
-              )}
-              <div className="mt-8">
-                <TextLink href="/galerie">Ouvrir la galerie</TextLink>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
+        </>
+      )}
     </>
   );
 }

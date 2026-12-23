@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getAlbums } from "@/lib/content/repository";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Kicker } from "@/components/ui/Kicker";
-import { EmptyState } from "@/components/ui/EmptyState";
+import { RubricWaiting } from "@/components/editorial/RubricWaiting";
 import { Media } from "@/components/editorial/Media";
 import { formatDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -38,12 +38,22 @@ export default async function GaleriePage() {
       </header>
       <section aria-label="Albums" className="wrap py-14 md:py-20">
         {albums.length === 0 ? (
-          <div className="max-w-2xl">
-            <EmptyState title="Aucun album publié pour l'instant.">
-              Les premiers reportages suivront les activités du BPG. Si tu as photographié un événement du département
-              et que tu acceptes de partager tes images, écris-nous.
-            </EmptyState>
-          </div>
+          <RubricWaiting
+            statement={<>Aucun album pour l&apos;instant. <span className="italic">Les premiers reportages suivront la saison 2027.</span></>}
+            promises={[
+              "Un album par activité, avec une courte introduction et des légendes.",
+              "Des photos publiées uniquement avec l'accord des personnes photographiées.",
+              "Aucune image générée ni retouchée pour faire illusion.",
+            ]}
+            proposeTitle="Tu as photographié un événement ?"
+            proposeText="Si tu acceptes de partager tes images, écris-nous : elles seront créditées à ton nom."
+            proposeLabel="Partager mes photos"
+            meanwhile={[
+              { label: "Les prochains rendez-vous", href: "/evenements" },
+              { label: "La saison 2027, mois par mois", href: "/vie-etudiante#saison" },
+              { label: "L'histoire du département", href: "/departement" },
+            ]}
+          />
         ) : (
           <ul className="sr-stagger grid gap-x-8 gap-y-14 md:grid-cols-2">
             {albums.map((a, i) => (

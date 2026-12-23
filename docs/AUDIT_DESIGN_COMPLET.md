@@ -133,10 +133,15 @@ Gravité : **P0** bloquant · **P1** important · **P2** amélioration · **P3**
 - **Fait :** la photo n'apparaît plus qu'à l'accueil. La couverture de `/vie-etudiante` devient typographique : « La saison », « 2027 » en contour, « 6 univers, de janvier à juin », traits diagonaux de la charte.
 - **Reste :** préparer des emplacements photo optionnels dans le contenu (lot 3) ; obtenir de vraies photos (ressource BPG).
 
-### P1-4 · Les états vides s'empilent et se ressemblent tous
+### P1-4 · Les états vides s'empilent et se ressemblent tous · ✅ corrigé (lot 4)
 - **Où :** même composant « trait or + titre Playfair + texte, bordure gauche » partout : bas de `/vie-etudiante` (agenda, projets, albums : trois à la suite), `/bpg` (membres, commissions, réalisations : trois), `/alumni` (portraits), `/actualites`, `/projets`, `/galerie`, `/evenements`.
 - **Problème :** honnêtes, mais répétés, ils donnent l'impression d'un chantier. Sur `/actualites`, `/projets` et `/galerie`, le pied de page est plus haut que le contenu.
 - **À faire :** **regrouper** sur une page les vides voisins en un seul bloc (« Ce qui arrive bientôt » avec trois lignes courtes). Sur `/bpg`, fusionner membres et commissions en un seul encart. Donner aux pages vides de rubrique (`/actualites`, `/projets`, `/galerie`) une vraie mise en page d'attente : ce que la rubrique publiera, comment proposer un contenu, un lien vers ce qui existe déjà (formations, saison). Garder le ton, varier la forme.
+- **Fait :**
+  - `/vie-etudiante` : quand agenda, projets et albums sont tous vides, un seul bloc « Ce qui arrive bientôt » (trois lignes courtes avec lien) remplace les trois états vides.
+  - `/bpg` : membres et commissions fusionnés en un encart « L'équipe du mandat » ; le compteur de statuts devient une phrase (« 20 activités au programme, aucune encore confirmée. ») et n'affiche le détail que s'il y a au moins deux statuts différents.
+  - `/actualites`, `/projets`, `/galerie` : nouvelle mise en page d'attente (`RubricWaiting`) : une phrase forte, ce que la rubrique publiera, un encart bleu nuit pour proposer un contenu, et trois liens « En attendant ». Le texte change pour chaque rubrique.
+  - Nouveau composant `ComingSoon` pour regrouper les rubriques vides voisines. `EmptyState` reste pour les cas isolés (catégorie vide, portraits Alumni, agenda de `/evenements`).
 
 ### P1-5 · Notes et étiquettes trop petites, gris secondaire trop clair · ✅ corrigé (lot 1)
 - **Correction du constat initial :** les paragraphes principaux étaient déjà à 16 px (taille du `body`). Les 12–13 px relevés venaient des métadonnées, des aides de formulaire et des notes ; les 11 px des étiquettes (`Tag`, en-têtes du grand livre, légendes photo, touches clavier).
@@ -281,7 +286,7 @@ Gravité : **P0** bloquant · **P1** important · **P2** amélioration · **P3**
 | **1 · Lisibilité** ✅ | Plancher de tailles, texte secondaire plus sombre, cibles ≥ 24/44 px, libellé du bouton de réinitialisation | P1-5, P1-8 | `globals.css`, `FormationExplorer.tsx`, `FormationFilters`, `contact/page.tsx`, `Breadcrumb` |
 | **2 · Déduplication** ✅ | Programme 2027 : une référence, des extraits différents ; domaines au Département ; photo seulement à l'accueil | P1-1, P1-3, P2-6 | `page.tsx` (accueil), `vie-etudiante/page.tsx`, `evenements/page.tsx`, `departement/page.tsx` |
 | **3 · Compositions** ✅ | Varier les corps de section, supprimer deux grilles de trois, couverture typographique de vie étudiante, connexion en bandes | P1-2 | accueil, `alumni/page.tsx`, `connexion/page.tsx`, `vie-etudiante/page.tsx` |
-| **4 · États vides** | Regrouper, mettre en page les rubriques vides, compteur BPG | P1-4, BPG | `EmptyState`, `actualites`, `projets`, `galerie`, `bpg/page.tsx` |
+| **4 · États vides** ✅ | Regrouper, mettre en page les rubriques vides, compteur BPG | P1-4, BPG | `EmptyState`, `actualites`, `projets`, `galerie`, `bpg/page.tsx` |
 | **5 · Mobile** | Escalier tactile, filtres repliables, photo d'accueil remontée, pied de page compact | P1-6, P2-2 | `CursusStairs.tsx`, `FormationExplorer.tsx`, `Footer.tsx` |
 | **6 · Finitions** | Fin de page bleu nuit, animations longues, résumés `excerpt`, filigranes, cellule vide, titre du contact, « Cas 1 », carré « / » | P2-1, P2-3, P2-4, P2-5, P3 | `Footer.tsx`, `globals.css`, `programs.ts`, fiche `[slug]/page.tsx`, `Header.tsx` |
 | **7 · Charte** | Documenter les neutres dérivés ; demander la variante compacte du logo au BPG | P1-7, P2-7 | `docs/BRAND_GUIDELINES.md`, `docs/ASSETS_REQUIRED.md` |
