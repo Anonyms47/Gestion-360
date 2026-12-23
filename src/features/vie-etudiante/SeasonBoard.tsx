@@ -58,7 +58,7 @@ export function SeasonBoard({ activities }: { activities: Activity[] }) {
       </p>
 
       {/* Le fil de la saison : un point par mois, or quand le mois compte un rendez-vous de l'univers choisi */}
-      <div aria-hidden="true" className="relative mt-10 hidden xl:block">
+      <div aria-hidden="true" className="relative mt-10 hidden min-[100rem]:block">
         <span className="absolute inset-x-0 top-1/2 h-px bg-line-strong" />
         <ol className="relative grid grid-cols-6">
           {months.map((m) => {
@@ -77,11 +77,11 @@ export function SeasonBoard({ activities }: { activities: Activity[] }) {
         </ol>
       </div>
 
-      <ol key={active ?? "all"} className="mt-6 grid gap-px bg-line md:grid-cols-3 xl:mt-5 xl:grid-cols-6">
+      <ol key={active ?? "all"} className="mt-6 grid gap-px bg-line md:grid-cols-3 min-[100rem]:mt-5 min-[100rem]:grid-cols-6">
         {months.map((m, i) => {
           const any = m.items.some(matches);
           return (
-            <li key={m.month} className="season-month bg-mist pt-5 pb-7 md:px-5 xl:first:pl-0" style={{ animationDelay: `${i * 45}ms` }}>
+            <li key={m.month} className="season-month bg-mist pt-5 pb-7 md:px-5 min-[100rem]:first:pl-0" style={{ animationDelay: `${i * 45}ms` }}>
               <p className={cn("flex items-baseline gap-3 transition-opacity duration-200", !any && "opacity-45")}>
                 <span className="font-serif text-[2.4rem] leading-none tabular-nums text-navy">{m.month.slice(5)}</span>
                 <span className="t-kicker text-ink-muted">{capitalize(monthName(m.month))}</span>
@@ -106,7 +106,7 @@ export function SeasonBoard({ activities }: { activities: Activity[] }) {
                       />
                       <UniverseIcon id={a.universe} className="mt-0.5 size-4 shrink-0 text-navy" />
                       <span>
-                        <span className="block text-[0.9375rem] font-medium leading-snug text-navy [hyphens:auto] [overflow-wrap:anywhere] xl:text-[0.875rem]">{a.title}</span>
+                        <span className="block text-[0.9375rem] font-medium leading-snug text-navy [hyphens:auto] [overflow-wrap:anywhere] min-[100rem]:text-[0.875rem]">{a.title}</span>
                         <span className="sr-only"> · {universes[a.universe]}</span>
                         {a.note && <span className="mt-1 block text-[0.8125rem] text-ink-muted">{a.note}</span>}
                       </span>

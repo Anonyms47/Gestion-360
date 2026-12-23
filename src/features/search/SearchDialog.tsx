@@ -305,16 +305,20 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                               on ? "scale-y-100" : "scale-y-0",
                             )}
                           />
-                          <span className="flex flex-wrap items-baseline gap-x-3">
-                            {h.code && (
-                              <span className="text-[0.75rem] font-bold tracking-[0.08em] text-navy">
+                          {h.code ? (
+                            <span className="block">
+                              <span className="block font-serif text-[1.2rem] leading-tight text-navy">
                                 <Highlight text={h.code} query={query} />
                               </span>
-                            )}
-                            <span className="font-serif text-[1.15rem] leading-snug text-navy">
+                              <span className="block text-[0.875rem] font-medium leading-snug text-navy">
+                                <Highlight text={h.title} query={query} />
+                              </span>
+                            </span>
+                          ) : (
+                            <span className="block font-serif text-[1.15rem] leading-snug text-navy">
                               <Highlight text={h.title} query={query} />
                             </span>
-                          </span>
+                          )}
                           <span className="mt-0.5 line-clamp-2 text-[0.8125rem] text-ink-muted md:line-clamp-1">{h.summary}</span>
                           <CornerDownLeft
                             aria-hidden="true"

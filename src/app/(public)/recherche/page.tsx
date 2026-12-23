@@ -74,12 +74,17 @@ export default async function SearchPage({ searchParams }: PageProps<"/recherche
                     {g.hits.map((h) => (
                       <li key={h.href}>
                         <Link href={h.href} className="group block py-5 focus-visible:outline-offset-4">
-                          <p className="flex flex-wrap items-baseline gap-x-3">
-                            {h.code && <span className="text-[0.8125rem] font-bold tracking-[0.08em] text-navy">{h.code}</span>}
-                            <span className="font-serif text-[1.25rem] text-navy group-hover:underline group-hover:underline-offset-4">
-                              {h.title}
-                            </span>
-                          </p>
+                          {h.code ? (
+                            // Formations : le sigle en titre, l'intitulé complet en dessous (lisible sur téléphone).
+                            <p>
+                              <span className="block font-serif text-[1.375rem] leading-tight text-navy group-hover:underline group-hover:underline-offset-4">
+                                {h.code}
+                              </span>
+                              <span className="mt-0.5 block text-[0.9375rem] font-medium text-navy">{h.title}</span>
+                            </p>
+                          ) : (
+                            <p className="font-serif text-[1.25rem] text-navy group-hover:underline group-hover:underline-offset-4">{h.title}</p>
+                          )}
                           <p className="mt-1 line-clamp-2 max-w-[70ch] text-[0.9375rem] text-ink-muted">{h.summary}</p>
                         </Link>
                       </li>

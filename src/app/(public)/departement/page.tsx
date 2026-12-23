@@ -192,26 +192,35 @@ export default async function DepartementPage() {
         </div>
       </section>
 
-      {/* Les générations + la suite */}
+      {/* Les générations et la suite : une seule bande de sortie */}
       <section aria-labelledby="generations" className="border-t border-line">
-        <div className="wrap grid gap-px py-0 md:grid-cols-2">
-          <div className="py-16 md:pr-12">
+        <div className="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5">
             <Kicker>Les générations</Kicker>
-            <h2 id="generations" className="t-h3 mt-5 max-w-[24ch]">
-              Des anciens qui reviennent, des étudiants qui prennent le relais.
+            <h2 id="generations" className="t-h2 mt-5 max-w-[20ch]">
+              Des anciens qui reviennent, <span className="italic">des étudiants qui prennent le relais.</span>
             </h2>
-            <div className="mt-6">
-              <TextLink href="/alumni">Découvrir l&apos;univers Alumni</TextLink>
-            </div>
           </div>
-          <div className="border-t border-line py-16 md:border-t-0 md:border-l md:pl-12">
-            <Kicker>La suite</Kicker>
-            <h2 className="t-h3 mt-5 max-w-[24ch]">Choisir une formation, ou voir ce qui se passe hors des cours.</h2>
-            <div className="mt-6 flex flex-col gap-2">
-              <TextLink href="/formations">Les formations</TextLink>
-              <TextLink href="/vie-etudiante">La vie étudiante</TextLink>
-            </div>
-          </div>
+          <nav aria-label="La suite" className="lg:col-span-6 lg:col-start-7">
+            <p className="t-kicker text-ink-muted">La suite</p>
+            <ul className="mt-4 border-t border-navy">
+              {[
+                { href: "/formations", label: "Choisir une formation", text: "Du Bac+2 au Bac+5, par sigle ou par ambition." },
+                { href: "/vie-etudiante", label: "Voir la vie hors des cours", text: "La saison 2027 du BPG, univers par univers." },
+                { href: "/alumni", label: "Rejoindre les anciens", text: "Portraits, transmission, contribution." },
+              ].map((l) => (
+                <li key={l.href} className="border-b border-line">
+                  <Link href={l.href} className="row-sweep group grid grid-cols-[1fr_auto] items-center gap-x-4 py-5">
+                    <span className="row-shift">
+                      <span className="block font-serif text-[1.375rem] leading-tight text-navy">{l.label}</span>
+                      <span className="mt-1 block text-[0.9375rem] text-ink-muted">{l.text}</span>
+                    </span>
+                    <span aria-hidden="true" className="text-[1.25rem] text-navy transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </section>
 

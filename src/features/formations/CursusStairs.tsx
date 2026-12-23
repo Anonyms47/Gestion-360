@@ -51,28 +51,48 @@ export function CursusStairs({ programs }: { programs: StairProgram[] }) {
 
   return (
     <div>
-      <ol className="stairs relative grid gap-3 md:grid-cols-3 md:gap-0" onPointerLeave={(e) => {
+      <ol
+        className={cn("stairs relative grid gap-3 md:gap-0", unleveled.length > 0 ? "md:grid-cols-[minmax(0,0.75fr)_repeat(3,minmax(0,1fr))]" : "md:grid-cols-3")}
+        style={{ "--last": levelIds.length - (unleveled.length > 0 ? 0 : 1) } as React.CSSProperties}
+        onPointerLeave={(e) => {
           // Les écrans tactiles émettent un « départ » juste après le toucher : on ne l'écoute qu'à la souris.
           if (e.pointerType === "mouse") setActive(null);
         }}>
-        {levelIds.map((level, i) => {
-          const onStep = programs.filter((p) => p.level === level);
+        {[...(unleveled.length > 0 ? ([null] as const) : []), ...levelIds].map((level, idx) => {
+          // Le palier : formations dont aucune source officielle ne donne le niveau (le DUT aujourd'hui).
+          const landing = level === null;
+          const i = idx;
+          const onStep = landing ? unleveled : programs.filter((p) => p.level === level);
+          const label = landing ? "Premier cycle" : steps[level].label;
+          const hint = landing ? "Niveau à confirmer par une source officielle" : steps[level].hint;
           return (
             <li
-              key={level}
-              className="stair-step on-navy relative bg-navy text-white md:border-l md:border-white/10 md:first:border-l-0"
+              key={level ?? "palier"}
+              className={cn(
+                "stair-step relative",
+                landing
+                  ? "border border-dashed border-navy/40 bg-white text-navy"
+                  : "on-navy bg-navy text-white md:border-l md:border-white/10",
+                !landing && idx === 0 && "md:border-l-0",
+              )}
               style={{ "--step": i } as React.CSSProperties}
             >
-              {/* Le nez de marche : un filet or, le trait de la charte. */}
-              <span aria-hidden="true" className="stair-nose absolute inset-x-0 top-0 h-[3px] origin-left bg-gold" />
+              {/* Le nez de marche : un filet or, le trait de la charte (en pointillé sur le palier). */}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "stair-nose absolute inset-x-0 top-0 h-[3px] origin-left",
+                  landing ? "bg-[repeating-linear-gradient(90deg,var(--bpg-accent)_0_8px,transparent_8px_14px)]" : "bg-gold",
+                )}
+              />
               <div className="px-5 pt-6 pb-7 md:px-6">
-                <p className="flex items-baseline justify-between gap-3">
-                  <span className="font-serif text-[clamp(1.75rem,1.2rem+1.6vw,2.5rem)] leading-none">{steps[level].label}</span>
-                  <span className="text-[0.8125rem] text-on-navy-muted tabular-nums">
+                <p className={cn("flex justify-between gap-3", landing ? "flex-col items-start gap-1.5" : "items-baseline")}>
+                  <span className={cn("font-serif leading-none", landing ? "text-[clamp(1.5rem,1.1rem+1.2vw,2rem)]" : "text-[clamp(1.75rem,1.2rem+1.6vw,2.5rem)]")}>{label}</span>
+                  <span className={cn("text-[0.8125rem] tabular-nums", landing ? "text-ink-muted" : "text-on-navy-muted")}>
                     {onStep.length} formation{onStep.length > 1 ? "s" : ""}
                   </span>
                 </p>
-                <p className="mt-2 text-[0.875rem] text-on-navy-muted">{steps[level].hint}</p>
+                <p className={cn("mt-2 text-[0.875rem]", landing ? "text-ink-muted" : "text-on-navy-muted")}>{hint}</p>
                 <ul className="mt-6 flex flex-wrap gap-2">
                   {onStep.map((p) => (
                     <li key={p.slug}>
@@ -104,10 +124,16 @@ export function CursusStairs({ programs }: { programs: StairProgram[] }) {
                           active === p.slug
                             ? "border-gold bg-gold text-navy"
                             : targets.has(p.slug) || sources.has(p.slug)
-                              ? "border-gold text-gold"
-                              : active
-                                ? "border-white/15 text-white/45"
-                                : "border-white/25 text-white hover:border-gold",
+                              ? landing
+                                ? "border-gold text-navy"
+                                : "border-gold text-gold"
+                              : landing
+                                ? active
+                                  ? "border-line text-ink-muted"
+                                  : "border-navy/30 text-navy hover:border-gold"
+                                : active
+                                  ? "border-white/15 text-white/45"
+                                  : "border-white/25 text-white hover:border-gold",
                         )}
                       >
                         {p.offer === "classes-actives" && <span aria-hidden="true" className="h-[0.9em] w-[2px] skew-x-[-22deg] bg-current opacity-80" />}
@@ -148,19 +174,6 @@ export function CursusStairs({ programs }: { programs: StairProgram[] }) {
           <span className="inline-flex items-center gap-2">
             <span aria-hidden="true" className="h-[0.9em] w-[2px] skew-x-[-22deg] bg-navy" /> classes en cours en 2026-2027
           </span>
-          {unleveled.length > 0 && (
-            <span>
-              Niveau non documenté :{" "}
-              {unleveled.map((p, i) => (
-                <span key={p.slug}>
-                  {i > 0 && ", "}
-                  <Link href={`/formations/${p.slug}`} className="font-semibold text-navy underline decoration-gold underline-offset-2">
-                    {p.acronym}
-                  </Link>
-                </span>
-              ))}
-            </span>
-          )}
         </p>
       </div>
     </div>
